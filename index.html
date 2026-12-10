@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11151d" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="A personal library for notes, ideas, formulas, references and practice.">
+  <title>Personal Preparation Guide</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="mobile-scrim" id="mobileScrim" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div class="brand-copy">
+          <div class="brand-name" id="brandName">My Handbook</div>
+          <div class="brand-caption">PERSONAL KNOWLEDGE LIBRARY</div>
+        </div>
+        <button class="icon-button sidebar-close" id="closeSidebar" aria-label="Close navigation">×</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="primary-nav" id="primaryNav">
+          <button class="nav-item active" data-page="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+          <div class="nav-label nav-inner-label">SUBJECTS</div>
+          <div class="nav-stack" id="subjectNav"></div>
+          <button class="nav-item" data-page="general_knowledge"><span class="nav-icon">◎</span><span>Knowledge Library</span></button>
+          <div class="subnav" id="gkSubnav" aria-label="Knowledge categories"></div>
+          <button class="nav-item" data-page="formula_sheet"><span class="nav-icon">ƒ</span><span>Formula Sheet</span><span class="nav-count" id="formulaCount"></span></button>
+          <button class="nav-item" data-page="comparison_tables"><span class="nav-icon">⇄</span><span>Comparisons</span><span class="nav-count" id="comparisonCount"></span></button>
+          <button class="nav-item" data-page="rapid_revision"><span class="nav-icon">↻</span><span>Quick Revision</span></button>
+          <button class="nav-item" data-page="mcq_bank"><span class="nav-icon">☑</span><span>Practice Questions</span><span class="nav-count" id="mcqCount"></span></button>
+          <button class="nav-item" data-page="sources"><span class="nav-icon">↗</span><span>Sources & Links</span></button>
+        </nav>
+
+        <div class="sidebar-note">
+          <div class="sidebar-note-icon">✦</div>
+          <div>
+            <strong>Your space to learn</strong>
+            <p>Add subjects and update your JSON whenever your interests change.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Local study workspace</span>
+        <span class="footer-version" id="versionLabel"></span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="openSidebar" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Library</span><span class="breadcrumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box" for="globalSearch">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="globalSearch" type="search" placeholder="Search notes, topics, questions…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <span class="system-theme-label"><span class="theme-indicator"></span> System theme</span>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div id="loadState" class="load-state">
+          <div class="loader"></div>
+          <p>Opening your preparation library…</p>
+        </div>
+        <div id="appContent" hidden></div>
+      </div>
+
+      <footer class="page-footer">
+        <span id="footerTitle">Personal Preparation Guide</span>
+        <span>Built for curiosity, consistency and lifelong learning.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const DATA_URL = "./note_guide.json";
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+    const state = {
+      data: null,
+      page: "overview",
+      topicGroup: null,
+      topicId: null,
+      gkKey: null,
+      search: "",
+      mcq: { pool: [], index: 0, selected: null, revealed: false, correct: 0, answered: 0, subject: "all", difficulty: "all" }
+    };
+
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+
+    const titleCase = (value) => String(value ?? "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\b\w/g, char => char.toUpperCase());
+
+    const safeUrl = (value) => {
+      try {
+        const url = new URL(value);
+        return ["http:", "https:"].includes(url.protocol) ? url.href : null;
+      } catch { return null; }
+    };
+
+    const linkOrText = (value) => {
+      const url = safeUrl(value);
+      return url
+        ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(value)}</a>`
+        : escapeHtml(value);
+    };
+
+    const count = (value) => Array.isArray(value) ? value.length : 0;
+
+    function setActiveNav(page) {
+      $$(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.page === page));
+      const labels = {
+        overview: "Overview", general_knowledge: "Knowledge Library",
+        formula_sheet: "Formula Sheet", comparison_tables: "Comparisons",
+        rapid_revision: "Quick Revision", mcq_bank: "Practice Questions",
+        sources: "Sources & Links", search: "Search results"
+      };
+      $("#breadcrumbCurrent").textContent = labels[page] || subjectLabel(page);
+    }
+
+    function setPage(page, extra = {}) {
+      state.page = page;
+      state.topicGroup = extra.group || null;
+      state.topicId = extra.topicId || null;
+      if (extra.gkKey) state.gkKey = extra.gkKey;
+      state.search = "";
+      $("#globalSearch").value = "";
+      setActiveNav(page);
+      render();
+      closeMobileNav();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openMobileNav() {
+      $("#sidebar").classList.add("is-open");
+      $("#mobileScrim").hidden = false;
+      document.body.classList.add("nav-open");
+    }
+
+    function closeMobileNav() {
+      $("#sidebar").classList.remove("is-open");
+      $("#mobileScrim").hidden = true;
+      document.body.classList.remove("nav-open");
+    }
+
+    function getSubjectGroups() {
+      if (!state.data) return [];
+      return Object.entries(state.data).filter(([key, value]) =>
+        Array.isArray(value) && value.length > 0 &&
+        value.some(item => item && typeof item === "object" &&
+          ("definition" in item || "detailed_explanation" in item) &&
+          ("id" in item || "title" in item))
+      );
+    }
+
+    function isSubjectGroup(key) {
+      return getSubjectGroups().some(([group]) => group === key);
+    }
+
+    function subjectLabel(key) {
+      const labels = { ict: "ICT & Technology", iq_and_mathematics: "Maths & Reasoning" };
+      return labels[key] || titleCase(key);
+    }
+
+    function subjectIcon(key) {
+      const icons = { ict: "▦", iq_and_mathematics: "∑", history: "◷", economics: "◈", language: "文", science: "⚛" };
+      return icons[key] || "✦";
+    }
+
+    function updateNavigation() {
+      const d = state.data;
+      $("#brandName").textContent = d.meta?.short_title || "My Handbook";
+      $("#versionLabel").textContent = d.meta?.version ? `v${d.meta.version}` : "";
+      $("#formulaCount").textContent = count(d.formula_sheet) || "";
+      $("#comparisonCount").textContent = count(d.comparison_tables) || "";
+      $("#mcqCount").textContent = count(d.mcq_bank) || "";
+      $("#footerTitle").textContent = d.meta?.title || "Personal Preparation Guide";
+      document.title = d.meta?.title || "Personal Preparation Guide";
+
+      const groups = getSubjectGroups();
+      $("#subjectNav").innerHTML = groups.map(([key, items]) => `
+        <button class="nav-item ${state.page === key ? "active" : ""}" data-page="${escapeHtml(key)}">
+          <span class="nav-icon">${subjectIcon(key)}</span><span>${escapeHtml(subjectLabel(key))}</span><span class="nav-count">${items.length}</span>
+        </button>`).join("");
+
+      const categories = d.general_knowledge && typeof d.general_knowledge === "object"
+        ? Object.keys(d.general_knowledge) : [];
+      if (!state.gkKey || !categories.includes(state.gkKey)) state.gkKey = categories[0] || null;
+      $("#gkSubnav").innerHTML = categories.map(key => `
+        <button class="subnav-item ${state.gkKey === key ? "selected" : ""}" data-gk-key="${escapeHtml(key)}">
+          <span class="subnav-dot"></span>${escapeHtml(titleCase(key))}
+        </button>`).join("");
+    }
+
+    function render() {
+      if (!state.data) return;
+      const host = $("#appContent");
+      host.hidden = false;
+
+      if (state.page === "overview") host.innerHTML = renderOverview();
+      else if (isSubjectGroup(state.page)) {
+        host.innerHTML = state.topicId ? renderTopicDetail() : renderTopicIndex(state.page);
+      } else if (state.page === "general_knowledge") {
+        host.innerHTML = renderKnowledge();
+      } else if (state.page === "formula_sheet") host.innerHTML = renderFormulaSheet();
+      else if (state.page === "comparison_tables") host.innerHTML = renderComparisons();
+      else if (state.page === "rapid_revision") host.innerHTML = renderRapidRevision();
+      else if (state.page === "mcq_bank") host.innerHTML = renderMcqPage();
+      else if (state.page === "sources") host.innerHTML = renderSources();
+      else if (state.page === "search") host.innerHTML = renderSearchResults();
+      else host.innerHTML = renderOverview();
+
+      bindContentActions();
+      setActiveNav(state.page);
+    }
+
+    function renderOverview() {
+      const d = state.data;
+      const groups = getSubjectGroups();
+      const topicCount = groups.reduce((total, [, items]) => total + items.length, 0);
+      const gkCount = d.general_knowledge ? Object.keys(d.general_knowledge).length : 0;
+      const stats = [
+        { value: topicCount, label: "Study topics", note: "Across your subject notes", icon: "▦" },
+        { value: gkCount, label: "Knowledge areas", note: "Organized reference sections", icon: "◎" },
+        { value: count(d.mcq_bank), label: "Practice questions", note: "Test what you remember", icon: "☑" },
+        { value: count(d.formula_sheet), label: "Formulas & rules", note: "A quick reference shelf", icon: "ƒ" }
+      ];
+      const recentTopics = groups.flatMap(([group, items]) => items.map(topic => ({ ...topic, _group: group }))).slice(0, 6);
+      const intro = "A calm, organized space for the things you're learning. Keep your notes, references and practice material together—and let the library grow with you.";
+      return `
+        <section class="welcome-hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL LEARNING SPACE</div>
+            <h1>${escapeHtml(d.meta?.title || "Personal Preparation Guide")}</h1>
+            <p>${escapeHtml(intro)}</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-go="ict">Explore study notes <span>→</span></button>
+              <button class="button button-secondary" data-go="mcq_bank">Practice questions</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-core"><span>✦</span></div>
+            <div class="art-chip chip-a">IDEAS</div><div class="art-chip chip-b">LEARN</div><div class="art-chip chip-c">GROW</div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Library summary">
+          ${stats.map(item => `
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon">${item.icon}</span><span class="stat-label">${escapeHtml(item.label)}</span></div>
+              <div class="stat-value">${item.value}</div>
+              <div class="stat-note">${escapeHtml(item.note)}</div>
+            </article>`).join("")}
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div><div class="eyebrow">PICK UP WHERE YOU LIKE</div><h2>Explore your library</h2></div>
+            <span class="section-hint">Choose a shelf to get started</span>
+          </div>
+          <div class="feature-grid">
+            ${[
+              ...groups.map(([key, items]) => [key, subjectIcon(key), subjectLabel(key), `Explore ${subjectLabel(key).toLowerCase()} notes and explanations`, items.length]),
+              ["general_knowledge","◎","Knowledge Library","Background notes and reference material",gkCount],
+              ["formula_sheet","ƒ","Formula Sheet","Useful formulas in one place",count(d.formula_sheet)],
+              ["comparison_tables","⇄","Comparisons","Side-by-side distinctions and summaries",count(d.comparison_tables)],
+              ["rapid_revision","↻","Quick Revision","Compact notes for a fast refresh",Object.keys(d.rapid_revision || {}).length],
+              ["mcq_bank","☑","Practice Questions","Test your understanding with explanations",count(d.mcq_bank)],
+              ["sources","↗","Sources & Links","Reference material behind your notes",(d.sources || []).length]
+            ].map(([page,icon,title,desc,total]) => `
+              <button class="feature-card" data-go="${page}">
+                <span class="feature-icon">${icon}</span>
+                <span class="feature-text"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(desc)}</small></span>
+                <span class="feature-count">${total || 0}</span>
+                <span class="feature-arrow">↗</span>
+              </button>`).join("")}
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div><div class="eyebrow">YOUR NOTEBOOK</div><h2>Study topics</h2></div>
+            <button class="text-button" data-go="ict">Browse all topics <span>→</span></button>
+          </div>
+          <div class="topic-preview-grid">
+            ${recentTopics.map((topic, index) => `
+              <button class="topic-preview" data-topic-group="${escapeHtml(topic._group)}" data-topic-id="${escapeHtml(topic.id)}">
+                <span class="topic-preview-number">${String(index + 1).padStart(2,"0")}</span>
+                <strong>${escapeHtml(topic.title)}</strong>
+                <span>${escapeHtml(topic.definition || "")}</span>
+                <small>Open notes <b>→</b></small>
+              </button>`).join("")}
+          </div>
+        </section>
+        <div class="update-note"><span>✦</span><p><strong>Make it yours.</strong> Your content comes from <code>note_guide.json</code>. Add new subjects, revise your notes or remove sections in that file—the library will follow its structure.</p></div>
+      `;
+    }
+
+    function renderTopicIndex(group) {
+      const topics = state.data[group] || [];
+      const heading = subjectLabel(group);
+      const description = `Explore your ${heading.toLowerCase()} notes, concepts, examples and revision material.`;
+      return `
+        <div class="page-intro">
+          <div class="eyebrow">SUBJECT NOTES</div>
+          <h1>${escapeHtml(heading)}</h1><p>${escapeHtml(description)}</p>
+          <div class="intro-meta"><span>${topics.length} topics</span><span class="meta-separator">·</span><span>Definitions, explanations and revision notes</span></div>
+        </div>
+        <div class="topic-list-grid">
+          ${topics.map((topic, index) => `
+            <button class="topic-list-card" data-topic-group="${group}" data-topic-id="${escapeHtml(topic.id)}">
+              <span class="topic-number">${String(index + 1).padStart(2,"0")}</span>
+              <span class="topic-list-copy">
+                <strong>${escapeHtml(topic.title)}</strong>
+                <span>${escapeHtml(topic.definition || "")}</span>
+                <small>${count(topic.key_facts)} key points <i>·</i> ${count(topic.examples)} examples</small>
+              </span>
+              <span class="card-chevron">↗</span>
+            </button>`).join("") || `<div class="empty-state">No topics have been added to this section yet.</div>`}
+        </div>`;
+    }
+
+    function renderTopicDetail() {
+      const topic = (state.data[state.topicGroup] || []).find(item => item.id === state.topicId);
+      if (!topic) return `<div class="empty-state">This topic could not be found. <button class="text-button" data-go="${state.topicGroup || "ict"}">Back to topics</button></div>`;
+      const groupName = subjectLabel(state.topicGroup);
+      return `
+        <div class="detail-back"><button class="text-button" data-go="${state.topicGroup}">← ${escapeHtml(groupName)}</button></div>
+        <article class="topic-detail">
+          <div class="eyebrow">STUDY NOTES <span class="meta-separator">/</span> ${escapeHtml(groupName.toUpperCase())}</div>
+          <h1>${escapeHtml(topic.title)}</h1>
+          ${topic.definition ? `<div class="definition-box"><span class="definition-label">IN A NUTSHELL</span><p>${escapeHtml(topic.definition)}</p></div>` : ""}
+          ${topic.detailed_explanation ? `<section class="detail-section"><h2>Detailed explanation</h2><p class="long-copy">${escapeHtml(topic.detailed_explanation)}</p></section>` : ""}
+          ${renderStringListSection("Key facts", topic.key_facts, "fact-list")}
+          ${renderExamples(topic.examples)}
+          ${renderTopicComparisons(topic.comparison_tables)}
+          ${renderStringListSection("Common pitfalls", topic.exam_traps, "pitfall-list")}
+          ${renderStringListSection("Quick revision", topic.quick_revision, "revision-list")}
+          ${renderStringListSection("Formulas & rules", topic.formulas, "formula-list")}
+        </article>`;
+    }
+
+    function renderStringListSection(title, items, className) {
+      if (!Array.isArray(items) || !items.length) return "";
+      return `<section class="detail-section"><h2>${escapeHtml(title)}</h2><ul class="${className}">${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul></section>`;
+    }
+
+    function renderExamples(items) {
+      if (!Array.isArray(items) || !items.length) return "";
+      return `<section class="detail-section"><h2>Examples & applications</h2><div class="example-grid">${items.map(item => `
+        <article class="example-card"><div class="example-tag">EXAMPLE</div><h3>${escapeHtml(item.example || item.title || "Example")}</h3><p>${escapeHtml(item.solution || item.explanation || item.description || "")}</p></article>
+      `).join("")}</div></section>`;
+    }
+
+    function renderTopicComparisons(items) {
+      if (!Array.isArray(items) || !items.length) return "";
+      return `<section class="detail-section"><h2>Key distinctions</h2><div class="comparison-stack">${items.map(item => `
+        <article class="mini-comparison"><div class="comparison-pair"><strong>${escapeHtml(item.left || "")}</strong><span>vs</span><strong>${escapeHtml(item.right || "")}</strong></div><p>${escapeHtml(item.difference || "")}</p></article>
+      `).join("")}</div></section>`;
+    }
+
+    function renderKnowledge() {
+      const key = state.gkKey;
+      const value = state.data.general_knowledge?.[key];
+      const keys = Object.keys(state.data.general_knowledge || {});
+      if (!key || value === undefined) {
+        return `<div class="page-intro"><div class="eyebrow">REFERENCE SHELF</div><h1>Knowledge Library</h1><p>Add categories to the general_knowledge object in your JSON to see them here.</p></div>`;
+      }
+      return `
+        <div class="page-intro">
+          <div class="eyebrow">REFERENCE SHELF</div>
+          <h1>${escapeHtml(titleCase(key))}</h1>
+          <p>Reference notes and information organized from your personal knowledge file.</p>
+          <div class="intro-meta"><span>${keys.length} knowledge categories</span><span class="meta-separator">·</span><span>Currently viewing ${escapeHtml(titleCase(key))}</span></div>
+        </div>
+        <div class="knowledge-layout">
+          <aside class="knowledge-tabs" aria-label="Knowledge categories">
+            ${keys.map(item => `<button class="knowledge-tab ${item === key ? "selected" : ""}" data-gk-key="${escapeHtml(item)}">${escapeHtml(titleCase(item))}<span>→</span></button>`).join("")}
+          </aside>
+          <div class="knowledge-content">${renderGenericNode(value, titleCase(key), 0)}</div>
+        </div>`;
+    }
+
+    function renderGenericNode(value, label, depth = 0) {
+      if (value === null || value === undefined) return "";
+      if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+        if (typeof value === "string" && safeUrl(value)) return `<p class="generic-value">${linkOrText(value)}</p>`;
+        return `<p class="generic-value">${escapeHtml(value)}</p>`;
+      }
+      if (Array.isArray(value)) {
+        if (!value.length) return "";
+        if (typeof value[0] !== "object" || value[0] === null) {
+          return `<ul class="generic-list">${value.map(item => `<li>${renderGenericNode(item, "", depth + 1)}</li>`).join("")}</ul>`;
+        }
+        const simple = value.every(item => item && typeof item === "object" && !Object.values(item).some(v => v && typeof v === "object"));
+        if (simple) {
+          const columns = [...new Set(value.flatMap(item => Object.keys(item)))];
+          return `<div class="table-wrap"><table class="data-table"><thead><tr>${columns.map(col => `<th>${escapeHtml(titleCase(col))}</th>`).join("")}</tr></thead><tbody>${value.map(row => `<tr>${columns.map(col => `<td>${row[col] === undefined ? "—" : renderCell(row[col])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        }
+        return `<div class="generic-card-grid">${value.map((item, index) => `
+          <article class="generic-card"><div class="generic-card-index">${String(index + 1).padStart(2,"0")}</div>${renderGenericNode(item, "", depth + 1)}</article>
+        `).join("")}</div>`;
+      }
+      if (typeof value === "object") {
+        const entries = Object.entries(value);
+        return `<div class="generic-object ${depth > 0 ? "nested-object" : ""}">
+          ${entries.map(([key, child]) => {
+            const isContainer = child && typeof child === "object";
+            const heading = depth === 0 ? "h2" : depth === 1 ? "h3" : "h4";
+            return `<section class="generic-section">
+              ${isContainer ? `<${heading}>${escapeHtml(titleCase(key))}</${heading}>` : `<div class="generic-field-label">${escapeHtml(titleCase(key))}</div>`}
+              ${renderGenericNode(child, key, depth + 1)}
+            </section>`;
+          }).join("")}
+        </div>`;
+      }
+      return "";
+    }
+
+    function renderCell(value) {
+      if (typeof value === "string" && safeUrl(value)) return linkOrText(value);
+      if (Array.isArray(value)) return escapeHtml(value.join(", "));
+      return escapeHtml(value);
+    }
+
+    function renderFormulaSheet() {
+      const formulas = state.data.formula_sheet || [];
+      return `
+        <div class="page-intro"><div class="eyebrow">REFERENCE DESK</div><h1>Formula Sheet</h1><p>A compact reference for formulas, rules and useful relationships.</p><div class="intro-meta"><span>${formulas.length} entries</span></div></div>
+        <div class="inline-filter"><span>Find a formula</span><input id="formulaFilter" type="search" placeholder="Filter formulas…" aria-label="Filter formulas"></div>
+        <div class="formula-grid" id="formulaGrid">${formulas.map(item => `
+          <article class="formula-card" data-formula-search="${escapeHtml((item.topic || "") + " " + (item.formula || ""))}">
+            <div class="formula-topic">${escapeHtml(item.topic || "Formula")}</div>
+            <div class="formula-expression">${escapeHtml(item.formula || "")}</div>
+          </article>`).join("") || `<div class="empty-state">No formulas have been added yet.</div>`}
+        </div>`;
+    }
+
+    function renderComparisons() {
+      const tables = state.data.comparison_tables || [];
+      return `
+        <div class="page-intro"><div class="eyebrow">SIDE-BY-SIDE NOTES</div><h1>Comparisons</h1><p>Distinctions and quick reference tables collected in one place.</p><div class="intro-meta"><span>${tables.length} comparison tables</span></div></div>
+        <div class="comparison-grid">${tables.map(table => `
+          <article class="comparison-table-card">
+            <h2>${escapeHtml(table.title || "Comparison")}</h2>
+            <div class="table-wrap"><table class="data-table"><tbody>
+              ${(table.rows || []).map(row => `<tr>${row.map((cell, i) => `<td class="${i === 0 ? "row-heading" : ""}">${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}
+            </tbody></table></div>
+          </article>`).join("") || `<div class="empty-state">No comparison tables have been added yet.</div>`}
+        </div>`;
+    }
+
+    function renderRapidRevision() {
+      const revision = state.data.rapid_revision || {};
+      const entries = Object.entries(revision);
+      return `
+        <div class="page-intro"><div class="eyebrow">FAST REFRESH</div><h1>Quick Revision</h1><p>Short reminders and condensed points for a quick review.</p></div>
+        <div class="revision-sections">${entries.map(([key, items]) => `
+          <section class="revision-section"><div class="revision-section-head"><span class="revision-marker">✦</span><h2>${escapeHtml(titleCase(key))}</h2><span class="revision-total">${count(items)} points</span></div>
+            <ul class="revision-list">${(Array.isArray(items) ? items : [items]).map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+          </section>`).join("") || `<div class="empty-state">No revision notes have been added yet.</div>`}
+        </div>`;
+    }
+
+    function getFilteredMcqs() {
+      const all = state.data.mcq_bank || [];
+      return all.filter(q => (state.mcq.subject === "all" || q.subject === state.mcq.subject)
+        && (state.mcq.difficulty === "all" || q.difficulty === state.mcq.difficulty));
+    }
+
+    function resetMcqPool(shuffle = false) {
+      let pool = getFilteredMcqs().slice();
+      if (shuffle) pool.sort(() => Math.random() - 0.5);
+      state.mcq.pool = pool;
+      state.mcq.index = 0;
+      state.mcq.selected = null;
+      state.mcq.revealed = false;
+      state.mcq.correct = 0;
+      state.mcq.answered = 0;
+    }
+
+    function renderMcqPage() {
+      const all = state.data.mcq_bank || [];
+      const subjects = [...new Set(all.map(q => q.subject).filter(Boolean))];
+      if (!state.mcq.pool.length && all.length) resetMcqPool(false);
+      const pool = state.mcq.pool;
+      const current = pool[state.mcq.index];
+      const complete = pool.length > 0 && state.mcq.index >= pool.length;
+      const scorePercent = state.mcq.answered ? Math.round(state.mcq.correct / state.mcq.answered * 100) : 0;
+
+      return `
+        <div class="page-intro"><div class="eyebrow">ACTIVE RECALL</div><h1>Practice Questions</h1><p>Check your understanding with questions from your own library. Every answer includes an explanation.</p><div class="intro-meta"><span>${all.length} questions in your library</span><span class="meta-separator">·</span><span>Choose a subject and difficulty</span></div></div>
+        <section class="quiz-controls">
+          <label>Subject<select id="mcqSubject"><option value="all">All subjects</option>${subjects.map(s => `<option value="${escapeHtml(s)}" ${state.mcq.subject === s ? "selected" : ""}>${escapeHtml(titleCase(s))}</option>`).join("")}</select></label>
+          <label>Difficulty<select id="mcqDifficulty"><option value="all">All levels</option>${["easy","medium","hard"].map(level => `<option value="${level}" ${state.mcq.difficulty === level ? "selected" : ""}>${titleCase(level)}</option>`).join("")}</select></label>
+          <button class="button button-secondary" id="shuffleMcqs">↻ Shuffle set</button>
+        </section>
+        ${!pool.length ? `<div class="empty-state">No questions match these filters. Try another subject or difficulty.</div>` :
+          complete ? `
+            <section class="quiz-complete">
+              <div class="complete-icon">✓</div><div class="eyebrow">SET COMPLETE</div><h2>Nice work. Keep going.</h2>
+              <div class="score-number">${state.mcq.correct}<span> / ${state.mcq.answered}</span></div>
+              <p>You answered ${scorePercent}% of the questions correctly.</p>
+              <button class="button button-primary" id="restartMcqs">Try this set again</button>
+            </section>` :
+          `<section class="quiz-card">
+            <div class="quiz-topline"><span class="quiz-subject">${escapeHtml(current.subject || "Question")}</span><span class="quiz-difficulty">${escapeHtml(titleCase(current.difficulty || "mixed"))}</span><span class="quiz-progress">${state.mcq.index + 1} / ${pool.length}</span></div>
+            <div class="progress-track"><span style="width:${((state.mcq.index + 1) / pool.length) * 100}%"></span></div>
+            <div class="question-meta">${escapeHtml(current.topic || "")}</div>
+            <h2 class="question-text">${escapeHtml(current.question)}</h2>
+            <div class="answer-options">
+              ${Object.entries(current.options || {}).map(([key, value]) => {
+                const isCorrect = state.mcq.revealed && key === current.answer;
+                const isWrong = state.mcq.revealed && key === state.mcq.selected && key !== current.answer;
+                return `<button class="answer-option ${state.mcq.selected === key ? "chosen" : ""} ${isCorrect ? "correct" : ""} ${isWrong ? "incorrect" : ""}" data-answer="${escapeHtml(key)}" ${state.mcq.revealed ? "disabled" : ""}>
+                  <span class="option-letter">${escapeHtml(key)}</span><span>${escapeHtml(value)}</span>
+                  ${isCorrect ? `<b class="option-result">✓</b>` : isWrong ? `<b class="option-result">×</b>` : ""}
+                </button>`;
+              }).join("")}
+            </div>
+            ${state.mcq.revealed ? `<div class="answer-explanation ${state.mcq.selected === current.answer ? "is-correct" : "is-incorrect"}">
+              <strong>${state.mcq.selected === current.answer ? "Correct answer" : "Not quite"}</strong>
+              <p>${escapeHtml(current.explanation || "No explanation has been added for this question.")}</p>
+            </div>` : ""}
+            <div class="quiz-footer">
+              <span class="quiz-score">Score: ${state.mcq.correct} correct from ${state.mcq.answered} answered</span>
+              ${state.mcq.revealed
+                ? `<button class="button button-primary" id="nextMcq">${state.mcq.index === pool.length - 1 ? "See results" : "Next question"} <span>→</span></button>`
+                : `<button class="button button-primary" id="checkMcq" ${state.mcq.selected ? "" : "disabled"}>Check answer</button>`}
+            </div>
+          </section>`}`;
+    }
+
+    function renderSources() {
+      const sources = state.data.sources || [];
+      return `
+        <div class="page-intro"><div class="eyebrow">FURTHER READING</div><h1>Sources & Links</h1><p>Reference links associated with the material in your library.</p><div class="intro-meta"><span>${sources.length} references</span></div></div>
+        <div class="source-list">${sources.map((source, index) => `
+          <article class="source-card"><span class="source-number">${String(index + 1).padStart(2,"0")}</span><div class="source-copy"><strong>${escapeHtml(source.topic || source.report || source.name || "Reference")}</strong><small>${escapeHtml(source.type || source.publisher || "Reference")}</small><a href="${escapeHtml(safeUrl(source.url) || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.url || "")}</a></div><span class="source-arrow">↗</span></article>
+        `).join("") || `<div class="empty-state">No sources have been added yet.</div>`}
+        </div>`;
+    }
+
+    function buildSearchIndex() {
+      const d = state.data;
+      const index = [];
+      getSubjectGroups().forEach(([group, topics]) => topics.forEach(topic => {
+        index.push({ type: subjectLabel(group), title: topic.title, text: [topic.definition, topic.detailed_explanation, ...(topic.key_facts || []), ...(topic.exam_traps || [])].join(" "), action: "topic", group, topicId: topic.id });
+      }));
+      Object.entries(d.general_knowledge || {}).forEach(([key, value]) => {
+        index.push({ type: "Knowledge category", title: titleCase(key), text: JSON.stringify(value), action: "gk", key });
+      });
+      (d.formula_sheet || []).forEach(item => index.push({ type: "Formula", title: item.topic, text: item.formula, action: "formula" }));
+      (d.mcq_bank || []).forEach(item => index.push({ type: "Practice question", title: item.question, text: [item.subject,item.topic,item.difficulty,...Object.values(item.options || {}),item.explanation].join(" "), action: "mcq" }));
+      return index;
+    }
+
+    function renderSearchResults() {
+      const term = state.search.trim().toLowerCase();
+      const results = buildSearchIndex().filter(item => `${item.title} ${item.text} ${item.type}`.toLowerCase().includes(term)).slice(0, 60);
+      return `
+        <div class="page-intro"><div class="eyebrow">SEARCH YOUR LIBRARY</div><h1>Search results</h1><p>${results.length} matching items for <strong>“${escapeHtml(state.search)}”</strong></p></div>
+        <div class="search-results">${results.map((item, index) => `
+          <button class="search-result" data-search-index="${index}" data-search-action="${item.action}" data-search-group="${item.group || ""}" data-search-topic="${item.topicId || ""}" data-search-key="${item.key || ""}">
+            <span class="search-result-type">${escapeHtml(item.type)}</span><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text.slice(0, 210))}${item.text.length > 210 ? "…" : ""}</span><b>Open →</b>
+          </button>`).join("") || `<div class="empty-state">No matches found. Try a broader keyword.</div>`}
+        </div>`;
+    }
+
+    function bindContentActions() {
+      const formulaFilter = $("#formulaFilter");
+      if (formulaFilter) formulaFilter.addEventListener("input", () => {
+        const term = formulaFilter.value.toLowerCase();
+        $$(".formula-card").forEach(card => card.hidden = !card.dataset.formulaSearch.toLowerCase().includes(term));
+      });
+
+      const subject = $("#mcqSubject");
+      if (subject) subject.addEventListener("change", () => {
+        state.mcq.subject = subject.value;
+        resetMcqPool(false);
+        render();
+      });
+      const difficulty = $("#mcqDifficulty");
+      if (difficulty) difficulty.addEventListener("change", () => {
+        state.mcq.difficulty = difficulty.value;
+        resetMcqPool(false);
+        render();
+      });
+      $("#shuffleMcqs")?.addEventListener("click", () => { resetMcqPool(true); render(); });
+      $("#restartMcqs")?.addEventListener("click", () => { resetMcqPool(true); render(); });
+      $("#checkMcq")?.addEventListener("click", () => {
+        if (!state.mcq.selected) return;
+        const current = state.mcq.pool[state.mcq.index];
+        state.mcq.revealed = true;
+        state.mcq.answered += 1;
+        if (state.mcq.selected === current.answer) state.mcq.correct += 1;
+        render();
+      });
+      $("#nextMcq")?.addEventListener("click", () => {
+        state.mcq.index += 1;
+        state.mcq.selected = null;
+        state.mcq.revealed = false;
+        render();
+      });
+    }
+
+    function handleClick(event) {
+      const target = event.target.closest("button");
+      if (!target) return;
+
+      if (target.dataset.go) { setPage(target.dataset.go); return; }
+      if (target.dataset.page) { setPage(target.dataset.page); return; }
+      if (target.dataset.topicId) {
+        setPage(target.dataset.topicGroup, { group: target.dataset.topicGroup, topicId: target.dataset.topicId });
+        return;
+      }
+      if (target.dataset.gkKey) {
+        state.gkKey = target.dataset.gkKey;
+        state.page = "general_knowledge";
+        render();
+        updateNavigation();
+        return;
+      }
+      if (target.dataset.answer) {
+        if (!state.mcq.revealed) {
+          state.mcq.selected = target.dataset.answer;
+          render();
+        }
+        return;
+      }
+      if (target.dataset.searchAction) {
+        const action = target.dataset.searchAction;
+        if (action === "topic") setPage(target.dataset.searchGroup, { group: target.dataset.searchGroup, topicId: target.dataset.searchTopic });
+        else if (action === "gk") setPage("general_knowledge", { gkKey: target.dataset.searchKey });
+        else if (action === "mcq") {
+          state.mcq.subject = "all";
+          resetMcqPool(false);
+          const found = state.mcq.pool.findIndex(q => q.question === target.querySelector("strong")?.textContent);
+          state.mcq.index = Math.max(0, found);
+          setPage("mcq_bank");
+        } else setPage("formula_sheet");
+        return;
+      }
+    }
+
+    function handleSearch(value) {
+      state.search = value;
+      if (value.trim()) {
+        state.page = "search";
+        render();
+      } else if (state.page === "search") {
+        setPage("overview");
+      }
+    }
+
+    async function init() {
+      try {
+        const response = await fetch(DATA_URL, { cache: "no-cache" });
+        if (!response.ok) throw new Error(`Could not load ${DATA_URL} (${response.status})`);
+        state.data = await response.json();
+        updateNavigation();
+        $("#loadState").hidden = true;
+        $("#appContent").hidden = false;
+        render();
+      } catch (error) {
+        $("#loadState").innerHTML = `
+          <div class="load-error-icon">!</div>
+          <h2>Your content file could not be loaded</h2>
+          <p>Place <code>note_guide.json</code> in the same folder as <code>index.html</code> and open the site through a local web server or GitHub Pages.</p>
+          <p class="error-detail">${escapeHtml(error.message)}</p>
+          <div class="setup-hint"><strong>Expected folder:</strong><br><code>index.html</code><br><code>style.css</code><br><code>note_guide.json</code></div>
+        `;
+      }
+    }
+
+    $("#primaryNav").addEventListener("click", handleClick);
+    $("#subjectNav").addEventListener("click", handleClick);
+    $("#gkSubnav").addEventListener("click", handleClick);
+    $("#appContent").addEventListener("click", handleClick);
+    $("#openSidebar").addEventListener("click", openMobileNav);
+    $("#closeSidebar").addEventListener("click", closeMobileNav);
+    $("#mobileScrim").addEventListener("click", closeMobileNav);
+    $("#globalSearch").addEventListener("input", event => handleSearch(event.target.value));
+    $("#globalSearch").addEventListener("keydown", event => {
+      if (event.key === "Escape") { event.target.value = ""; handleSearch(""); event.target.blur(); }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+        event.preventDefault(); $("#globalSearch").focus();
+      }
+      if (event.key === "Escape") closeMobileNav();
+    });
+
+    init();
+  })();
+  </script>
+</body>
+</html>

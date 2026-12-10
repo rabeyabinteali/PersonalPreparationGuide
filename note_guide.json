@@ -1,0 +1,3965 @@
+{
+  "meta": {
+    "title": "Personal Preparation Guide",
+    "short_title": "My Handbook",
+    "version": "2.0",
+    "created": "2026-12-11",
+    "language": "en",
+    "purpose": "A structured, high-yield study source for the Bangladesh Bank Assistant Director preliminary examination and a future GitHub Pages study application.",
+    "coverage": "Expanded notes from the conversation: ICT, IQ and Mathematics, Bangladesh and South Asian GK, international GK, formulas, comparisons, exam traps, current-affairs snapshot and MCQ bank.",
+    "content_policy": "Stable concepts are separated from date-sensitive current affairs. Verify current officeholders, rates, statistics, policy changes and organization leadership from official sources before the examination.",
+    "schema_notes": {
+      "topic_fields": "Each topic has definition, detailed_explanation, key_facts, examples, comparison_tables, exam_traps, quick_revision and formulas.",
+      "mcq_fields": "Each MCQ has an id, subject, topic, difficulty, question, options, answer and explanation.",
+      "future_site": "The JSON can be loaded by a frontend to render topic navigation, search, flashcards, MCQs, answer explanations and progress tracking."
+    }
+  },
+  "ict": [
+    {
+      "id": "computer_fundamentals_digital_logic",
+      "title": "Computer Fundamentals, Architecture and Digital Logic",
+      "definition": "Computer fundamentals cover the components, representation, processing, storage and logic used by digital computers.",
+      "detailed_explanation": "A computer accepts input, processes it according to instructions, stores data and produces output. The CPU executes instructions. Its Arithmetic Logic Unit (ALU) performs arithmetic and logical operations; the Control Unit coordinates instruction execution; registers hold very small amounts of extremely fast data inside the processor. Cache reduces the time needed to access frequently used data. Main memory (RAM) stores programs and data currently in use. Secondary storage such as SSDs and HDDs retains information when power is off. In the classic von Neumann architecture, instructions and data share a memory system. The fetch-decode-execute cycle describes the CPU's basic instruction-processing loop.",
+      "key_facts": [
+        "Input → Processing → Storage → Output is the basic information-processing cycle.",
+        "CPU = ALU + Control Unit + registers (a useful introductory model).",
+        "Registers are generally fastest and smallest; secondary storage is generally slower and larger.",
+        "RAM is volatile; ROM and flash storage are non-volatile.",
+        "SRAM is commonly used in cache; DRAM is commonly used as main memory.",
+        "HDDs use magnetic storage; SSDs use non-volatile flash memory.",
+        "PROM is programmable once; EPROM can be erased with ultraviolet light; EEPROM is electrically erasable.",
+        "1 bit = one binary digit; 1 nibble = 4 bits; 1 byte = 8 bits.",
+        "Traditional binary multiples: 1 KiB = 1024 bytes; 1 MiB = 1024 KiB. Decimal kB/MB use 1000-based multiples.",
+        "Binary is base 2; octal base 8; decimal base 10; hexadecimal base 16."
+      ],
+      "examples": [
+        {
+          "example": "(1011)₂",
+          "solution": "1×8 + 0×4 + 1×2 + 1×1 = 11₁₀."
+        },
+        {
+          "example": "(11111111)₂",
+          "solution": "255₁₀ = FF₁₆."
+        },
+        {
+          "example": "Binary to octal / hexadecimal",
+          "solution": "Group binary digits from the right in groups of 3 for octal and groups of 4 for hexadecimal."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "RAM",
+          "right": "ROM",
+          "difference": "RAM is normally volatile and read/write; ROM is non-volatile and traditionally stores firmware."
+        },
+        {
+          "left": "SRAM",
+          "right": "DRAM",
+          "difference": "SRAM does not require periodic refresh and is faster/costlier; DRAM requires refresh and is commonly used as main memory."
+        },
+        {
+          "left": "HDD",
+          "right": "SSD",
+          "difference": "HDD uses rotating magnetic platters; SSD uses flash memory and has no moving disk platters."
+        },
+        {
+          "left": "Bit",
+          "right": "Byte",
+          "difference": "A bit is a binary digit; a byte is 8 bits."
+        }
+      ],
+      "exam_traps": [
+        "Do not confuse bits with bytes or decimal GB with binary GiB.",
+        "Cache is not the same as RAM; cache is smaller and generally faster.",
+        "ROM is not necessarily impossible to rewrite; modern ROM-family technologies include erasable/reprogrammable forms.",
+        "Computer architecture questions may use simplified models; follow the wording of the question."
+      ],
+      "quick_revision": [
+        "CPU components: ALU, CU, registers.",
+        "Memory hierarchy: registers → cache → RAM → SSD/HDD.",
+        "1 byte = 8 bits; 1 nibble = 4 bits.",
+        "NAND and NOR are universal gates."
+      ],
+      "formulas": [
+        "Decimal value of binary = sum of each bit × its corresponding power of 2."
+      ]
+    },
+    {
+      "id": "digital_logic",
+      "title": "Boolean Algebra and Digital Logic",
+      "definition": "Digital logic uses binary values and Boolean operations to build circuits.",
+      "detailed_explanation": "Logic gates implement Boolean functions. Combinational circuits produce outputs from current inputs only; sequential circuits also depend on stored state. NAND and NOR are universal because any Boolean function can be built from either gate alone. Adders perform binary arithmetic. A half adder adds two bits; a full adder adds two bits plus a carry-in. Multiplexers select one of several inputs, while demultiplexers route one input to one of several outputs. Encoders convert active input lines into a coded output; decoders perform the reverse type of operation.",
+      "key_facts": [
+        "AND is 1 only when all inputs are 1.",
+        "OR is 1 when at least one input is 1.",
+        "NOT inverts its input.",
+        "NAND = NOT-AND; NOR = NOT-OR.",
+        "XOR is 1 when inputs differ; XNOR is 1 when inputs are equal.",
+        "NAND and NOR are universal gates.",
+        "Half adder: Sum = A XOR B; Carry = A AND B.",
+        "Full adder adds A, B and carry-in.",
+        "MUX: many inputs to one output; DEMUX: one input to one selected output.",
+        "A flip-flop stores one bit; a register is a group of storage elements."
+      ],
+      "examples": [
+        {
+          "example": "A=1, B=0",
+          "solution": "AND=0, OR=1, XOR=1, NAND=1, NOR=0, XNOR=0."
+        },
+        {
+          "example": "De Morgan's laws",
+          "solution": "NOT(A AND B) = (NOT A) OR (NOT B); NOT(A OR B) = (NOT A) AND (NOT B)."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Combinational circuit",
+          "right": "Sequential circuit",
+          "difference": "Combinational output depends only on present inputs; sequential output depends on present inputs and prior state."
+        },
+        {
+          "left": "Latch",
+          "right": "Flip-flop",
+          "difference": "A latch is level-sensitive; a typical flip-flop is edge-triggered."
+        },
+        {
+          "left": "MUX",
+          "right": "DEMUX",
+          "difference": "MUX selects one of many inputs; DEMUX routes one input to one of many outputs."
+        }
+      ],
+      "exam_traps": [
+        "XOR does not mean OR: XOR is false when both inputs are 1.",
+        "A flip-flop stores one bit, not one byte.",
+        "A decoder converts coded input into output lines; an encoder performs the reverse coding function."
+      ],
+      "quick_revision": [
+        "NAND/NOR are universal.",
+        "XOR = inputs differ; XNOR = inputs equal.",
+        "Half adder has no carry-in; full adder has a carry-in."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "data_structures_algorithms",
+      "title": "Data Structures and Algorithms",
+      "definition": "A data structure organizes data; an algorithm is a finite sequence of steps for solving a problem.",
+      "detailed_explanation": "Choose a data structure according to access, insertion, deletion, ordering and relationship needs. Arrays provide direct indexed access. Linked lists connect nodes using references/pointers. Stacks use LIFO; queues use FIFO. Trees model hierarchy; binary search trees order values; heaps support priority queues. Graphs model networks of vertices and edges. Hash tables map keys to buckets using a hash function. Big-O notation describes how resource use grows with input size; it is commonly used for asymptotic time or space complexity. Searching and sorting algorithms have characteristic requirements and performance.",
+      "key_facts": [
+        "Array indexed access is typically O(1); searching an unsorted array is O(n).",
+        "Stack = Last In, First Out (LIFO); operations include push and pop.",
+        "Queue = First In, First Out (FIFO); operations include enqueue and dequeue.",
+        "Deque supports insertion and deletion at both ends.",
+        "Binary search requires sorted data and runs in O(log n).",
+        "Linear search runs in O(n).",
+        "Hash-table lookup is O(1) on average under suitable assumptions, but can degrade with collisions.",
+        "BST: values in left subtree are smaller and right subtree larger under the common convention.",
+        "Heap is a complete binary tree with a heap-order property; used for priority queues.",
+        "BFS explores by levels and finds shortest paths in unweighted graphs.",
+        "DFS explores deeply before backtracking.",
+        "Dijkstra finds single-source shortest paths when edge weights are non-negative.",
+        "Bellman-Ford supports negative edges and can detect reachable negative cycles.",
+        "Kruskal and Prim find minimum spanning trees.",
+        "Dynamic programming stores solutions to overlapping subproblems; greedy algorithms make locally optimal choices."
+      ],
+      "examples": [
+        {
+          "example": "Binary search on 1, 3, 5, 7, 9, 11",
+          "solution": "Check the middle value, then discard half the remaining sorted interval repeatedly."
+        },
+        {
+          "example": "Stack operations",
+          "solution": "Push A, push B, pop → B is removed first."
+        },
+        {
+          "example": "Queue operations",
+          "solution": "Enqueue A, enqueue B, dequeue → A is removed first."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Stack",
+          "right": "Queue",
+          "difference": "Stack is LIFO; queue is FIFO."
+        },
+        {
+          "left": "BFS",
+          "right": "DFS",
+          "difference": "BFS explores breadth/levels and commonly uses a queue; DFS explores depth and commonly uses a stack or recursion."
+        },
+        {
+          "left": "Greedy",
+          "right": "Dynamic programming",
+          "difference": "Greedy makes local choices; dynamic programming stores subproblem results and combines them."
+        },
+        {
+          "left": "Array",
+          "right": "Linked list",
+          "difference": "Array offers direct indexing; linked list nodes are connected by pointers and do not require contiguous storage."
+        }
+      ],
+      "exam_traps": [
+        "Binary search on unsorted data is not valid without sorting first.",
+        "Quick sort average time is O(n log n), but worst case is O(n²).",
+        "Merge sort has O(n log n) worst-case time and typically needs extra memory for arrays.",
+        "Dijkstra is not valid with negative edge weights.",
+        "Big-O describes growth, not exact execution time."
+      ],
+      "quick_revision": [
+        "Growth order: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!).",
+        "BFS = queue; DFS = stack/recursion.",
+        "Merge sort = O(n log n) worst case; quick sort = O(n²) worst case."
+      ],
+      "formulas": [
+        "Binary search: O(log n).",
+        "Linear search: O(n).",
+        "Merge sort: O(n log n)."
+      ]
+    },
+    {
+      "id": "programming_structured_oop",
+      "title": "Structured and Object-Oriented Programming",
+      "definition": "Programming languages express instructions; structured programming organizes control flow; object-oriented programming organizes software around objects.",
+      "detailed_explanation": "Machine language is binary and processor-specific. Assembly uses mnemonics and is translated by an assembler. High-level languages are more readable and require compilation, interpretation or a combination of both. Structured programming emphasizes sequence, selection and iteration, with functions and modules. OOP models state and behavior using classes and objects. Encapsulation groups data and methods and controls access; abstraction exposes essential behavior while hiding implementation; inheritance reuses/extents behavior; polymorphism allows a common interface to have different implementations. Programs may fail due to syntax, runtime or logical errors.",
+      "key_facts": [
+        "C is primarily procedural; C++ is multi-paradigm and supports OOP; Java is class-based; Python is high-level and dynamically typed.",
+        "Java source is compiled to bytecode that runs on the Java Virtual Machine (JVM).",
+        "Compiler generally translates source code before execution; interpreter executes code through an interpreter.",
+        "Assembler translates assembly language to machine code.",
+        "HTML is a markup language; CSS is a stylesheet language; JavaScript is a programming language.",
+        "Structured control structures: sequence, selection and iteration.",
+        "Class = blueprint; object = instance of a class.",
+        "Constructor initializes an object; destructor/cleanup behavior is language-dependent.",
+        "Overloading: same name with different parameter signatures; overriding: subclass replaces inherited behavior.",
+        "Pointers hold memory addresses; C commonly uses explicit memory management.",
+        "Exception handling manages exceptional runtime conditions."
+      ],
+      "examples": [
+        {
+          "example": "Structured control flow",
+          "solution": "Sequence: statements in order; selection: if/switch; iteration: for/while."
+        },
+        {
+          "example": "OOP pillars",
+          "solution": "Encapsulation, abstraction, inheritance and polymorphism."
+        },
+        {
+          "example": "Error types",
+          "solution": "Missing semicolon is syntax error; division by zero may be runtime error; wrong formula can be logical error."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Compiler",
+          "right": "Interpreter",
+          "difference": "Compiler commonly translates a program ahead of execution; interpreter executes program instructions through an interpreter. Real implementations may combine techniques."
+        },
+        {
+          "left": "Overloading",
+          "right": "Overriding",
+          "difference": "Overloading uses the same name with different signatures; overriding redefines inherited behavior in a subtype."
+        },
+        {
+          "left": "Abstraction",
+          "right": "Encapsulation",
+          "difference": "Abstraction hides implementation complexity; encapsulation bundles state/behavior and controls access."
+        },
+        {
+          "left": "Syntax error",
+          "right": "Logical error",
+          "difference": "Syntax error violates language grammar; logical error produces an incorrect result despite execution."
+        }
+      ],
+      "exam_traps": [
+        "Do not call HTML a programming language in standard introductory MCQs.",
+        "Java does not support multiple inheritance of classes, though it supports multiple interfaces.",
+        "C++ supports multiple inheritance.",
+        "Overloading is usually compile-time polymorphism; overriding is usually runtime polymorphism."
+      ],
+      "quick_revision": [
+        "OOP four pillars: E-A-I-P.",
+        "Class is a blueprint; object is an instance.",
+        "Java bytecode → JVM.",
+        "HTML structure; CSS style; JavaScript behavior."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "software_engineering",
+      "title": "Software Engineering and SDLC",
+      "definition": "Software engineering applies systematic, disciplined methods to developing, operating, testing and maintaining software.",
+      "detailed_explanation": "The Software Development Life Cycle (SDLC) organizes software work into phases: requirements, planning/feasibility, design, implementation, testing, deployment and maintenance. Different process models arrange feedback and risk differently. Waterfall is sequential; Agile is iterative and incremental; Spiral is risk-driven; prototyping creates an early model; the V-model links development stages to corresponding testing stages. Scrum is an Agile framework using fixed-length sprints and defined accountabilities. Testing occurs at several levels. Verification checks conformance to specifications; validation checks whether the product meets user needs.",
+      "key_facts": [
+        "SDLC: requirements → planning → design → implementation → testing → deployment → maintenance.",
+        "Waterfall is sequential and works best when requirements are stable.",
+        "Agile uses iterative/incremental delivery and frequent feedback.",
+        "Spiral is risk-driven and repeats planning, risk analysis, engineering and evaluation.",
+        "V-model associates development phases with corresponding test phases.",
+        "Prototype model builds an early working representation to clarify requirements.",
+        "Scrum accountabilities: Product Owner, Scrum Master and Developers.",
+        "Product Backlog is the ordered list of work; Sprint Backlog is the selected work for a sprint.",
+        "Unit test checks a component; integration checks interactions; system test checks the whole system; acceptance checks business/user acceptance.",
+        "Regression testing checks whether a change broke existing functionality.",
+        "Smoke testing checks basic build stability.",
+        "Black-box testing does not rely on internal code structure; white-box testing examines internal logic/paths.",
+        "High cohesion and low coupling are generally desirable.",
+        "CI = Continuous Integration; CD may mean Continuous Delivery or Continuous Deployment."
+      ],
+      "examples": [
+        {
+          "example": "Verification question",
+          "solution": "Are we building the product right?"
+        },
+        {
+          "example": "Validation question",
+          "solution": "Are we building the right product?"
+        },
+        {
+          "example": "Regression testing",
+          "solution": "After a code change, rerun tests to detect unintended breakage in previously working features."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Verification",
+          "right": "Validation",
+          "difference": "Verification checks conformance to specification; validation checks fitness for user needs."
+        },
+        {
+          "left": "Unit testing",
+          "right": "Integration testing",
+          "difference": "Unit testing checks an isolated component; integration testing checks component interactions."
+        },
+        {
+          "left": "Cohesion",
+          "right": "Coupling",
+          "difference": "Cohesion measures relatedness within a module; coupling measures dependency between modules."
+        }
+      ],
+      "exam_traps": [
+        "Do not confuse Scrum Master with project manager; Scrum Master serves the Scrum process/team.",
+        "Acceptance testing is not the same as unit testing.",
+        "CD is context-dependent: Continuous Delivery or Continuous Deployment."
+      ],
+      "quick_revision": [
+        "Waterfall = sequential; Agile = iterative; Spiral = risk-driven.",
+        "Verification = product right; validation = right product.",
+        "High cohesion, low coupling."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "dbms",
+      "title": "Database Management Systems",
+      "definition": "A DBMS is software for defining, storing, querying, updating and administering data; an RDBMS organizes data in related tables.",
+      "detailed_explanation": "A relational database represents data using tables (relations), rows (tuples) and columns (attributes). Keys identify records and establish relationships. Normalization reduces redundancy and update anomalies. SQL is used to define structures, manipulate data, query data and control access/transactions. Transactions should satisfy ACID properties. Indexes speed up retrieval but consume storage and can add write overhead. Views present query results as virtual tables. Triggers execute in response to database events. NoSQL databases include key-value, document, wide-column and graph models. CAP theorem describes trade-offs in distributed systems during network partition.",
+      "key_facts": [
+        "Primary key uniquely identifies each row and cannot be NULL.",
+        "Candidate key is a minimal unique identifier; superkey is any unique attribute set; alternate key is a candidate key not selected as primary.",
+        "Foreign key references a candidate/primary key in another table; duplicates are normally allowed.",
+        "Composite key uses more than one attribute.",
+        "1NF: atomic values/no repeating groups; 2NF: 1NF and no partial dependency of non-prime attributes on a candidate key; 3NF: 2NF and no transitive dependency of non-key attributes on a key; BCNF: every determinant is a candidate key/superkey.",
+        "Normalization reduces redundancy and insertion, deletion and update anomalies.",
+        "ACID = Atomicity, Consistency, Isolation, Durability.",
+        "DDL: CREATE, ALTER, DROP, TRUNCATE. DML: INSERT, UPDATE, DELETE. SELECT is commonly called DQL. DCL: GRANT, REVOKE. TCL: COMMIT, ROLLBACK.",
+        "INNER JOIN returns matches; LEFT JOIN preserves all left rows; RIGHT JOIN preserves all right rows; FULL OUTER JOIN preserves both sides; CROSS JOIN creates a Cartesian product.",
+        "Index improves retrieval performance but takes space and can slow writes.",
+        "View is a virtual table based on a query; stored procedure is stored executable logic; trigger responds to a defined event.",
+        "Deadlock occurs when transactions wait on resources held by one another.",
+        "Isolation levels include Read Uncommitted, Read Committed, Repeatable Read and Serializable.",
+        "NoSQL categories: key-value (Redis), document (MongoDB), wide-column (Cassandra), graph (Neo4j).",
+        "CAP: during a network partition, a distributed system cannot guarantee both perfect consistency and availability simultaneously."
+      ],
+      "examples": [
+        {
+          "example": "ACID",
+          "solution": "Atomicity: all-or-nothing; Consistency: valid rules preserved; Isolation: concurrent transactions do not improperly interfere; Durability: committed changes persist."
+        },
+        {
+          "example": "SQL injection prevention",
+          "solution": "Use parameterized queries/prepared statements instead of concatenating untrusted input into SQL strings."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Primary key",
+          "right": "Foreign key",
+          "difference": "Primary key uniquely identifies a row in its own table; foreign key references a key in another (or the same) table."
+        },
+        {
+          "left": "DELETE",
+          "right": "TRUNCATE",
+          "difference": "DELETE is DML and can remove selected rows; TRUNCATE commonly removes all rows and is classified as DDL in many DBMSs. Transaction behavior varies by DBMS."
+        },
+        {
+          "left": "Relational DB",
+          "right": "NoSQL DB",
+          "difference": "Relational databases organize data in tables with schemas and relations; NoSQL covers several non-relational models such as document, key-value, graph and wide-column."
+        },
+        {
+          "left": "Data warehouse",
+          "right": "Data lake",
+          "difference": "Warehouse is curated for analytics; lake can store raw data in varied formats."
+        }
+      ],
+      "exam_traps": [
+        "A foreign key is not necessarily unique.",
+        "A primary key cannot be NULL; a foreign key may be NULL if the schema permits it.",
+        "BCNF is stronger than 3NF.",
+        "SQL command classification can vary for SELECT; many introductory texts call it DQL.",
+        "CAP applies to distributed systems under a partition scenario; it is not a blanket claim that a system can only ever provide two of the three."
+      ],
+      "quick_revision": [
+        "ACID must be memorized.",
+        "1NF atomic; 2NF no partial dependency; 3NF no transitive dependency; BCNF every determinant is a candidate key/superkey.",
+        "GRANT/REVOKE = DCL; COMMIT/ROLLBACK = TCL."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "client_server_web",
+      "title": "Client-Server Architecture and Web Programming",
+      "definition": "Client-server architecture divides work between requesters (clients) and providers (servers); web programming builds browser-facing and server-side applications.",
+      "detailed_explanation": "A client sends a request over a network; a server processes it and returns a response. In a three-tier design, presentation, application logic and data storage are separated. HTML defines page structure, CSS controls presentation, and JavaScript adds behavior. HTTP is a request-response application protocol; HTTPS uses TLS to protect the connection. REST is an architectural style for networked APIs. JSON and XML are common data-interchange formats. DNS resolves names to records such as IP addresses. Cookies store small browser-side data; sessions represent state associated with a user. Caches and CDNs reduce latency and origin load.",
+      "key_facts": [
+        "1-tier: components together; 2-tier: client communicates with server/database; 3-tier: presentation, application, data; N-tier: multiple layers.",
+        "Web server handles HTTP requests/responses; application server runs business logic; database server manages persistent data.",
+        "HTML = structure; CSS = presentation; JavaScript = browser/application behavior.",
+        "DOM = Document Object Model.",
+        "API = Application Programming Interface; REST = architectural style.",
+        "GET retrieves; POST submits/processes; PUT replaces a resource; PATCH partially updates; DELETE removes; HEAD retrieves headers; OPTIONS describes communication options.",
+        "HTTP status: 1xx informational; 2xx success; 3xx redirection; 4xx client error; 5xx server error.",
+        "200 OK; 201 Created; 204 No Content; 301 Moved Permanently; 304 Not Modified; 400 Bad Request; 401 Unauthorized; 403 Forbidden; 404 Not Found; 405 Method Not Allowed; 409 Conflict; 429 Too Many Requests; 500 Internal Server Error; 502 Bad Gateway; 503 Service Unavailable; 504 Gateway Timeout.",
+        "DNS A = IPv4; AAAA = IPv6; MX = mail exchanger; CNAME = alias; NS = name server; TXT = text; PTR = reverse lookup.",
+        "HTTP/2 supports multiplexing; HTTP/3 uses QUIC over UDP; TLS 1.3 is a modern transport security protocol.",
+        "WebSocket supports persistent full-duplex communication; webhook is an event-triggered HTTP callback.",
+        "Cookie is browser-stored data; session is application-managed state; cache stores reusable data; CDN distributes content geographically."
+      ],
+      "examples": [
+        {
+          "example": "Typical web request",
+          "solution": "Browser/client → DNS resolution → server IP → TCP/TLS or QUIC connection → HTTP request → server response."
+        },
+        {
+          "example": "REST API",
+          "solution": "A client may GET /customers/42 to retrieve a customer resource; a POST to /customers may create one."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "HTTP",
+          "right": "HTTPS",
+          "difference": "HTTPS is HTTP protected by TLS; HTTP alone does not provide TLS encryption."
+        },
+        {
+          "left": "PUT",
+          "right": "PATCH",
+          "difference": "PUT typically replaces the target resource representation; PATCH applies a partial modification."
+        },
+        {
+          "left": "Cookie",
+          "right": "Session",
+          "difference": "Cookie is commonly stored in browser; session is application-managed state, often held server-side with an identifier in a cookie."
+        },
+        {
+          "left": "URI",
+          "right": "URL",
+          "difference": "URI identifies a resource; URL is a URI that specifies how/where to locate it."
+        }
+      ],
+      "exam_traps": [
+        "401 means authentication is required/failed; 403 means the server understood but refuses access.",
+        "HTTPS default port is 443; HTTP is 80.",
+        "DNS is not simply a single server; it is a distributed hierarchical naming system.",
+        "HTTP methods have defined semantics; do not assume POST always means create or PUT always means update in every API design."
+      ],
+      "quick_revision": [
+        "GET retrieve; POST submit; PUT replace; PATCH partial update; DELETE remove.",
+        "A = IPv4; AAAA = IPv6; MX = mail; CNAME = alias.",
+        "Status classes: 1xx, 2xx, 3xx, 4xx, 5xx."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "secure_programming_cybersecurity",
+      "title": "Cybersecurity, Cryptography and Secure Programming",
+      "definition": "Cybersecurity protects systems, networks, applications and data from unauthorized access, disruption, alteration and destruction.",
+      "detailed_explanation": "The CIA triad expresses three core security objectives: confidentiality, integrity and availability. Threats include social engineering, malware, denial of service, credential attacks and software vulnerabilities. Cryptography supports confidentiality, integrity, authentication and non-repudiation. Symmetric encryption uses a shared secret; asymmetric cryptography uses a public/private key pair; hashing produces a one-way digest. Digital signatures use private-key signing and public-key verification. Secure programming uses defense in depth: input validation, output encoding, parameterized queries, least privilege, secure session management, secrets management, patching, logging and testing. Authentication verifies identity; authorization determines permitted actions.",
+      "key_facts": [
+        "Confidentiality prevents unauthorized disclosure; integrity prevents unauthorized modification; availability ensures timely access.",
+        "Virus attaches to a host file/program; worm self-replicates; Trojan disguises malicious behavior as legitimate software.",
+        "Ransomware encrypts/locks data and demands payment; spyware secretly monitors; keylogger records keystrokes; rootkit hides privileged malicious activity.",
+        "Phishing is deceptive credential/data theft; spear phishing targets a specific person/organization; whaling targets senior executives.",
+        "DDoS overwhelms service availability; MITM intercepts communication; brute force tries many possibilities; credential stuffing reuses leaked credentials.",
+        "SQL injection manipulates database queries; XSS injects scripts into pages; CSRF tricks an authenticated browser into an unwanted action.",
+        "Symmetric encryption uses a shared secret key; examples include AES and ChaCha20.",
+        "Asymmetric cryptography uses public/private keys; examples include RSA and ECC.",
+        "Hashing is one-way; examples include SHA-256 and SHA-3. Hashes are not encryption.",
+        "Digital signature supports authenticity, integrity and non-repudiation; certificate binds an identity to a public key.",
+        "Use Argon2id, bcrypt, scrypt or PBKDF2 with unique salts for password hashing; do not store plaintext passwords or use plain fast SHA-256 alone.",
+        "MFA uses more than one factor; factor classes are something you know, have, or are.",
+        "Use parameterized SQL statements; output encoding for XSS; CSRF tokens/SameSite cookies where appropriate; least privilege; secure defaults.",
+        "3-2-1 backup: 3 copies, 2 media types, 1 offsite copy.",
+        "ISO/IEC 27001 = information security management systems; PCI DSS = payment card data security; OWASP Top 10 = web application risk awareness; NIST CSF = cybersecurity risk management framework; GDPR = EU data protection regulation."
+      ],
+      "examples": [
+        {
+          "example": "Authentication vs authorization",
+          "solution": "Logging in with a password is authentication; being allowed to approve a payment is authorization."
+        },
+        {
+          "example": "Digital signature",
+          "solution": "The signer signs a digest with a private key; the recipient verifies using the corresponding public key."
+        },
+        {
+          "example": "SQL injection defense",
+          "solution": "A parameterized query treats supplied values as data rather than executable SQL syntax."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Encryption",
+          "right": "Hashing",
+          "difference": "Encryption is reversible with a key; cryptographic hashing is designed as a one-way digest."
+        },
+        {
+          "left": "Authentication",
+          "right": "Authorization",
+          "difference": "Authentication establishes identity; authorization determines permissions."
+        },
+        {
+          "left": "Virus",
+          "right": "Worm",
+          "difference": "Virus attaches to a host; worm can self-replicate and spread independently."
+        },
+        {
+          "left": "Symmetric",
+          "right": "Asymmetric cryptography",
+          "difference": "Symmetric uses a shared secret; asymmetric uses a public/private key pair."
+        }
+      ],
+      "exam_traps": [
+        "A hash is not encryption and is not intended to be decrypted.",
+        "Digital signatures are not simply encrypting a message with a private key; practical signatures sign a digest using a signature scheme.",
+        "Input validation alone does not fully prevent SQL injection; use parameterized queries.",
+        "A digital certificate binds identity to a public key; it is not the private key.",
+        "A zero-day is a vulnerability exploited before a fix is available, not necessarily a vulnerability with literally zero days known."
+      ],
+      "quick_revision": [
+        "CIA = confidentiality, integrity, availability.",
+        "Authentication = who are you? Authorization = what can you do?",
+        "SQL injection → parameterized queries; XSS → output encoding; CSRF → anti-CSRF controls.",
+        "3-2-1 backup."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "data_communication_networking",
+      "title": "Data Communication and Computer Networking",
+      "definition": "Data communication is the exchange of information between devices through a transmission medium using agreed protocols.",
+      "detailed_explanation": "Networks are described by scope (PAN, LAN, MAN, WAN), topology (bus, star, ring, mesh, tree, hybrid) and architecture. The OSI model has seven conceptual layers; the TCP/IP model commonly has four layers. Encapsulation adds protocol information as data moves down the stack. TCP provides reliable ordered transport; UDP provides connectionless datagrams with lower overhead. IP provides logical addressing and routing. Switches forward frames using MAC addresses; routers forward packets between networks. DNS resolves names, DHCP assigns network configuration, ARP resolves IPv4 local-link addresses to MAC addresses, and ICMP carries diagnostic/error messages.",
+      "key_facts": [
+        "OSI: 7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical.",
+        "Mnemonic from top to bottom: All People Seem To Need Data Processing.",
+        "OSI PDU: upper layers data; transport segment (TCP) / datagram (UDP); network packet; data link frame; physical bits.",
+        "TCP/IP four-layer model: Application, Transport, Internet, Network Access.",
+        "TCP is connection-oriented and reliable/ordered; UDP is connectionless and has no built-in delivery guarantee.",
+        "IPv4 = 32-bit; IPv6 = 128-bit.",
+        "Private IPv4: 10.0.0.0/8; 172.16.0.0/12; 192.168.0.0/16.",
+        "IPv4 loopback = 127.0.0.1.",
+        "Switch commonly forwards by MAC address; router forwards by IP/network route; hub repeats signals to ports.",
+        "PAN personal; LAN local; MAN metropolitan; WAN wide; WLAN wireless LAN; VPN virtual private network; SAN storage area network.",
+        "Simplex = one-way; half-duplex = two-way, not simultaneously; full-duplex = two-way simultaneously.",
+        "Bandwidth is capacity; throughput is achieved rate; latency is delay; jitter is variation in delay; packet loss is lost packets.",
+        "Attenuation is signal weakening; noise is unwanted disturbance; modulation varies a carrier; multiplexing combines signals.",
+        "DNS resolves names; DHCP provides IP configuration; ARP maps IPv4 to MAC on a local network; ICMP supports diagnostics/errors.",
+        "TCP, UDP, IP, HTTP, DNS, SMTP, IMAP, POP3, FTP, SSH, SNMP and NTP are important protocols."
+      ],
+      "examples": [
+        {
+          "example": "OSI mapping",
+          "solution": "HTTP is application layer; TCP transport; IP network; Ethernet data link; cable/signals physical."
+        },
+        {
+          "example": "72 km/h",
+          "solution": "72 × 5/18 = 20 m/s."
+        },
+        {
+          "example": "CIDR /24",
+          "solution": "IPv4 mask 255.255.255.0; 24 network bits."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "TCP",
+          "right": "UDP",
+          "difference": "TCP provides connection-oriented reliable ordered delivery; UDP provides connectionless datagrams without TCP-style guarantees."
+        },
+        {
+          "left": "Switch",
+          "right": "Router",
+          "difference": "Switch forwards frames within a LAN using MAC addresses; router forwards packets between IP networks."
+        },
+        {
+          "left": "Bandwidth",
+          "right": "Throughput",
+          "difference": "Bandwidth is potential capacity; throughput is the achieved data rate."
+        },
+        {
+          "left": "Simplex",
+          "right": "Half-duplex / Full-duplex",
+          "difference": "Simplex one-way; half-duplex two-way but alternate; full-duplex simultaneous two-way."
+        }
+      ],
+      "exam_traps": [
+        "ARP is for IPv4 address-to-MAC resolution on a local link; IPv6 uses Neighbor Discovery rather than ARP.",
+        "A switch is usually associated with Layer 2, but multilayer switches can perform Layer 3 routing.",
+        "Default ports can be changed by administrators.",
+        "172.16.0.0/12 covers 172.16.0.0 through 172.31.255.255."
+      ],
+      "quick_revision": [
+        "OSI order: Application, Presentation, Session, Transport, Network, Data Link, Physical.",
+        "TCP reliable; UDP connectionless; IP routes packets.",
+        "HTTP 80; HTTPS 443; SSH 22; DNS 53; SMTP 25; DHCP 67/68."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "network_ports_protocols",
+      "title": "Common Protocols and Default Port Numbers",
+      "definition": "Port numbers identify application/service endpoints on a host; listed ports are conventional defaults.",
+      "detailed_explanation": "Transport protocols such as TCP and UDP use port numbers to distinguish services. A server listens on a port; clients commonly use ephemeral source ports. Some services can operate over either TCP or UDP, and deployments can use non-default ports. Port knowledge is a common factual MCQ area.",
+      "key_facts": [
+        "HTTP TCP 80; HTTPS TCP 443.",
+        "FTP control TCP 21; FTP data traditionally TCP 20 in active mode.",
+        "SSH TCP 22; Telnet TCP 23.",
+        "SMTP TCP 25; DNS TCP/UDP 53; DHCP UDP 67 server and 68 client.",
+        "TFTP UDP 69; POP3 TCP 110; NTP UDP 123; IMAP TCP 143.",
+        "SNMP UDP 161 requests and 162 traps; LDAP TCP/UDP 389; SMB TCP 445.",
+        "SMTP submission commonly 587; implicit TLS SMTP 465; IMAPS 993; POP3S 995; LDAPS 636.",
+        "MySQL TCP 3306; RDP TCP/UDP 3389; PostgreSQL TCP 5432."
+      ],
+      "examples": [],
+      "comparison_tables": [
+        {
+          "left": "SMTP",
+          "right": "POP3 / IMAP",
+          "difference": "SMTP sends email; POP3 and IMAP retrieve/synchronize email."
+        },
+        {
+          "left": "FTP",
+          "right": "SFTP",
+          "difference": "FTP is a separate file-transfer protocol; SFTP transfers files over SSH."
+        },
+        {
+          "left": "DNS",
+          "right": "DHCP",
+          "difference": "DNS resolves names; DHCP assigns IP configuration."
+        }
+      ],
+      "exam_traps": [
+        "Port numbers are defaults, not immutable requirements.",
+        "FTP has separate control and data connections in traditional FTP.",
+        "DNS commonly uses UDP but also TCP in several situations, including zone transfers and large/truncated responses."
+      ],
+      "quick_revision": [
+        "HTTP 80; HTTPS 443; SSH 22; DNS 53; SMTP 25; POP3 110; IMAP 143; RDP 3389."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "operating_systems",
+      "title": "Operating Systems",
+      "definition": "An operating system manages computer hardware and provides services and abstractions for applications and users.",
+      "detailed_explanation": "The OS manages processes, memory, files, devices, security and user interaction. A process is an executing program instance with its own address space; threads are execution paths within a process and generally share its resources. Scheduling algorithms decide which ready process receives CPU time. Deadlock requires four Coffman conditions: mutual exclusion, hold and wait, no preemption and circular wait. Memory management includes paging, segmentation and virtual memory. A page fault occurs when a referenced page is not in physical memory. Thrashing occurs when excessive paging severely degrades performance.",
+      "key_facts": [
+        "OS functions: process, memory, file, device, storage, security and user-interface management.",
+        "Types include batch, time-sharing, distributed, network, real-time, multiprocessing and embedded OS.",
+        "Process states commonly include new, ready, running, waiting/blocked and terminated.",
+        "Process has its own address space; threads within a process share memory/resources.",
+        "FCFS = first come first served; SJF = shortest job first; SRTF = shortest remaining time first; Round Robin uses a time quantum; Priority scheduling uses priority.",
+        "Deadlock conditions: mutual exclusion, hold and wait, no preemption, circular wait.",
+        "Paging divides virtual memory into fixed-size pages and physical memory into frames.",
+        "Segmentation divides a program into logical variable-sized segments.",
+        "Virtual memory provides an address-space abstraction and uses secondary storage to back pages not resident in RAM.",
+        "Page fault occurs when a needed page is not currently resident in physical memory.",
+        "Thrashing is excessive paging that causes poor performance.",
+        "Fragmentation can be internal or external."
+      ],
+      "examples": [
+        {
+          "example": "Deadlock prevention",
+          "solution": "Break at least one Coffman condition, such as imposing a global resource ordering to prevent circular wait."
+        },
+        {
+          "example": "Round Robin",
+          "solution": "Each ready process receives CPU for up to a fixed time quantum, then may be preempted and placed at the queue's end."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Process",
+          "right": "Thread",
+          "difference": "Process has an independent address space; threads share resources within a process."
+        },
+        {
+          "left": "Paging",
+          "right": "Segmentation",
+          "difference": "Paging uses fixed-size pages/frames; segmentation uses logical variable-sized segments."
+        },
+        {
+          "left": "FCFS",
+          "right": "Round Robin",
+          "difference": "FCFS runs in arrival order; Round Robin assigns each process a time slice."
+        }
+      ],
+      "exam_traps": [
+        "A page fault does not always indicate an error; it is a normal virtual-memory event.",
+        "Deadlock requires all four Coffman conditions simultaneously.",
+        "A thread is not the same as a process.",
+        "Round Robin performance depends strongly on time quantum."
+      ],
+      "quick_revision": [
+        "Deadlock: mutual exclusion, hold-and-wait, no-preemption, circular-wait.",
+        "Paging fixed-size; segmentation logical variable-size.",
+        "Round Robin = time quantum."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "cloud_virtualization_datacenter",
+      "title": "Cloud Computing, Virtualization and Data Centres",
+      "definition": "Cloud computing provides on-demand network access to shared configurable computing resources; virtualization abstracts physical resources into logical resources.",
+      "detailed_explanation": "Cloud service models describe how much of the stack the provider manages. IaaS supplies virtualized infrastructure; PaaS supplies a managed application platform; SaaS supplies complete applications. Deployment models include public, private, hybrid and community clouds. A hypervisor creates and manages virtual machines. Type 1 hypervisors run directly on hardware; Type 2 hypervisors run on a host OS. Containers package applications and dependencies while generally sharing the host kernel. Data centres combine servers, storage, networking, power, cooling, physical security, fire protection and monitoring. Uptime Institute tiers describe infrastructure capability, including maintainability and fault tolerance.",
+      "key_facts": [
+        "IaaS = infrastructure; PaaS = platform; SaaS = software.",
+        "Deployment models: public, private, hybrid, community.",
+        "Type 1 hypervisor is bare-metal; Type 2 is hosted.",
+        "VMware ESXi is Type 1; VirtualBox is Type 2; Hyper-V is generally classified as Type 1.",
+        "Containers generally share host OS kernel; VMs include a guest OS.",
+        "Docker is associated with containerization; Kubernetes orchestrates containers.",
+        "Cloud benefits: elasticity, scalability, rapid provisioning, geographic reach and pay-as-you-go pricing.",
+        "Cloud risks: misconfiguration, vendor lock-in, outage, data residency/compliance, data breach and shared-responsibility confusion.",
+        "Data centre components include servers, storage, routers/switches, UPS, generators, cooling, fire suppression and access control.",
+        "Tier I basic; Tier II redundant capacity components; Tier III concurrently maintainable; Tier IV fault tolerant."
+      ],
+      "examples": [
+        {
+          "example": "SaaS",
+          "solution": "A user accesses a complete application such as hosted email or office software."
+        },
+        {
+          "example": "IaaS",
+          "solution": "A customer provisions virtual machines, storage and networking while managing OS and applications."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "IaaS",
+          "right": "PaaS",
+          "difference": "IaaS provides virtualized infrastructure; PaaS provides a managed application platform/runtime."
+        },
+        {
+          "left": "VM",
+          "right": "Container",
+          "difference": "VM virtualizes hardware and runs a guest OS; container shares host kernel and packages app dependencies."
+        },
+        {
+          "left": "Type 1 hypervisor",
+          "right": "Type 2 hypervisor",
+          "difference": "Type 1 runs directly on hardware; Type 2 runs on a host OS."
+        },
+        {
+          "left": "Scalability",
+          "right": "Elasticity",
+          "difference": "Scalability is ability to handle growth; elasticity is dynamic expansion/contraction with demand."
+        }
+      ],
+      "exam_traps": [
+        "Cloud does not automatically mean public cloud.",
+        "A container is not simply a small virtual machine; it shares the host kernel.",
+        "Tier III is concurrently maintainable; Tier IV is fault tolerant.",
+        "Cloud provider/customer responsibilities vary by service model."
+      ],
+      "quick_revision": [
+        "IaaS/PaaS/SaaS = infrastructure/platform/software.",
+        "Type 1 bare-metal; Type 2 hosted.",
+        "Tier III maintainable; Tier IV fault tolerant."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "big_data_analytics",
+      "title": "Big Data and Data Analytics",
+      "definition": "Big Data describes datasets whose scale, speed or complexity requires specialized storage, processing and analytical approaches.",
+      "detailed_explanation": "The commonly cited 5 Vs are Volume, Velocity, Variety, Veracity and Value. Data warehouses hold curated data for analysis; data lakes can store raw data in many formats. ETL extracts, transforms and then loads data; ELT loads before transformation. Hadoop is an ecosystem for distributed storage/processing; HDFS is its distributed file system; MapReduce is a distributed processing model. Apache Spark is a distributed processing engine; Kafka is a distributed event-streaming platform. Analytics can be descriptive, diagnostic, predictive or prescriptive.",
+      "key_facts": [
+        "5 Vs: Volume, Velocity, Variety, Veracity, Value.",
+        "Volume = amount; Velocity = speed; Variety = formats; Veracity = trust/quality; Value = usefulness.",
+        "Data warehouse is curated/structured for analytics; data lake can retain raw structured, semi-structured and unstructured data.",
+        "ETL = Extract, Transform, Load; ELT = Extract, Load, Transform.",
+        "Hadoop is a distributed data ecosystem; HDFS is Hadoop Distributed File System; MapReduce is a processing model.",
+        "Spark is a distributed data-processing engine; Kafka is an event-streaming platform.",
+        "Descriptive analytics asks what happened; diagnostic asks why; predictive asks what may happen; prescriptive asks what should be done."
+      ],
+      "examples": [
+        {
+          "example": "Bank fraud detection",
+          "solution": "Streaming transaction data can be processed to identify unusual patterns and score transactions for possible fraud."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "ETL",
+          "right": "ELT",
+          "difference": "ETL transforms before loading into target; ELT loads data first and transforms in target environment."
+        },
+        {
+          "left": "Data warehouse",
+          "right": "Data lake",
+          "difference": "Warehouse stores curated analytical data; lake can retain raw data in diverse formats."
+        },
+        {
+          "left": "Spark",
+          "right": "Kafka",
+          "difference": "Spark is a distributed processing engine; Kafka is a distributed event-streaming platform."
+        }
+      ],
+      "exam_traps": [
+        "Big Data is not defined by volume alone; velocity, variety and other Vs matter.",
+        "HDFS is storage, not the same thing as MapReduce.",
+        "Kafka is not simply a database."
+      ],
+      "quick_revision": [
+        "5 Vs: Volume, Velocity, Variety, Veracity, Value.",
+        "ETL transform before load; ELT load before transform."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "emerging_technologies",
+      "title": "Emerging Technologies: AI, IoT, Blockchain, 5G and Quantum",
+      "definition": "Emerging technologies are developing tools and architectures with significant potential to change products, services and operations.",
+      "detailed_explanation": "Artificial Intelligence is the broad field of systems performing tasks associated with intelligence. Machine Learning learns patterns from data; deep learning uses multi-layer neural networks. Supervised learning uses labeled data; unsupervised learning finds structure in unlabeled data; reinforcement learning learns through rewards and penalties. Classification predicts categories; regression predicts numeric values; clustering groups similar observations. IoT connects physical devices; edge computing processes data near its source. Blockchain is a distributed ledger using cryptographic linking and consensus. A smart contract is executable code deployed to a blockchain. Quantum computing uses quantum phenomena such as superposition and entanglement. 5G is a fifth-generation mobile network; AR overlays digital content on the real world; VR provides immersive virtual environments; digital twins model physical assets or processes.",
+      "key_facts": [
+        "AI is broad; ML is a subset of AI; deep learning is a subset of ML.",
+        "Supervised learning uses labeled data; unsupervised learning uses unlabeled data; reinforcement learning uses reward/penalty feedback.",
+        "Classification predicts a category; regression predicts a numeric value; clustering groups observations.",
+        "NLP processes human language; computer vision processes images/video; generative AI creates new content.",
+        "IoT connects physical objects/devices; edge computing processes close to data sources.",
+        "Blockchain is a distributed ledger; not every blockchain is public or uses mining.",
+        "Proof of Work uses computational work; Proof of Stake uses validators and staked assets.",
+        "Smart contracts are programs executed by blockchain infrastructure.",
+        "RPA automates repetitive rule-based tasks; digital twin is a virtual representation of a physical system.",
+        "AR augments real-world view; VR provides an immersive virtual environment.",
+        "Quantum computing uses quantum states; it is not simply a faster conventional computer for every task.",
+        "Post-quantum cryptography is designed to resist attacks by sufficiently capable quantum computers."
+      ],
+      "examples": [
+        {
+          "example": "Supervised learning",
+          "solution": "Train a classifier on labeled examples such as transactions marked fraudulent or legitimate."
+        },
+        {
+          "example": "Edge computing",
+          "solution": "A sensor gateway processes data locally rather than sending every raw reading to a distant cloud."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "AI",
+          "right": "Machine Learning",
+          "difference": "AI is the broad field; ML is an approach in which systems learn patterns from data."
+        },
+        {
+          "left": "AR",
+          "right": "VR",
+          "difference": "AR overlays digital content on the real world; VR creates an immersive virtual environment."
+        },
+        {
+          "left": "Blockchain",
+          "right": "CBDC",
+          "difference": "Blockchain is a possible ledger technology; CBDC is a form of central bank money and need not use blockchain."
+        }
+      ],
+      "exam_traps": [
+        "AI and ML are not synonyms.",
+        "Blockchain does not necessarily require mining or a public network.",
+        "A CBDC does not necessarily use distributed ledger technology.",
+        "Quantum computers are not faster for all workloads."
+      ],
+      "quick_revision": [
+        "AI > ML > deep learning.",
+        "Supervised = labeled; unsupervised = unlabeled; reinforcement = reward.",
+        "IoT = connected devices; edge = compute near source."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "post_quantum_cryptography",
+      "title": "Post-Quantum Cryptography: NIST Standards",
+      "definition": "Post-quantum cryptography (PQC) refers to cryptographic algorithms designed to remain secure against attacks by quantum computers.",
+      "detailed_explanation": "NIST finalized three foundational PQC standards in August 2024. FIPS 203 specifies ML-KEM, a key-encapsulation mechanism based on the CRYSTALS-Kyber algorithm family. FIPS 204 specifies ML-DSA, a digital-signature standard based on CRYSTALS-Dilithium. FIPS 205 specifies SLH-DSA, a stateless hash-based digital-signature standard based on SPHINCS+. In March 2025 NIST selected HQC as an additional algorithm for standardization for key establishment. These are standards and algorithm families; they are not interchangeable.",
+      "key_facts": [
+        "FIPS 203 = ML-KEM = key encapsulation/key establishment.",
+        "FIPS 204 = ML-DSA = digital signatures.",
+        "FIPS 205 = SLH-DSA = stateless hash-based digital signatures.",
+        "HQC was selected by NIST in March 2025 for additional post-quantum key-encapsulation standardization.",
+        "PQC is different from quantum cryptography; PQC runs on conventional computers."
+      ],
+      "examples": [],
+      "comparison_tables": [
+        {
+          "left": "PQC",
+          "right": "Quantum cryptography",
+          "difference": "PQC uses classical algorithms designed to resist quantum attacks; quantum cryptography uses quantum physical effects."
+        },
+        {
+          "left": "ML-KEM",
+          "right": "ML-DSA",
+          "difference": "ML-KEM is for key encapsulation; ML-DSA is for digital signatures."
+        }
+      ],
+      "exam_traps": [
+        "FIPS 203 is not the signature standard; it is ML-KEM.",
+        "Do not confuse ML-DSA and SLH-DSA.",
+        "PQC is not the same as quantum computing."
+      ],
+      "quick_revision": [
+        "203 = ML-KEM; 204 = ML-DSA; 205 = SLH-DSA."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "fintech_payment_cbdc",
+      "title": "Fintech, Payment Systems and Central Bank Digital Currency",
+      "definition": "Fintech applies technology to financial services; a payment system transfers funds and settles obligations; a CBDC is digital central bank money.",
+      "detailed_explanation": "Fintech includes mobile financial services, digital wallets, instant payments, online lending, AI credit scoring, regtech and open banking. Payment systems may include clearing and settlement stages. Clearing calculates obligations; settlement discharges them by transferring funds. RTGS settles qualifying payments individually in real time on a gross basis. Batch electronic transfers process groups of payment instructions. Card switches support interoperability between participating institutions. SWIFT is a financial messaging network and is not itself a settlement system. A CBDC is a direct liability of a central bank denominated in sovereign currency. Retail CBDC targets households/businesses; wholesale CBDC targets financial institutions. CBDC may use distributed ledger technology or conventional centralized infrastructure.",
+      "key_facts": [
+        "Fintech = Financial Technology.",
+        "RTGS = real-time gross settlement; transactions settle individually rather than netted as a batch.",
+        "Clearing calculates/validates obligations; settlement transfers funds to discharge them.",
+        "SWIFT provides secure financial messaging; it is not itself a payment settlement system.",
+        "CBDC is digital central bank money and a direct liability of the central bank.",
+        "Retail CBDC serves individuals/businesses; wholesale CBDC serves financial institutions.",
+        "CBDC does not necessarily require blockchain.",
+        "CBDC challenges include privacy, cybersecurity, bank disintermediation, financial stability, offline access and interoperability.",
+        "Bangladesh: BACPS = Bangladesh Automated Cheque Processing System; BEFTN = Bangladesh Electronic Funds Transfer Network; NPSB = National Payment Switch Bangladesh; BD-RTGS = Bangladesh Real Time Gross Settlement; BACH = Bangladesh Automated Clearing House.",
+        "IDTP is the Interoperable Digital Transaction Platform branded Binimoy.",
+        "TakaPay is Bangladesh's national card scheme, launched 12 June 2024.",
+        "MFS means Mobile Financial Services; PSP means Payment Service Provider; PSO means Payment System Operator.",
+        "BACPS uses cheque imaging/truncation; BEFTN handles electronic credit/debit transfers; NPSB enables interoperability; RTGS supports real-time gross settlement.",
+        "Bangladesh MFS examples: bKash, Rocket, Nagad, Upay and mCash; service ownership/regulatory arrangements should be checked against current official information."
+      ],
+      "examples": [
+        {
+          "example": "RTGS",
+          "solution": "A qualifying interbank payment is settled individually in real time on a gross basis."
+        },
+        {
+          "example": "BEFTN",
+          "solution": "A bank sends electronic credit or debit transfer instructions through the network."
+        },
+        {
+          "example": "Retail vs wholesale CBDC",
+          "solution": "Retail is intended for public use; wholesale is intended for financial institutions."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "RTGS",
+          "right": "Batch EFT",
+          "difference": "RTGS settles individual payments in real time on a gross basis; batch EFT processes payment instructions in batches."
+        },
+        {
+          "left": "SWIFT",
+          "right": "RTGS",
+          "difference": "SWIFT is a financial messaging network; RTGS is a settlement mechanism/system."
+        },
+        {
+          "left": "CBDC",
+          "right": "Cryptocurrency",
+          "difference": "CBDC is central-bank liability in sovereign currency; cryptocurrency is generally not a liability of a central bank."
+        },
+        {
+          "left": "CBDC",
+          "right": "MFS/e-money",
+          "difference": "CBDC is a central bank liability; MFS/e-money is a claim on or service of a private provider/bank under its legal structure."
+        }
+      ],
+      "exam_traps": [
+        "Do not say every CBDC uses blockchain.",
+        "Do not confuse clearing with settlement.",
+        "Do not confuse SWIFT messaging with settlement.",
+        "TakaPay is a card scheme, not a CBDC.",
+        "RTGS = gross and real time; BEFTN is electronic funds transfer; BACPS is cheque processing."
+      ],
+      "quick_revision": [
+        "Bangladesh payment systems: BACPS cheques; BEFTN electronic transfers; NPSB interoperability; BD-RTGS gross real-time settlement; Binimoy IDTP; TakaPay national card scheme.",
+        "CBDC = central-bank liability; retail public, wholesale financial institutions."
+      ],
+      "formulas": []
+    }
+  ],
+  "iq_and_mathematics": [
+    {
+      "id": "percentage_ratio_average",
+      "title": "Percentages, Ratios and Averages",
+      "definition": "Arithmetic methods for comparing quantities and summarizing data.",
+      "detailed_explanation": "Percentage expresses a quantity per hundred. Ratio compares quantities by division; proportion states that two ratios are equal. Average is the arithmetic mean. For successive percentage changes, multiply the change factors or use the shortcut a+b+ab/100, with decreases represented as negative values. A replacement changes the average by the change in total divided by the number of observations.",
+      "key_facts": [
+        "Percentage = part/whole × 100.",
+        "To find x% of N, calculate N×x/100.",
+        "Successive percentage changes a and b give net change a+b+ab/100.",
+        "Ratio 2:3 has 5 total parts; if total is 100, parts are 40 and 60.",
+        "Direct proportion: both quantities move in the same direction; inverse proportion: one increases as the other decreases, under the stated model.",
+        "Average = sum/count; total = average×count.",
+        "Replacement shortcut: new average = old average + (new value − old value)/count."
+      ],
+      "examples": [
+        {
+          "example": "15% of 240",
+          "solution": "10% = 24; 5% = 12; total = 36."
+        },
+        {
+          "example": "Increase 20%, then decrease 20%",
+          "solution": "20 − 20 + (20×−20)/100 = −4%; net decrease is 4%."
+        },
+        {
+          "example": "Average of 10 values rises by 2",
+          "solution": "Total increased by 10×2 = 20."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Percentage increase",
+          "right": "Percentage-point increase",
+          "difference": "A percentage increase is relative to the original value; percentage points are the arithmetic difference between two percentages."
+        }
+      ],
+      "exam_traps": [
+        "Profit percentage is based on cost price; discount percentage is based on marked price.",
+        "A 20% rise followed by a 20% fall is not zero net change.",
+        "Do not confuse ratio parts with actual values."
+      ],
+      "quick_revision": [
+        "Memorize fraction-percentage pairs: 1/2=50%; 1/3≈33.33%; 1/4=25%; 1/5=20%; 1/8=12.5%; 1/10=10%; 1/16=6.25%; 1/20=5%; 1/25=4%."
+      ],
+      "formulas": [
+        "Percentage = part/whole × 100.",
+        "Successive change = a + b + ab/100.",
+        "Average = sum/n."
+      ]
+    },
+    {
+      "id": "profit_interest",
+      "title": "Profit, Loss, Discount and Interest",
+      "definition": "Commercial arithmetic used to calculate selling prices, returns and borrowing costs.",
+      "detailed_explanation": "Cost price (CP) is the acquisition cost; selling price (SP) is the sale price; marked price (MP) is the listed price. Profit occurs when SP exceeds CP; loss occurs when SP is below CP. Simple interest is calculated only on principal; compound interest adds interest to principal at each compounding period. For a two-year annual-compounding example, compound interest exceeds simple interest by P(R/100)^2.",
+      "key_facts": [
+        "Profit = SP − CP; loss = CP − SP.",
+        "Profit% = profit/CP×100; loss% = loss/CP×100.",
+        "Discount = MP − SP; discount% = discount/MP×100.",
+        "Simple interest SI = PRT/100.",
+        "Compound amount A = P(1+R/100)^T for annual compounding; CI=A−P.",
+        "For two years with annual compounding, CI−SI = P(R/100)^2."
+      ],
+      "examples": [
+        {
+          "example": "CP=800, SP=1000",
+          "solution": "Profit=200; profit%=200/800×100=25%."
+        },
+        {
+          "example": "P=10,000, R=10%, T=2 years",
+          "solution": "SI=2,000; CI=2,100; difference=100."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Simple interest",
+          "right": "Compound interest",
+          "difference": "Simple interest is calculated on original principal; compound interest is calculated on principal plus accumulated interest."
+        }
+      ],
+      "exam_traps": [
+        "Profit percentage denominator is CP, not SP.",
+        "Discount percentage denominator is MP.",
+        "Check compounding frequency before using compound-interest formula."
+      ],
+      "quick_revision": [
+        "SI=PRT/100; compound amount=P(1+R/100)^T."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "time_work_pipes",
+      "title": "Time and Work; Pipes and Cisterns",
+      "definition": "Work-rate problems combine the rates of people or machines.",
+      "detailed_explanation": "If a worker completes a job in n days, the worker's one-day rate is 1/n of the job. When workers cooperate, add their rates. For pipes, filling is positive and emptying is negative. The formula AB/(A+B) gives the combined time for two workers whose individual completion times are A and B, when both work at constant rates.",
+      "key_facts": [
+        "One-day work = 1 / days required.",
+        "Combined rate = sum of individual rates.",
+        "Two workers taking A and B days together take AB/(A+B) days.",
+        "Filling pipe contributes positive rate; emptying pipe contributes negative rate.",
+        "If workers are equally efficient, more workers generally means fewer days in inverse proportion."
+      ],
+      "examples": [
+        {
+          "example": "A takes 10 days; B takes 15 days",
+          "solution": "Rate=1/10+1/15=1/6; together they take 6 days."
+        },
+        {
+          "example": "Pipe fills in 6 hours; outlet empties in 12 hours",
+          "solution": "Net rate=1/6−1/12=1/12; tank fills in 12 hours."
+        }
+      ],
+      "comparison_tables": [],
+      "exam_traps": [
+        "Do not add completion times; add work rates.",
+        "Check whether a pipe fills or empties."
+      ],
+      "quick_revision": [
+        "Convert times to rates first; add rates; invert the final rate."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "speed_distance_trains_boats",
+      "title": "Speed, Distance, Trains and Boats",
+      "definition": "Motion problems relate speed, distance and time, including relative motion.",
+      "detailed_explanation": "Speed equals distance divided by time. Convert km/h to m/s by multiplying by 5/18; convert m/s to km/h by multiplying by 18/5. Relative speed is added for objects moving in opposite directions and subtracted for objects moving in the same direction. A train crossing a pole travels its own length; crossing a platform requires train length plus platform length. A boat's downstream speed is boat speed in still water plus stream speed; upstream speed is the difference.",
+      "key_facts": [
+        "Speed = distance/time; distance=speed×time; time=distance/speed.",
+        "km/h to m/s: multiply by 5/18; m/s to km/h: multiply by 18/5.",
+        "Opposite directions: add speeds; same direction: subtract speeds.",
+        "Train crossing pole: distance = train length.",
+        "Train crossing platform: distance = train length + platform length.",
+        "Downstream = boat + stream; upstream = boat − stream.",
+        "Still-water boat speed = (downstream+upstream)/2; stream speed=(downstream−upstream)/2."
+      ],
+      "examples": [
+        {
+          "example": "72 km/h",
+          "solution": "72×5/18=20 m/s."
+        },
+        {
+          "example": "Boat downstream 12 km/h, upstream 8 km/h",
+          "solution": "Boat in still water=10 km/h; stream=2 km/h."
+        }
+      ],
+      "comparison_tables": [],
+      "exam_traps": [
+        "For train crossing, include platform length only when a platform/bridge is crossed.",
+        "Use relative speed, not individual speed, for two moving objects."
+      ],
+      "quick_revision": [
+        "Opposite directions add; same direction subtract.",
+        "Train crossing distance includes train length and any platform length."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "mixture_ages_numbers",
+      "title": "Mixtures, Ages, Number Systems, LCM and HCF",
+      "definition": "Common arithmetic word problems involving ratios, divisibility and number properties.",
+      "detailed_explanation": "Mixture questions can be solved with alligation when two components of different values produce a target mean. Age problems translate verbal relationships into equations. LCM is the smallest positive common multiple; HCF/GCD is the greatest common divisor. For two positive integers, product = LCM×HCF. Divisibility tests and unit-digit cycles can shorten calculations.",
+      "key_facts": [
+        "Alligation ratio (cheaper:dearer) = (dearer price−mean):(mean−cheaper price).",
+        "Age questions: define an unknown and translate each statement into an equation.",
+        "For two positive integers, LCM×HCF=product.",
+        "Divisible by 2: last digit even; 3/9: digit sum divisible by 3/9; 4: last two digits divisible by 4; 5: ends 0 or 5; 8: last three digits divisible by 8; 10: ends 0; 11: alternating digit-sum difference divisible by 11.",
+        "Unit-digit cycles: powers of 2 cycle 2,4,8,6; powers of 3 cycle 3,9,7,1; powers of 7 cycle 7,9,3,1; powers of 9 cycle 9,1."
+      ],
+      "examples": [
+        {
+          "example": "Mix Tk 20/kg and Tk 40/kg to obtain Tk 30/kg",
+          "solution": "Ratio cheaper:dearer=(40−30):(30−20)=1:1."
+        },
+        {
+          "example": "Unit digit of 7^23",
+          "solution": "Cycle length 4; 23 mod 4=3; third cycle digit is 3."
+        }
+      ],
+      "comparison_tables": [],
+      "exam_traps": [
+        "The LCM×HCF identity applies to two positive integers.",
+        "In unit-digit cycles, remainder zero corresponds to the last item in the cycle."
+      ],
+      "quick_revision": [
+        "Alligation: cross-difference ratio.",
+        "For powers, find the unit-digit cycle and reduce the exponent modulo cycle length."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "algebra_series",
+      "title": "Algebra, Equations and Number Series",
+      "definition": "Algebra uses symbols to express relationships; series questions identify rules generating sequences.",
+      "detailed_explanation": "Use algebraic identities to simplify expressions and factorize. For quadratic ax²+bx+c=0, the discriminant b²−4ac determines the nature of roots. Arithmetic progressions have a constant difference; geometric progressions have a constant ratio. Missing-number questions often use first differences, second differences, ratios, alternating patterns, squares, cubes, primes or combined operations.",
+      "key_facts": [
+        "(a+b)²=a²+2ab+b²; (a−b)²=a²−2ab+b².",
+        "a²−b²=(a−b)(a+b).",
+        "a³+b³=(a+b)(a²−ab+b²); a³−b³=(a−b)(a²+ab+b²).",
+        "Quadratic roots: x=[−b±√(b²−4ac)]/(2a).",
+        "Discriminant D>0: two distinct real roots; D=0: equal real roots; D<0: no real roots.",
+        "AP nth term = a+(n−1)d; AP sum = n[2a+(n−1)d]/2.",
+        "GP nth term = ar^(n−1); finite GP sum = a(r^n−1)/(r−1), for r≠1.",
+        "Infinite GP sum = a/(1−r) when |r|<1.",
+        "Common sequences: natural numbers, odd/even numbers, squares, cubes, Fibonacci numbers and primes."
+      ],
+      "examples": [
+        {
+          "example": "3, 7, 15, 31, ?",
+          "solution": "Each term is previous term ×2 +1; answer 63."
+        },
+        {
+          "example": "2, 5, 8, 11, ...",
+          "solution": "AP with a=2 and d=3."
+        },
+        {
+          "example": "2, 6, 18, 54, ...",
+          "solution": "GP with a=2 and r=3."
+        }
+      ],
+      "comparison_tables": [],
+      "exam_traps": [
+        "Check differences before guessing a multiplication pattern.",
+        "For alternating sequences, separate odd-position and even-position terms.",
+        "Infinite GP formula requires |r|<1."
+      ],
+      "quick_revision": [
+        "Series checklist: differences → second differences → ratios → alternating terms → squares/cubes/primes."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "geometry_mensuration",
+      "title": "Geometry and Mensuration",
+      "definition": "Geometry studies shapes, angles and spatial relationships; mensuration calculates lengths, areas, surface areas and volumes.",
+      "detailed_explanation": "Use angle sums and standard formulas. Triangle angles sum to 180°; quadrilateral interior angles sum to 360°; a convex n-gon has interior-angle sum (n−2)×180°. Pythagoras applies to right triangles. Scaling is useful: doubling a length scale multiplies area by four and volume by eight.",
+      "key_facts": [
+        "Triangle angle sum = 180°; quadrilateral = 360°.",
+        "Interior-angle sum of n-sided polygon = (n−2)×180°.",
+        "Exterior angles of a convex polygon sum to 360°.",
+        "Pythagorean theorem: a²+b²=c² for a right triangle.",
+        "Square area a², perimeter 4a; rectangle area lb, perimeter 2(l+b).",
+        "Triangle area bh/2; circle area πr²; circumference 2πr.",
+        "Parallelogram area bh; trapezium area (a+b)h/2.",
+        "Cube volume a³; cuboid volume lbh; cylinder πr²h; cone πr²h/3; sphere 4πr³/3; hemisphere 2πr³/3."
+      ],
+      "examples": [
+        {
+          "example": "Circle radius doubles",
+          "solution": "Area becomes four times because area depends on r²."
+        },
+        {
+          "example": "All dimensions of a cube double",
+          "solution": "Volume becomes eight times because volume depends on side³."
+        }
+      ],
+      "comparison_tables": [],
+      "exam_traps": [
+        "Area scales with square of linear scale; volume scales with cube.",
+        "Use consistent units before calculating."
+      ],
+      "quick_revision": [
+        "Memorize standard area, perimeter and volume formulas."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "probability_permutation_combination",
+      "title": "Probability, Permutations and Combinations",
+      "definition": "Probability quantifies likelihood; permutations count ordered arrangements; combinations count selections where order does not matter.",
+      "detailed_explanation": "For equally likely outcomes, probability is favourable outcomes divided by total outcomes. The complement rule is often faster: P(not A)=1−P(A). A permutation counts arrangements where order matters; a combination counts selections where order does not matter. Factorials multiply positive integers down to 1, with 0!=1.",
+      "key_facts": [
+        "0≤P(E)≤1.",
+        "P(E)=favourable equally likely outcomes/total equally likely outcomes.",
+        "P(not E)=1−P(E).",
+        "nPr=n!/(n−r)!.",
+        "nCr=n!/[r!(n−r)!].",
+        "Permutation = arrange; combination = select.",
+        "nC0=1; nCn=1; nCr=nC(n−r)."
+      ],
+      "examples": [
+        {
+          "example": "Even number on a fair die",
+          "solution": "Favourable outcomes 2,4,6; probability=3/6=1/2."
+        },
+        {
+          "example": "Choose 3 from 5",
+          "solution": "5C3=10; order does not matter."
+        },
+        {
+          "example": "Arrange 3 from 5",
+          "solution": "5P3=5×4×3=60; order matters."
+        }
+      ],
+      "comparison_tables": [],
+      "exam_traps": [
+        "Ensure outcomes are equally likely before using the simple ratio formula.",
+        "Committee selection is generally combination; seating/arrangement is generally permutation."
+      ],
+      "quick_revision": [
+        "Order matters → permutation; order does not matter → combination."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "data_interpretation",
+      "title": "Data Interpretation",
+      "definition": "Data interpretation extracts numerical conclusions from tables, bar charts, line graphs and pie charts.",
+      "detailed_explanation": "Read the question before scanning the chart. Identify units, dates, categories and denominators. Calculate only the values needed. Growth rate is measured relative to the old value. Pie-chart angle is the category's share of the total multiplied by 360 degrees. Be careful to distinguish percentage from percentage points.",
+      "key_facts": [
+        "Percentage = part/total×100.",
+        "Growth%=(new−old)/old×100.",
+        "Average=total/number of observations.",
+        "Pie chart angle=value/total×360°.",
+        "Ratio comparisons require consistent units.",
+        "Check chart axis scales; axes may not start at zero."
+      ],
+      "examples": [
+        {
+          "example": "200 employees; 120 male and 80 female",
+          "solution": "Male=60%; female=40%."
+        },
+        {
+          "example": "Female count rises from 80 to 100",
+          "solution": "Growth=(100−80)/80×100=25%."
+        }
+      ],
+      "comparison_tables": [],
+      "exam_traps": [
+        "A 10 percentage-point rise is not necessarily a 10% rise.",
+        "Always check whether figures are in units, thousands, millions or percentages."
+      ],
+      "quick_revision": [
+        "Read question first; inspect only relevant values; check denominator and units."
+      ],
+      "formulas": []
+    },
+    {
+      "id": "verbal_logical_reasoning",
+      "title": "Verbal and Logical Reasoning",
+      "definition": "Reasoning questions test relationships, deductions, patterns and the ability to follow constraints.",
+      "detailed_explanation": "Analogy questions ask for a matching relationship. Classification finds the item that does not share the common property. Coding-decoding often uses alphabet shifts, reverse alphabets or position values. Blood relations are easier with a family tree; directions with a coordinate sketch. Syllogisms must be solved using only the stated premises. Seating arrangements require diagrams and careful attention to facing direction. Ranking, clock, calendar, dice and non-verbal pattern questions use compact formulas or visual tracking.",
+      "key_facts": [
+        "Analogy: identify the relationship, not just a surface similarity.",
+        "Alphabet positions A=1 through Z=26; coding may use forward/backward shifts or reverse order.",
+        "Draw a family tree for blood relations.",
+        "Direction sketch: North up, South down, East right, West left.",
+        "Total people = rank from top + rank from bottom − 1.",
+        "Syllogism: accept only conclusions that necessarily follow; do not add assumptions.",
+        "Clock angle = |30H−5.5M| degrees; take smaller angle if result exceeds 180°.",
+        "Ordinary year = 365 days = 1 odd day; leap year = 366 days = 2 odd days.",
+        "Leap year: divisible by 4, except century years must be divisible by 400.",
+        "Cube painted on all faces and cut into n³ cubes: 3 painted faces=8; 2 faces=12(n−2); 1 face=6(n−2)²; 0 faces=(n−2)³, for n≥2.",
+        "Mirror image reverses left/right; water image reverses top/bottom.",
+        "Seating arrangements: place most constrained clues first; mark inward/outward facing carefully."
+      ],
+      "examples": [
+        {
+          "example": "CAT → DBU; DOG → ?",
+          "solution": "Each letter shifts forward by one; DOG becomes EPH."
+        },
+        {
+          "example": "Rank 12th from top and 19th from bottom",
+          "solution": "Total=12+19−1=30."
+        },
+        {
+          "example": "At 3:00",
+          "solution": "Clock angle=|30×3−5.5×0|=90°."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Mirror image",
+          "right": "Water image",
+          "difference": "Mirror image reverses left/right; water image reverses top/bottom."
+        },
+        {
+          "left": "Statement",
+          "right": "Assumption",
+          "difference": "A statement is given information; an assumption is an unstated premise and should not be added unless the question asks for it."
+        }
+      ],
+      "exam_traps": [
+        "For rank from both ends subtract 1 because the person is counted twice.",
+        "For clock angles, take the smaller angle.",
+        "A century year is leap only if divisible by 400.",
+        "Do not infer that two groups overlap in a syllogism unless the premises require it."
+      ],
+      "quick_revision": [
+        "Draw, do not mentally juggle: family tree, direction map, seating diagram, Venn diagram.",
+        "Clock angle = |30H−5.5M|."
+      ],
+      "formulas": []
+    }
+  ],
+  "general_knowledge": {
+    "bangladesh_current_snapshot": {
+      "as_of": "2026-12-11",
+      "warning": "Current officeholders, rates, inflation, reserves and forecasts are time-sensitive. These entries reflect the latest sources located for this edition; verify official releases immediately before the exam.",
+      "facts": [
+        {
+          "topic": "Prime Minister of Bangladesh",
+          "value": "Tarique Rahman",
+          "effective_date": "17 February 2026",
+          "source": "https://www.cabinet.gov.bd/"
+        },
+        {
+          "topic": "President of Bangladesh",
+          "value": "Mirza Fakhrul Islam Alamgir",
+          "effective_date": "22 August 2026",
+          "source": "https://bangabhaban.gov.bd/"
+        },
+        {
+          "topic": "Bangladesh Bank Governor",
+          "value": "Md Mostaqur Rahman FCMA",
+          "effective_date": "26 February 2026; 14th Governor",
+          "source": "https://www.bb.org.bd/en/index.php/about/governor"
+        },
+        {
+          "topic": "Point-to-point general inflation",
+          "value": "7.97%",
+          "period": "November 2026",
+          "source": "https://www.bssnews.net/business/454277"
+        },
+        {
+          "topic": "Food inflation",
+          "value": "6.44%",
+          "period": "November 2026",
+          "source": "https://www.bssnews.net/business/454277"
+        },
+        {
+          "topic": "Non-food inflation",
+          "value": "9.26%",
+          "period": "November 2026",
+          "source": "https://www.bssnews.net/business/454277"
+        },
+        {
+          "topic": "Gross foreign exchange reserves",
+          "value": "USD 34.0481 billion",
+          "period": "November 2026",
+          "source": "https://www.bb.org.bd/en/index.php/econdata/intreserve"
+        },
+        {
+          "topic": "BPM6 foreign exchange reserves",
+          "value": "USD 29.2318 billion",
+          "period": "November 2026",
+          "source": "https://www.bb.org.bd/en/index.php/econdata/intreserve"
+        },
+        {
+          "topic": "Policy repo rate",
+          "value": "9.50%",
+          "period": "Bangladesh Bank MPS, October-December 2026",
+          "source": "https://www.bb.org.bd/monetaryactivity/mps/mps_q2fy27.pdf"
+        },
+        {
+          "topic": "Standing Lending Facility",
+          "value": "11.00%",
+          "period": "Bangladesh Bank MPS, October-December 2026",
+          "source": "https://www.bb.org.bd/monetaryactivity/mps/mps_q2fy27.pdf"
+        },
+        {
+          "topic": "Standing Deposit Facility",
+          "value": "7.50%",
+          "period": "Bangladesh Bank MPS, October-December 2026",
+          "source": "https://www.bb.org.bd/monetaryactivity/mps/mps_q2fy27.pdf"
+        },
+        {
+          "topic": "IMF real GDP growth estimate",
+          "value": "3.6%",
+          "period": "Calendar-year 2026 estimate, October 2026 WEO",
+          "source": "https://www.imf.org/en/Publications/WEO"
+        }
+      ]
+    },
+    "bangladesh_history": {
+      "timeline": [
+        {
+          "date": "1947",
+          "event": "Partition of British India; East Bengal became part of Pakistan."
+        },
+        {
+          "date": "21 February 1952",
+          "event": "Language Movement martyrs; now observed as Shaheed Dibosh and International Mother Language Day."
+        },
+        {
+          "date": "1954",
+          "event": "United Front election victory in East Bengal."
+        },
+        {
+          "date": "1958",
+          "event": "Military rule under Ayub Khan."
+        },
+        {
+          "date": "1966",
+          "event": "Six-Point Movement."
+        },
+        {
+          "date": "1969",
+          "event": "Mass Uprising."
+        },
+        {
+          "date": "1970",
+          "event": "General election; Awami League won a majority in Pakistan's National Assembly."
+        },
+        {
+          "date": "7 March 1971",
+          "event": "Historic speech by Sheikh Mujibur Rahman."
+        },
+        {
+          "date": "25 March 1971",
+          "event": "Operation Searchlight."
+        },
+        {
+          "date": "26 March 1971",
+          "event": "Independence of Bangladesh declared."
+        },
+        {
+          "date": "10 April 1971",
+          "event": "Mujibnagar Government formed."
+        },
+        {
+          "date": "17 April 1971",
+          "event": "Mujibnagar Government sworn in at Baidyanathtala, Meherpur."
+        },
+        {
+          "date": "16 December 1971",
+          "event": "Victory Day."
+        },
+        {
+          "date": "4 November 1972",
+          "event": "Constitution adopted."
+        },
+        {
+          "date": "16 December 1972",
+          "event": "Constitution came into force."
+        }
+      ],
+      "mujibnagar_government": [
+        {
+          "office": "President",
+          "person": "Sheikh Mujibur Rahman"
+        },
+        {
+          "office": "Acting President",
+          "person": "Syed Nazrul Islam"
+        },
+        {
+          "office": "Prime Minister",
+          "person": "Tajuddin Ahmad"
+        },
+        {
+          "office": "Finance Minister",
+          "person": "M. Mansur Ali"
+        },
+        {
+          "office": "Home, Relief and Rehabilitation Minister",
+          "person": "A.H.M. Qamaruzzaman"
+        },
+        {
+          "office": "Foreign Minister",
+          "person": "Khondaker Mostaq Ahmad"
+        },
+        {
+          "office": "Chief of Bangladesh Forces",
+          "person": "General M.A.G. Osmani"
+        }
+      ],
+      "bir_sreshtho": [
+        "Captain Mohiuddin Jahangir",
+        "Flight Lieutenant Matiur Rahman",
+        "Lance Naik Munshi Abdur Rouf",
+        "Lance Naik Nur Mohammad Sheikh",
+        "Sepoy Hamidur Rahman",
+        "Sepoy Mostafa Kamal",
+        "Engine Room Artificer Mohammad Ruhul Amin"
+      ],
+      "national_days": [
+        {
+          "date": "21 February",
+          "observance": "Shaheed Dibosh / International Mother Language Day"
+        },
+        {
+          "date": "26 March",
+          "observance": "Independence Day"
+        },
+        {
+          "date": "14 April",
+          "observance": "Pahela Baishakh"
+        },
+        {
+          "date": "16 December",
+          "observance": "Victory Day"
+        }
+      ]
+    },
+    "constitution": {
+      "adopted": "4 November 1972",
+      "effective": "16 December 1972",
+      "articles": [
+        {
+          "article": "1",
+          "subject": "Republic"
+        },
+        {
+          "article": "2A",
+          "subject": "State religion"
+        },
+        {
+          "article": "3",
+          "subject": "State language"
+        },
+        {
+          "article": "4",
+          "subject": "National anthem, flag and emblem"
+        },
+        {
+          "article": "5",
+          "subject": "Capital"
+        },
+        {
+          "article": "7",
+          "subject": "Supremacy of the Constitution"
+        },
+        {
+          "article": "8",
+          "subject": "Fundamental principles of state policy"
+        },
+        {
+          "article": "11",
+          "subject": "Democracy and human rights"
+        },
+        {
+          "article": "12",
+          "subject": "Secularism and freedom of religion"
+        },
+        {
+          "article": "17",
+          "subject": "Free and compulsory education"
+        },
+        {
+          "article": "21",
+          "subject": "Duties of citizens and public servants"
+        },
+        {
+          "article": "26",
+          "subject": "Laws inconsistent with fundamental rights"
+        },
+        {
+          "article": "27",
+          "subject": "Equality before law"
+        },
+        {
+          "article": "28",
+          "subject": "Non-discrimination"
+        },
+        {
+          "article": "29",
+          "subject": "Equality of opportunity in public employment"
+        },
+        {
+          "article": "31",
+          "subject": "Protection of law"
+        },
+        {
+          "article": "32",
+          "subject": "Life and personal liberty"
+        },
+        {
+          "article": "33",
+          "subject": "Safeguards as to arrest and detention"
+        },
+        {
+          "article": "35",
+          "subject": "Protection in respect of trial and punishment"
+        },
+        {
+          "article": "36",
+          "subject": "Freedom of movement"
+        },
+        {
+          "article": "37",
+          "subject": "Freedom of assembly"
+        },
+        {
+          "article": "38",
+          "subject": "Freedom of association"
+        },
+        {
+          "article": "39",
+          "subject": "Freedom of thought, conscience and speech"
+        },
+        {
+          "article": "40",
+          "subject": "Freedom of profession or occupation"
+        },
+        {
+          "article": "41",
+          "subject": "Freedom of religion"
+        },
+        {
+          "article": "42",
+          "subject": "Rights to property"
+        },
+        {
+          "article": "43",
+          "subject": "Protection of home and correspondence"
+        },
+        {
+          "article": "44",
+          "subject": "Enforcement of fundamental rights"
+        },
+        {
+          "article": "65",
+          "subject": "Establishment of Parliament"
+        },
+        {
+          "article": "70",
+          "subject": "Vacation of seat / anti-defection or floor-crossing provision"
+        },
+        {
+          "article": "94",
+          "subject": "Establishment of Supreme Court"
+        },
+        {
+          "article": "118",
+          "subject": "Election Commission"
+        },
+        {
+          "article": "127",
+          "subject": "Comptroller and Auditor-General"
+        },
+        {
+          "article": "137",
+          "subject": "Public Service Commission"
+        },
+        {
+          "article": "141A",
+          "subject": "Emergency provisions"
+        }
+      ],
+      "exam_traps": [
+        "Fundamental Rights are enforceable through courts; Fundamental Principles of State Policy are generally not judicially enforceable in the same manner.",
+        "Article 3 concerns state language; Article 27 concerns equality before law; Article 29 concerns equality of opportunity in public employment.",
+        "Article 65 concerns Parliament; Article 70 is associated with party-based seat-vacation/floor-crossing rules."
+      ]
+    },
+    "geography_and_national_symbols": {
+      "facts": [
+        {
+          "topic": "Official name",
+          "value": "People's Republic of Bangladesh"
+        },
+        {
+          "topic": "Capital",
+          "value": "Dhaka"
+        },
+        {
+          "topic": "Area",
+          "value": "147,570 square kilometres"
+        },
+        {
+          "topic": "Currency",
+          "value": "Bangladeshi Taka"
+        },
+        {
+          "topic": "Time zone",
+          "value": "UTC+6"
+        },
+        {
+          "topic": "Administrative divisions",
+          "value": 8
+        },
+        {
+          "topic": "Districts",
+          "value": 64
+        },
+        {
+          "topic": "Land neighbours",
+          "value": "India and Myanmar"
+        },
+        {
+          "topic": "Southern maritime boundary",
+          "value": "Bay of Bengal"
+        },
+        {
+          "topic": "Largest mangrove forest",
+          "value": "Sundarbans"
+        },
+        {
+          "topic": "Longest natural sea beach commonly cited in Bangladesh GK",
+          "value": "Cox's Bazar"
+        },
+        {
+          "topic": "Major seaport",
+          "value": "Chattogram"
+        }
+      ],
+      "national_symbols": [
+        {
+          "symbol": "National flower",
+          "value": "Shapla (water lily)"
+        },
+        {
+          "symbol": "National fish",
+          "value": "Hilsa"
+        },
+        {
+          "symbol": "National fruit",
+          "value": "Jackfruit"
+        },
+        {
+          "symbol": "National bird",
+          "value": "Oriental Magpie-Robin (Doyel)"
+        },
+        {
+          "symbol": "National animal",
+          "value": "Royal Bengal Tiger"
+        },
+        {
+          "symbol": "National tree",
+          "value": "Mango tree"
+        },
+        {
+          "symbol": "National anthem",
+          "value": "Amar Sonar Bangla"
+        },
+        {
+          "symbol": "National poet",
+          "value": "Kazi Nazrul Islam"
+        }
+      ],
+      "rivers": [
+        "Padma",
+        "Jamuna",
+        "Meghna",
+        "Brahmaputra",
+        "Teesta",
+        "Karnaphuli",
+        "Surma",
+        "Kushiyara"
+      ],
+      "river_notes": [
+        "Jamuna is the main channel of the Brahmaputra within Bangladesh.",
+        "Padma is the main channel of the Ganges within Bangladesh.",
+        "The Padma and Jamuna join and subsequently form part of the Meghna river system."
+      ],
+      "unesco_world_heritage_sites": [
+        "Historic Mosque City of Bagerhat",
+        "Ruins of the Buddhist Vihara at Paharpur",
+        "The Sundarbans"
+      ],
+      "intangible_heritage_examples": [
+        "Baul songs",
+        "Jamdani weaving",
+        "Mangal Shobhajatra",
+        "Traditional Shital Pati weaving",
+        "Rickshaws and rickshaw painting in Dhaka"
+      ]
+    },
+    "bangladesh_bank_and_economy": {
+      "bangladesh_bank": {
+        "establishment": "Bangladesh Bank began operations on 16 December 1971; it was established under the Bangladesh Bank Order, 1972 (President's Order No. 127 of 1972).",
+        "functions": [
+          "Formulates and implements monetary policy.",
+          "Issues currency notes and manages currency circulation.",
+          "Manages foreign exchange reserves.",
+          "Regulates and supervises banks and financial institutions.",
+          "Regulates and oversees payment systems.",
+          "Acts as banker and financial adviser to the government.",
+          "Supports financial stability and financial inclusion.",
+          "Collects and furnishes credit information."
+        ],
+        "official_sources": [
+          "https://www.bb.org.bd/",
+          "https://www.bb.org.bd/en/index.php/about/governor",
+          "https://www.bb.org.bd/en/index.php/financialsystems/paysystems"
+        ]
+      },
+      "monetary_policy": {
+        "terms": [
+          {
+            "term": "Repo rate",
+            "meaning": "Rate at which the central bank provides short-term liquidity against eligible collateral under its framework."
+          },
+          {
+            "term": "SDF",
+            "meaning": "Standing Deposit Facility; a facility for eligible institutions to place funds with the central bank."
+          },
+          {
+            "term": "SLF",
+            "meaning": "Standing Lending Facility; a central bank lending facility for eligible institutions."
+          },
+          {
+            "term": "CRR",
+            "meaning": "Cash Reserve Ratio; required reserve balance held by banks with the central bank."
+          },
+          {
+            "term": "SLR",
+            "meaning": "Statutory Liquidity Ratio; required holding of specified liquid assets."
+          },
+          {
+            "term": "OMO",
+            "meaning": "Open Market Operations; central-bank purchases/sales of securities to influence liquidity."
+          },
+          {
+            "term": "Policy rate",
+            "meaning": "Key policy interest rate used to signal the monetary policy stance."
+          },
+          {
+            "term": "Bank rate",
+            "meaning": "A separate central-bank rate whose exact operational role depends on the framework."
+          }
+        ],
+        "expansionary": [
+          "Lower policy rates or add liquidity.",
+          "Can encourage borrowing, investment and aggregate demand.",
+          "May increase inflationary pressure."
+        ],
+        "contractionary": [
+          "Raise policy rates or absorb liquidity.",
+          "Can restrain borrowing, spending and inflation.",
+          "May slow economic activity."
+        ],
+        "rate_snapshot": {
+          "as_of": "Bangladesh Bank MPS October-December 2026",
+          "repo": 9.5,
+          "SLF": 11.0,
+          "SDF": 7.5,
+          "source": "https://www.bb.org.bd/monetaryactivity/mps/mps_q2fy27.pdf"
+        }
+      },
+      "banking_terminology": [
+        {
+          "term": "NPL",
+          "meaning": "Non-Performing Loan."
+        },
+        {
+          "term": "NPA",
+          "meaning": "Non-Performing Asset."
+        },
+        {
+          "term": "CAR",
+          "meaning": "Capital Adequacy Ratio."
+        },
+        {
+          "term": "KYC",
+          "meaning": "Know Your Customer."
+        },
+        {
+          "term": "AML",
+          "meaning": "Anti-Money Laundering."
+        },
+        {
+          "term": "CFT",
+          "meaning": "Combating the Financing of Terrorism."
+        },
+        {
+          "term": "BFIU",
+          "meaning": "Bangladesh Financial Intelligence Unit."
+        },
+        {
+          "term": "LCR",
+          "meaning": "Liquidity Coverage Ratio."
+        },
+        {
+          "term": "NSFR",
+          "meaning": "Net Stable Funding Ratio."
+        },
+        {
+          "term": "Basel III",
+          "meaning": "International bank capital, leverage and liquidity regulatory framework."
+        },
+        {
+          "term": "CAMELS",
+          "meaning": "Capital, Asset quality, Management, Earnings, Liquidity and Sensitivity."
+        },
+        {
+          "term": "CMSME",
+          "meaning": "Cottage, Micro, Small and Medium Enterprise."
+        },
+        {
+          "term": "FDI",
+          "meaning": "Foreign Direct Investment."
+        },
+        {
+          "term": "FPI",
+          "meaning": "Foreign Portfolio Investment."
+        }
+      ],
+      "financial_institutions": [
+        {
+          "name": "Bangladesh Bank",
+          "role": "Central bank; monetary policy, banking supervision and payment systems."
+        },
+        {
+          "name": "BSEC",
+          "role": "Bangladesh Securities and Exchange Commission; capital-market regulator."
+        },
+        {
+          "name": "IDRA",
+          "role": "Insurance Development and Regulatory Authority."
+        },
+        {
+          "name": "MRA",
+          "role": "Microcredit Regulatory Authority."
+        },
+        {
+          "name": "BFIU",
+          "role": "Financial intelligence and AML/CFT."
+        },
+        {
+          "name": "NBR",
+          "role": "National Board of Revenue; tax, customs and revenue administration."
+        },
+        {
+          "name": "BTRC",
+          "role": "Bangladesh Telecommunication Regulatory Commission."
+        },
+        {
+          "name": "BBS",
+          "role": "Bangladesh Bureau of Statistics."
+        },
+        {
+          "name": "BEPZA",
+          "role": "Bangladesh Export Processing Zones Authority."
+        },
+        {
+          "name": "BEZA",
+          "role": "Bangladesh Economic Zones Authority."
+        },
+        {
+          "name": "DSE",
+          "role": "Dhaka Stock Exchange."
+        },
+        {
+          "name": "CSE",
+          "role": "Chittagong Stock Exchange."
+        }
+      ],
+      "economic_concepts": [
+        {
+          "term": "GDP",
+          "meaning": "Market value of final goods and services produced within a country's borders in a period."
+        },
+        {
+          "term": "GNI",
+          "meaning": "GDP plus net primary income from abroad."
+        },
+        {
+          "term": "Inflation",
+          "meaning": "Sustained increase in the general price level."
+        },
+        {
+          "term": "Deflation",
+          "meaning": "Sustained decrease in the general price level."
+        },
+        {
+          "term": "Stagflation",
+          "meaning": "High inflation combined with weak growth and elevated unemployment."
+        },
+        {
+          "term": "Fiscal policy",
+          "meaning": "Government taxation, spending and borrowing choices."
+        },
+        {
+          "term": "Monetary policy",
+          "meaning": "Central-bank management of monetary and financial conditions."
+        },
+        {
+          "term": "Balance of Payments",
+          "meaning": "Record of transactions between residents and non-residents."
+        },
+        {
+          "term": "Current account",
+          "meaning": "Includes goods, services, primary income and secondary income."
+        },
+        {
+          "term": "Foreign exchange reserves",
+          "meaning": "External assets held by monetary authorities."
+        },
+        {
+          "term": "Remittance",
+          "meaning": "Transfer of funds, often by migrants to their home country."
+        },
+        {
+          "term": "Appreciation",
+          "meaning": "Increase in a currency's value relative to another currency."
+        },
+        {
+          "term": "Depreciation",
+          "meaning": "Market-driven decline in a currency's value."
+        },
+        {
+          "term": "Devaluation",
+          "meaning": "Official downward adjustment of a currency's value under a fixed/managed peg."
+        },
+        {
+          "term": "Trade deficit",
+          "meaning": "Imports exceed exports."
+        },
+        {
+          "term": "Fiscal deficit",
+          "meaning": "Government expenditure exceeds revenue under the stated accounting definition."
+        }
+      ]
+    },
+    "south_asia": {
+      "countries": [
+        {
+          "country": "Afghanistan",
+          "capital": "Kabul",
+          "currency": "Afghani"
+        },
+        {
+          "country": "Bangladesh",
+          "capital": "Dhaka",
+          "currency": "Taka"
+        },
+        {
+          "country": "Bhutan",
+          "capital": "Thimphu",
+          "currency": "Ngultrum"
+        },
+        {
+          "country": "India",
+          "capital": "New Delhi",
+          "currency": "Indian Rupee"
+        },
+        {
+          "country": "Maldives",
+          "capital": "Malé",
+          "currency": "Rufiyaa"
+        },
+        {
+          "country": "Nepal",
+          "capital": "Kathmandu",
+          "currency": "Nepalese Rupee"
+        },
+        {
+          "country": "Pakistan",
+          "capital": "Islamabad",
+          "currency": "Pakistani Rupee"
+        },
+        {
+          "country": "Sri Lanka",
+          "capital": "Sri Jayawardenepura Kotte",
+          "currency": "Sri Lankan Rupee",
+          "note": "Colombo remains the principal commercial centre and an important administrative centre."
+        }
+      ],
+      "leaders_as_of_2026_12_11": [
+        {
+          "country": "Bangladesh",
+          "head_of_state": "Mirza Fakhrul Islam Alamgir",
+          "head_of_government": "Tarique Rahman"
+        },
+        {
+          "country": "India",
+          "head_of_state": "Droupadi Murmu",
+          "head_of_government": "Narendra Modi"
+        },
+        {
+          "country": "Pakistan",
+          "head_of_state": "Asif Ali Zardari",
+          "head_of_government": "Shehbaz Sharif"
+        },
+        {
+          "country": "Nepal",
+          "head_of_state": "Ramchandra Paudel",
+          "head_of_government": "Balendra Shah"
+        },
+        {
+          "country": "Bhutan",
+          "head_of_state": "King Jigme Khesar Namgyel Wangchuck",
+          "head_of_government": "Tshering Tobgay"
+        },
+        {
+          "country": "Sri Lanka",
+          "head_of_state": "Anura Kumara Dissanayake",
+          "head_of_government": "Harini Amarasuriya"
+        },
+        {
+          "country": "Maldives",
+          "head_of_state": "Mohamed Muizzu",
+          "head_of_government": "Mohamed Muizzu"
+        },
+        {
+          "country": "Afghanistan",
+          "head_of_state": "Hibatullah Akhundzada (Taliban's overall leader)",
+          "head_of_government": "Mohammad Hasan Akhund (acting prime minister)",
+          "note": "De facto authority and international recognition status are distinct issues."
+        }
+      ],
+      "regional_organizations": [
+        {
+          "name": "SAARC",
+          "full_name": "South Asian Association for Regional Cooperation",
+          "established": "8 December 1985",
+          "charter_city": "Dhaka",
+          "secretariat": "Kathmandu, Nepal",
+          "members": [
+            "Afghanistan",
+            "Bangladesh",
+            "Bhutan",
+            "India",
+            "Maldives",
+            "Nepal",
+            "Pakistan",
+            "Sri Lanka"
+          ],
+          "facts": [
+            "Seven founding members; Afghanistan joined in 2007.",
+            "Promotes regional cooperation and development."
+          ]
+        },
+        {
+          "name": "BIMSTEC",
+          "full_name": "Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation",
+          "established": "1997",
+          "secretariat": "Dhaka, Bangladesh",
+          "members": [
+            "Bangladesh",
+            "Bhutan",
+            "India",
+            "Myanmar",
+            "Nepal",
+            "Sri Lanka",
+            "Thailand"
+          ],
+          "facts": [
+            "Links South Asia and Southeast Asia around the Bay of Bengal.",
+            "Seven member states."
+          ]
+        },
+        {
+          "name": "BBIN",
+          "full_name": "Bangladesh, Bhutan, India and Nepal Initiative",
+          "members": [
+            "Bangladesh",
+            "Bhutan",
+            "India",
+            "Nepal"
+          ],
+          "facts": [
+            "Subregional cooperation, including connectivity and transport."
+          ]
+        },
+        {
+          "name": "ASEAN",
+          "full_name": "Association of Southeast Asian Nations",
+          "secretariat": "Jakarta, Indonesia",
+          "facts": [
+            "Southeast Asian regional organization; do not confuse with SAARC."
+          ]
+        },
+        {
+          "name": "OIC",
+          "full_name": "Organisation of Islamic Cooperation",
+          "secretariat": "Jeddah, Saudi Arabia"
+        },
+        {
+          "name": "IORA",
+          "full_name": "Indian Ocean Rim Association",
+          "secretariat": "Ebene, Mauritius"
+        }
+      ]
+    },
+    "international_organizations": [
+      {
+        "name": "United Nations",
+        "short": "UN",
+        "headquarters": "New York",
+        "function": "International peace, security, cooperation and development."
+      },
+      {
+        "name": "World Bank Group",
+        "short": "World Bank",
+        "headquarters": "Washington, D.C.",
+        "function": "Development finance, poverty reduction and development knowledge."
+      },
+      {
+        "name": "International Monetary Fund",
+        "short": "IMF",
+        "headquarters": "Washington, D.C.",
+        "function": "Monetary cooperation, macroeconomic surveillance and balance-of-payments support."
+      },
+      {
+        "name": "World Trade Organization",
+        "short": "WTO",
+        "headquarters": "Geneva",
+        "function": "Rules and forum for international trade."
+      },
+      {
+        "name": "World Health Organization",
+        "short": "WHO",
+        "headquarters": "Geneva",
+        "function": "International public health."
+      },
+      {
+        "name": "UNESCO",
+        "short": "UNESCO",
+        "headquarters": "Paris",
+        "function": "Education, science and culture."
+      },
+      {
+        "name": "UNICEF",
+        "short": "UNICEF",
+        "headquarters": "New York",
+        "function": "Children's rights and welfare."
+      },
+      {
+        "name": "UNDP",
+        "short": "UNDP",
+        "headquarters": "New York",
+        "function": "Development."
+      },
+      {
+        "name": "UNHCR",
+        "short": "UNHCR",
+        "headquarters": "Geneva",
+        "function": "Refugees and displaced people."
+      },
+      {
+        "name": "FAO",
+        "short": "FAO",
+        "headquarters": "Rome",
+        "function": "Food and agriculture."
+      },
+      {
+        "name": "ILO",
+        "short": "ILO",
+        "headquarters": "Geneva",
+        "function": "Labour standards and workers' rights."
+      },
+      {
+        "name": "International Court of Justice",
+        "short": "ICJ",
+        "headquarters": "The Hague",
+        "function": "Principal judicial organ of the United Nations."
+      },
+      {
+        "name": "International Criminal Court",
+        "short": "ICC",
+        "headquarters": "The Hague",
+        "function": "Prosecutes individuals for specified international crimes under its jurisdiction."
+      },
+      {
+        "name": "IAEA",
+        "short": "IAEA",
+        "headquarters": "Vienna",
+        "function": "Nuclear safeguards and peaceful uses of nuclear technology."
+      },
+      {
+        "name": "Asian Development Bank",
+        "short": "ADB",
+        "headquarters": "Manila",
+        "function": "Development finance in Asia and the Pacific."
+      },
+      {
+        "name": "Asian Infrastructure Investment Bank",
+        "short": "AIIB",
+        "headquarters": "Beijing",
+        "function": "Infrastructure and other productive-sector investment."
+      },
+      {
+        "name": "New Development Bank",
+        "short": "NDB",
+        "headquarters": "Shanghai",
+        "function": "Development finance established by BRICS countries."
+      },
+      {
+        "name": "Bank for International Settlements",
+        "short": "BIS",
+        "headquarters": "Basel",
+        "function": "Cooperation among central banks and support for monetary/financial stability."
+      },
+      {
+        "name": "INTERPOL",
+        "short": "INTERPOL",
+        "headquarters": "Lyon",
+        "function": "International police cooperation."
+      },
+      {
+        "name": "International Telecommunication Union",
+        "short": "ITU",
+        "headquarters": "Geneva",
+        "function": "Telecommunications and digital technology standards/coordination."
+      },
+      {
+        "name": "World Intellectual Property Organization",
+        "short": "WIPO",
+        "headquarters": "Geneva",
+        "function": "Intellectual property cooperation and services."
+      },
+      {
+        "name": "World Meteorological Organization",
+        "short": "WMO",
+        "headquarters": "Geneva",
+        "function": "Weather, climate and hydrology cooperation."
+      },
+      {
+        "name": "UN Environment Programme",
+        "short": "UNEP",
+        "headquarters": "Nairobi",
+        "function": "Environmental coordination."
+      },
+      {
+        "name": "International Maritime Organization",
+        "short": "IMO",
+        "headquarters": "London",
+        "function": "International shipping safety and pollution prevention."
+      },
+      {
+        "name": "International Civil Aviation Organization",
+        "short": "ICAO",
+        "headquarters": "Montreal",
+        "function": "International civil aviation standards."
+      },
+      {
+        "name": "Financial Action Task Force",
+        "short": "FATF",
+        "headquarters": "Paris",
+        "function": "Global AML/CFT standards and mutual evaluation framework."
+      },
+      {
+        "name": "IOSCO",
+        "short": "IOSCO",
+        "headquarters": "Madrid",
+        "function": "International cooperation among securities regulators."
+      },
+      {
+        "name": "IAIS",
+        "short": "IAIS",
+        "headquarters": "Basel",
+        "function": "International insurance supervision standards."
+      }
+    ],
+    "reports_and_publishers": [
+      {
+        "report": "Human Development Report",
+        "publisher": "UNDP"
+      },
+      {
+        "report": "World Economic Outlook",
+        "publisher": "IMF"
+      },
+      {
+        "report": "Global Financial Stability Report",
+        "publisher": "IMF"
+      },
+      {
+        "report": "World Development Report",
+        "publisher": "World Bank"
+      },
+      {
+        "report": "Global Economic Prospects",
+        "publisher": "World Bank"
+      },
+      {
+        "report": "Corruption Perceptions Index",
+        "publisher": "Transparency International"
+      },
+      {
+        "report": "Global Gender Gap Report",
+        "publisher": "World Economic Forum"
+      },
+      {
+        "report": "Global Risks Report",
+        "publisher": "World Economic Forum"
+      },
+      {
+        "report": "Global Innovation Index",
+        "publisher": "WIPO"
+      },
+      {
+        "report": "World Press Freedom Index",
+        "publisher": "Reporters Without Borders"
+      },
+      {
+        "report": "Global Peace Index",
+        "publisher": "Institute for Economics and Peace"
+      },
+      {
+        "report": "Global Terrorism Index",
+        "publisher": "Institute for Economics and Peace"
+      },
+      {
+        "report": "Global Hunger Index",
+        "publisher": "Concern Worldwide and Welthungerhilfe"
+      },
+      {
+        "report": "World Investment Report",
+        "publisher": "UNCTAD"
+      },
+      {
+        "report": "World Drug Report",
+        "publisher": "UNODC"
+      },
+      {
+        "report": "State of the Global Climate",
+        "publisher": "WMO"
+      },
+      {
+        "report": "Emissions Gap Report",
+        "publisher": "UNEP"
+      },
+      {
+        "report": "World Migration Report",
+        "publisher": "IOM"
+      },
+      {
+        "report": "Global Cybersecurity Index",
+        "publisher": "ITU"
+      },
+      {
+        "report": "World Energy Outlook",
+        "publisher": "IEA"
+      }
+    ],
+    "international_economics_and_climate": [
+      {
+        "term": "Tariff",
+        "meaning": "Tax on imports or exports."
+      },
+      {
+        "term": "Quota",
+        "meaning": "Quantitative restriction on trade."
+      },
+      {
+        "term": "Subsidy",
+        "meaning": "Government financial support."
+      },
+      {
+        "term": "Dumping",
+        "meaning": "Export sale at an unfairly low price under relevant trade rules."
+      },
+      {
+        "term": "FDI",
+        "meaning": "Foreign direct investment involving a lasting interest/influence in an overseas enterprise."
+      },
+      {
+        "term": "Portfolio investment",
+        "meaning": "Investment in financial securities without necessarily seeking control."
+      },
+      {
+        "term": "SDGs",
+        "meaning": "17 Sustainable Development Goals adopted in 2015 with a 2030 target horizon."
+      },
+      {
+        "term": "Paris Agreement",
+        "meaning": "Climate agreement adopted in 2015."
+      },
+      {
+        "term": "COP",
+        "meaning": "Conference of the Parties."
+      },
+      {
+        "term": "Net zero",
+        "meaning": "Balancing greenhouse gas emissions with removals."
+      },
+      {
+        "term": "ESG",
+        "meaning": "Environmental, Social and Governance."
+      },
+      {
+        "term": "Green finance",
+        "meaning": "Financing activities with environmental sustainability objectives."
+      }
+    ]
+  },
+  "formula_sheet": [
+    {
+      "topic": "Percentage",
+      "formula": "Part / Whole × 100"
+    },
+    {
+      "topic": "Average",
+      "formula": "Sum of observations / Number of observations"
+    },
+    {
+      "topic": "Successive percentage changes",
+      "formula": "a + b + (a × b)/100; use negative values for decreases"
+    },
+    {
+      "topic": "Profit",
+      "formula": "Selling Price − Cost Price"
+    },
+    {
+      "topic": "Profit percentage",
+      "formula": "Profit / Cost Price × 100"
+    },
+    {
+      "topic": "Loss",
+      "formula": "Cost Price − Selling Price"
+    },
+    {
+      "topic": "Discount percentage",
+      "formula": "Discount / Marked Price × 100"
+    },
+    {
+      "topic": "Simple interest",
+      "formula": "P × R × T / 100"
+    },
+    {
+      "topic": "Compound amount",
+      "formula": "P × (1 + R/100)^T (annual compounding)"
+    },
+    {
+      "topic": "Speed",
+      "formula": "Distance / Time"
+    },
+    {
+      "topic": "Distance",
+      "formula": "Speed × Time"
+    },
+    {
+      "topic": "Time",
+      "formula": "Distance / Speed"
+    },
+    {
+      "topic": "km/h to m/s",
+      "formula": "Multiply by 5/18"
+    },
+    {
+      "topic": "m/s to km/h",
+      "formula": "Multiply by 18/5"
+    },
+    {
+      "topic": "Two-worker combined time",
+      "formula": "A × B / (A + B), for completion times A and B"
+    },
+    {
+      "topic": "Work rate",
+      "formula": "1 / time required"
+    },
+    {
+      "topic": "Downstream speed",
+      "formula": "Boat speed in still water + stream speed"
+    },
+    {
+      "topic": "Upstream speed",
+      "formula": "Boat speed in still water − stream speed"
+    },
+    {
+      "topic": "Still-water boat speed",
+      "formula": "(Downstream speed + Upstream speed)/2"
+    },
+    {
+      "topic": "Stream speed",
+      "formula": "(Downstream speed − Upstream speed)/2"
+    },
+    {
+      "topic": "AP nth term",
+      "formula": "a + (n − 1)d"
+    },
+    {
+      "topic": "AP sum",
+      "formula": "n[2a + (n − 1)d]/2"
+    },
+    {
+      "topic": "GP nth term",
+      "formula": "a × r^(n − 1)"
+    },
+    {
+      "topic": "Finite GP sum",
+      "formula": "a(r^n − 1)/(r − 1), r ≠ 1"
+    },
+    {
+      "topic": "Infinite GP sum",
+      "formula": "a/(1 − r), when |r| < 1"
+    },
+    {
+      "topic": "Quadratic roots",
+      "formula": "[−b ± √(b² − 4ac)]/(2a)"
+    },
+    {
+      "topic": "Probability",
+      "formula": "Favourable equally likely outcomes / Total equally likely outcomes"
+    },
+    {
+      "topic": "Complement probability",
+      "formula": "P(not A) = 1 − P(A)"
+    },
+    {
+      "topic": "Permutation",
+      "formula": "n!/(n−r)!"
+    },
+    {
+      "topic": "Combination",
+      "formula": "n!/[r!(n−r)!]"
+    },
+    {
+      "topic": "Triangle area",
+      "formula": "base × height / 2"
+    },
+    {
+      "topic": "Circle area",
+      "formula": "πr²"
+    },
+    {
+      "topic": "Circle circumference",
+      "formula": "2πr"
+    },
+    {
+      "topic": "Square area",
+      "formula": "a²"
+    },
+    {
+      "topic": "Rectangle area",
+      "formula": "length × breadth"
+    },
+    {
+      "topic": "Cube volume",
+      "formula": "a³"
+    },
+    {
+      "topic": "Cuboid volume",
+      "formula": "length × breadth × height"
+    },
+    {
+      "topic": "Cylinder volume",
+      "formula": "πr²h"
+    },
+    {
+      "topic": "Cone volume",
+      "formula": "πr²h/3"
+    },
+    {
+      "topic": "Sphere volume",
+      "formula": "4πr³/3"
+    },
+    {
+      "topic": "Hemisphere volume",
+      "formula": "2πr³/3"
+    },
+    {
+      "topic": "Clock angle",
+      "formula": "|30H − 5.5M| degrees; use the smaller angle"
+    }
+  ],
+  "comparison_tables": [
+    {
+      "id": "memory_types",
+      "title": "Memory types",
+      "rows": [
+        [
+          "RAM",
+          "Volatile primary memory"
+        ],
+        [
+          "ROM",
+          "Non-volatile memory/firmware family"
+        ],
+        [
+          "SRAM",
+          "Fast, commonly cache"
+        ],
+        [
+          "DRAM",
+          "Requires refresh, commonly main memory"
+        ],
+        [
+          "SSD",
+          "Flash-based storage"
+        ],
+        [
+          "HDD",
+          "Magnetic disk storage"
+        ]
+      ]
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting algorithm complexity",
+      "rows": [
+        [
+          "Bubble",
+          "O(n²) average/worst; stable in standard implementation"
+        ],
+        [
+          "Selection",
+          "O(n²) average/worst; typically unstable"
+        ],
+        [
+          "Insertion",
+          "O(n²) average/worst; stable; good for small/nearly sorted inputs"
+        ],
+        [
+          "Merge",
+          "O(n log n) worst; stable; extra memory for arrays"
+        ],
+        [
+          "Quick",
+          "O(n log n) average; O(n²) worst"
+        ],
+        [
+          "Heap",
+          "O(n log n) worst; typically in-place and unstable"
+        ]
+      ]
+    },
+    {
+      "id": "sql_commands",
+      "title": "SQL command categories",
+      "rows": [
+        [
+          "DDL",
+          "CREATE, ALTER, DROP, TRUNCATE"
+        ],
+        [
+          "DML",
+          "INSERT, UPDATE, DELETE"
+        ],
+        [
+          "DQL",
+          "SELECT (common classification)"
+        ],
+        [
+          "DCL",
+          "GRANT, REVOKE"
+        ],
+        [
+          "TCL",
+          "COMMIT, ROLLBACK"
+        ]
+      ]
+    },
+    {
+      "id": "http_status",
+      "title": "HTTP status code families",
+      "rows": [
+        [
+          "1xx",
+          "Informational"
+        ],
+        [
+          "2xx",
+          "Success"
+        ],
+        [
+          "3xx",
+          "Redirection"
+        ],
+        [
+          "4xx",
+          "Client error"
+        ],
+        [
+          "5xx",
+          "Server error"
+        ]
+      ]
+    },
+    {
+      "id": "cloud_models",
+      "title": "Cloud service models",
+      "rows": [
+        [
+          "IaaS",
+          "Virtualized infrastructure"
+        ],
+        [
+          "PaaS",
+          "Managed development/deployment platform"
+        ],
+        [
+          "SaaS",
+          "Ready-to-use application"
+        ]
+      ]
+    },
+    {
+      "id": "security_crypto",
+      "title": "Cryptography comparison",
+      "rows": [
+        [
+          "Encryption",
+          "Reversible with key; confidentiality"
+        ],
+        [
+          "Hashing",
+          "One-way digest; integrity/fingerprinting"
+        ],
+        [
+          "Digital signature",
+          "Authenticity, integrity, non-repudiation"
+        ],
+        [
+          "Digital certificate",
+          "Binds identity to public key"
+        ]
+      ]
+    },
+    {
+      "id": "bangladesh_payment",
+      "title": "Bangladesh payment infrastructure",
+      "rows": [
+        [
+          "BACPS",
+          "Cheque processing"
+        ],
+        [
+          "BEFTN",
+          "Electronic credit/debit transfers"
+        ],
+        [
+          "NPSB",
+          "Interoperability among participating institutions"
+        ],
+        [
+          "BD-RTGS",
+          "Real-time gross settlement"
+        ],
+        [
+          "Binimoy/IDTP",
+          "Interoperable digital transaction platform"
+        ],
+        [
+          "TakaPay",
+          "National card scheme"
+        ],
+        [
+          "SWIFT",
+          "Financial messaging, not settlement"
+        ]
+      ]
+    }
+  ],
+  "rapid_revision": {
+    "ict": [
+      "Stack=LIFO; queue=FIFO.",
+      "Binary search=O(log n), requires sorted data.",
+      "Merge sort=O(n log n) worst-case.",
+      "OOP=encapsulation, abstraction, inheritance, polymorphism.",
+      "SDLC=requirements, planning, design, implementation, testing, deployment, maintenance.",
+      "ACID=Atomicity, Consistency, Isolation, Durability.",
+      "1NF=atomic values; 2NF=no partial dependency; 3NF=no transitive dependency; BCNF=every determinant is a candidate key/superkey.",
+      "DDL=CREATE, ALTER, DROP, TRUNCATE; DCL=GRANT, REVOKE; TCL=COMMIT, ROLLBACK.",
+      "GET=retrieve; POST=submit; PUT=replace; PATCH=partial update; DELETE=remove.",
+      "DNS A=IPv4; AAAA=IPv6; MX=mail; CNAME=alias.",
+      "HTTP 80; HTTPS 443; SSH 22; DNS 53; SMTP 25; DHCP 67/68.",
+      "OSI: Application, Presentation, Session, Transport, Network, Data Link, Physical.",
+      "TCP=reliable/connection-oriented; UDP=connectionless.",
+      "CIA=Confidentiality, Integrity, Availability.",
+      "SQL injection→parameterized queries; XSS→output encoding; CSRF→anti-CSRF protections.",
+      "IaaS=infrastructure; PaaS=platform; SaaS=software.",
+      "Big Data 5Vs=Volume, Velocity, Variety, Veracity, Value.",
+      "CBDC=direct central-bank liability.",
+      "BACPS=cheques; BEFTN=electronic transfers; NPSB=interoperability; BD-RTGS=real-time gross settlement; Binimoy=IDTP; TakaPay=national card scheme.",
+      "FIPS 203=ML-KEM; FIPS 204=ML-DSA; FIPS 205=SLH-DSA."
+    ],
+    "iq": [
+      "Successive percentage change=a+b+ab/100; use negative values for decreases.",
+      "Profit%=profit/CP×100; discount%=discount/MP×100.",
+      "SI=PRT/100; compound amount=P(1+R/100)^T.",
+      "Two workers A and B days together=AB/(A+B).",
+      "km/h to m/s multiply 5/18; m/s to km/h multiply 18/5.",
+      "Downstream=boat+stream; upstream=boat−stream.",
+      "LCM×HCF=product for two positive integers.",
+      "AP nth term=a+(n−1)d; GP nth term=ar^(n−1).",
+      "Permutation=order matters; combination=order does not matter.",
+      "Probability=compliant favourable equally likely outcomes/total equally likely outcomes.",
+      "Total rank population=rank from top+rank from bottom−1.",
+      "Clock angle=|30H−5.5M|; use smaller angle.",
+      "Leap year: divisible by 4, except century years must be divisible by 400."
+    ],
+    "bangladesh_gk": [
+      "Independence Day=26 March; Victory Day=16 December; Language Movement=21 February.",
+      "Mujibnagar Government formed=10 April 1971; sworn in=17 April 1971.",
+      "Constitution adopted=4 November 1972; effective=16 December 1972.",
+      "Bangladesh has 8 divisions and 64 districts.",
+      "National flower=Shapla; fish=Hilsa; fruit=Jackfruit; bird=Doyel; animal=Royal Bengal Tiger.",
+      "SAARC=8 members; charter signed in Dhaka; Secretariat Kathmandu.",
+      "BIMSTEC=7 members; Secretariat Dhaka.",
+      "Bangladesh Bank Governor and current macroeconomic figures must be date-checked."
+    ]
+  },
+  "mcq_bank": [
+    {
+      "id": "ICT001",
+      "subject": "ICT",
+      "topic": "Data structures",
+      "difficulty": "easy",
+      "question": "Which data structure follows LIFO?",
+      "options": {
+        "A": "Queue",
+        "B": "Stack",
+        "C": "Tree",
+        "D": "Graph"
+      },
+      "answer": "B",
+      "explanation": "A stack follows Last In, First Out."
+    },
+    {
+      "id": "ICT002",
+      "subject": "ICT",
+      "topic": "Algorithms",
+      "difficulty": "easy",
+      "question": "Binary search requires which condition?",
+      "options": {
+        "A": "Data must be sorted",
+        "B": "Data must be encrypted",
+        "C": "Data must be in a linked list",
+        "D": "Data must contain duplicates"
+      },
+      "answer": "A",
+      "explanation": "Binary search repeatedly halves a sorted search interval."
+    },
+    {
+      "id": "ICT003",
+      "subject": "ICT",
+      "topic": "Algorithms",
+      "difficulty": "medium",
+      "question": "What is merge sort's worst-case time complexity?",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n²)",
+        "C": "O(n log n)",
+        "D": "O(2ⁿ)"
+      },
+      "answer": "C",
+      "explanation": "Merge sort has O(n log n) worst-case time."
+    },
+    {
+      "id": "ICT004",
+      "subject": "ICT",
+      "topic": "Algorithms",
+      "difficulty": "medium",
+      "question": "Which algorithm finds shortest paths with non-negative edge weights?",
+      "options": {
+        "A": "Kruskal",
+        "B": "Dijkstra",
+        "C": "Prim",
+        "D": "DFS"
+      },
+      "answer": "B",
+      "explanation": "Dijkstra's standard algorithm assumes non-negative edge weights."
+    },
+    {
+      "id": "ICT005",
+      "subject": "ICT",
+      "topic": "OOP",
+      "difficulty": "easy",
+      "question": "Which OOP concept bundles data and methods and controls access?",
+      "options": {
+        "A": "Inheritance",
+        "B": "Encapsulation",
+        "C": "Polymorphism",
+        "D": "Recursion"
+      },
+      "answer": "B",
+      "explanation": "Encapsulation groups state and behavior and controls access."
+    },
+    {
+      "id": "ICT006",
+      "subject": "ICT",
+      "topic": "OOP",
+      "difficulty": "easy",
+      "question": "A class is best described as:",
+      "options": {
+        "A": "An instance",
+        "B": "A blueprint for objects",
+        "C": "A database row",
+        "D": "A compiler"
+      },
+      "answer": "B",
+      "explanation": "An object is an instance of a class."
+    },
+    {
+      "id": "ICT007",
+      "subject": "ICT",
+      "topic": "Programming",
+      "difficulty": "easy",
+      "question": "Java bytecode is executed by the:",
+      "options": {
+        "A": "BIOS",
+        "B": "JVM",
+        "C": "DNS server",
+        "D": "SQL engine"
+      },
+      "answer": "B",
+      "explanation": "The Java Virtual Machine executes Java bytecode."
+    },
+    {
+      "id": "ICT008",
+      "subject": "ICT",
+      "topic": "Programming",
+      "difficulty": "easy",
+      "question": "Which is a markup language rather than a programming language?",
+      "options": {
+        "A": "Python",
+        "B": "JavaScript",
+        "C": "HTML",
+        "D": "C"
+      },
+      "answer": "C",
+      "explanation": "HTML describes document structure."
+    },
+    {
+      "id": "ICT009",
+      "subject": "ICT",
+      "topic": "Software engineering",
+      "difficulty": "easy",
+      "question": "Which testing level checks interactions between components?",
+      "options": {
+        "A": "Unit",
+        "B": "Integration",
+        "C": "Acceptance",
+        "D": "Smoke"
+      },
+      "answer": "B",
+      "explanation": "Integration testing checks component interactions."
+    },
+    {
+      "id": "ICT010",
+      "subject": "ICT",
+      "topic": "Software engineering",
+      "difficulty": "easy",
+      "question": "Which model is explicitly risk-driven?",
+      "options": {
+        "A": "Waterfall",
+        "B": "Spiral",
+        "C": "V-model",
+        "D": "Big bang"
+      },
+      "answer": "B",
+      "explanation": "The Spiral model organizes repeated cycles around risk analysis."
+    },
+    {
+      "id": "ICT011",
+      "subject": "ICT",
+      "topic": "DBMS",
+      "difficulty": "easy",
+      "question": "Which ACID property means committed data survives failure?",
+      "options": {
+        "A": "Atomicity",
+        "B": "Consistency",
+        "C": "Isolation",
+        "D": "Durability"
+      },
+      "answer": "D",
+      "explanation": "Durability ensures committed changes persist."
+    },
+    {
+      "id": "ICT012",
+      "subject": "ICT",
+      "topic": "DBMS",
+      "difficulty": "medium",
+      "question": "Which normal form removes partial dependency on a candidate key?",
+      "options": {
+        "A": "1NF",
+        "B": "2NF",
+        "C": "3NF",
+        "D": "BCNF"
+      },
+      "answer": "B",
+      "explanation": "2NF requires 1NF and no partial dependency of non-prime attributes on a candidate key."
+    },
+    {
+      "id": "ICT013",
+      "subject": "ICT",
+      "topic": "SQL",
+      "difficulty": "easy",
+      "question": "GRANT is generally classified as:",
+      "options": {
+        "A": "DDL",
+        "B": "DML",
+        "C": "DCL",
+        "D": "TCL"
+      },
+      "answer": "C",
+      "explanation": "GRANT controls privileges and is DCL."
+    },
+    {
+      "id": "ICT014",
+      "subject": "ICT",
+      "topic": "SQL",
+      "difficulty": "easy",
+      "question": "Which join preserves all rows from the left table?",
+      "options": {
+        "A": "INNER JOIN",
+        "B": "LEFT JOIN",
+        "C": "CROSS JOIN",
+        "D": "SELF JOIN"
+      },
+      "answer": "B",
+      "explanation": "LEFT JOIN returns all left-side rows plus matching right-side rows."
+    },
+    {
+      "id": "ICT015",
+      "subject": "ICT",
+      "topic": "Web",
+      "difficulty": "easy",
+      "question": "Which HTTP method is primarily used to retrieve a resource?",
+      "options": {
+        "A": "GET",
+        "B": "POST",
+        "C": "DELETE",
+        "D": "PATCH"
+      },
+      "answer": "A",
+      "explanation": "GET requests a representation of a resource."
+    },
+    {
+      "id": "ICT016",
+      "subject": "ICT",
+      "topic": "Web",
+      "difficulty": "easy",
+      "question": "Which HTTP status code means Not Found?",
+      "options": {
+        "A": "200",
+        "B": "301",
+        "C": "403",
+        "D": "404"
+      },
+      "answer": "D",
+      "explanation": "404 indicates the requested resource was not found."
+    },
+    {
+      "id": "ICT017",
+      "subject": "ICT",
+      "topic": "DNS",
+      "difficulty": "easy",
+      "question": "Which DNS record maps a hostname to an IPv4 address?",
+      "options": {
+        "A": "AAAA",
+        "B": "MX",
+        "C": "A",
+        "D": "CNAME"
+      },
+      "answer": "C",
+      "explanation": "An A record maps a name to IPv4."
+    },
+    {
+      "id": "ICT018",
+      "subject": "ICT",
+      "topic": "Networking",
+      "difficulty": "easy",
+      "question": "Which OSI layer handles logical addressing and routing?",
+      "options": {
+        "A": "Physical",
+        "B": "Data Link",
+        "C": "Network",
+        "D": "Presentation"
+      },
+      "answer": "C",
+      "explanation": "The Network layer handles logical addressing and routing."
+    },
+    {
+      "id": "ICT019",
+      "subject": "ICT",
+      "topic": "Networking",
+      "difficulty": "easy",
+      "question": "Which transport protocol is connectionless?",
+      "options": {
+        "A": "TCP",
+        "B": "UDP",
+        "C": "HTTP",
+        "D": "SSH"
+      },
+      "answer": "B",
+      "explanation": "UDP is connectionless and provides datagram delivery."
+    },
+    {
+      "id": "ICT020",
+      "subject": "ICT",
+      "topic": "Networking",
+      "difficulty": "easy",
+      "question": "What is the default HTTPS port?",
+      "options": {
+        "A": "80",
+        "B": "22",
+        "C": "443",
+        "D": "53"
+      },
+      "answer": "C",
+      "explanation": "HTTPS conventionally uses port 443."
+    },
+    {
+      "id": "ICT021",
+      "subject": "ICT",
+      "topic": "Networking",
+      "difficulty": "easy",
+      "question": "Which device forwards packets between IP networks?",
+      "options": {
+        "A": "Hub",
+        "B": "Router",
+        "C": "Repeater",
+        "D": "Modem"
+      },
+      "answer": "B",
+      "explanation": "Routers forward packets between networks."
+    },
+    {
+      "id": "ICT022",
+      "subject": "ICT",
+      "topic": "Networking",
+      "difficulty": "easy",
+      "question": "What is the IPv4 loopback address commonly used?",
+      "options": {
+        "A": "0.0.0.0",
+        "B": "127.0.0.1",
+        "C": "255.255.255.255",
+        "D": "192.168.1.1"
+      },
+      "answer": "B",
+      "explanation": "127.0.0.1 is the conventional IPv4 loopback address."
+    },
+    {
+      "id": "ICT023",
+      "subject": "ICT",
+      "topic": "Operating systems",
+      "difficulty": "medium",
+      "question": "Which is NOT one of the four Coffman deadlock conditions?",
+      "options": {
+        "A": "Mutual exclusion",
+        "B": "Hold and wait",
+        "C": "Circular wait",
+        "D": "Page replacement"
+      },
+      "answer": "D",
+      "explanation": "The fourth condition is no preemption; page replacement is unrelated."
+    },
+    {
+      "id": "ICT024",
+      "subject": "ICT",
+      "topic": "Computer fundamentals",
+      "difficulty": "easy",
+      "question": "Which memory is volatile?",
+      "options": {
+        "A": "ROM",
+        "B": "RAM",
+        "C": "SSD",
+        "D": "Flash memory"
+      },
+      "answer": "B",
+      "explanation": "RAM normally loses contents when power is removed."
+    },
+    {
+      "id": "ICT025",
+      "subject": "ICT",
+      "topic": "Digital logic",
+      "difficulty": "easy",
+      "question": "Which pair contains the universal gates?",
+      "options": {
+        "A": "AND and OR",
+        "B": "XOR and XNOR",
+        "C": "NAND and NOR",
+        "D": "NOT and XOR"
+      },
+      "answer": "C",
+      "explanation": "Any Boolean function can be built using NAND alone or NOR alone."
+    },
+    {
+      "id": "ICT026",
+      "subject": "ICT",
+      "topic": "Cybersecurity",
+      "difficulty": "easy",
+      "question": "Which attack injects malicious scripts into web content?",
+      "options": {
+        "A": "XSS",
+        "B": "DDoS",
+        "C": "Brute force",
+        "D": "Ransomware"
+      },
+      "answer": "A",
+      "explanation": "Cross-site scripting injects scripts into content viewed by users."
+    },
+    {
+      "id": "ICT027",
+      "subject": "ICT",
+      "topic": "Cryptography",
+      "difficulty": "medium",
+      "question": "Which operation is designed to be one-way?",
+      "options": {
+        "A": "Symmetric encryption",
+        "B": "Hashing",
+        "C": "Decryption",
+        "D": "Compression"
+      },
+      "answer": "B",
+      "explanation": "Cryptographic hashing produces a digest and is not designed to be reversed."
+    },
+    {
+      "id": "ICT028",
+      "subject": "ICT",
+      "topic": "Cybersecurity",
+      "difficulty": "easy",
+      "question": "Which is a primary defense against SQL injection?",
+      "options": {
+        "A": "Parameterized queries",
+        "B": "Longer URLs",
+        "C": "Disabling DNS",
+        "D": "Using a larger monitor"
+      },
+      "answer": "A",
+      "explanation": "Parameterized queries keep supplied values separate from SQL syntax."
+    },
+    {
+      "id": "ICT029",
+      "subject": "ICT",
+      "topic": "Cloud",
+      "difficulty": "easy",
+      "question": "Which cloud service model provides virtualized infrastructure?",
+      "options": {
+        "A": "SaaS",
+        "B": "PaaS",
+        "C": "IaaS",
+        "D": "FaaS only"
+      },
+      "answer": "C",
+      "explanation": "IaaS provides compute, storage and networking infrastructure."
+    },
+    {
+      "id": "ICT030",
+      "subject": "ICT",
+      "topic": "Virtualization",
+      "difficulty": "medium",
+      "question": "Containers typically differ from VMs because containers:",
+      "options": {
+        "A": "Always include a separate guest OS",
+        "B": "Share the host OS kernel",
+        "C": "Cannot use networks",
+        "D": "Only run on mainframes"
+      },
+      "answer": "B",
+      "explanation": "Containers generally share the host operating-system kernel."
+    },
+    {
+      "id": "ICT031",
+      "subject": "ICT",
+      "topic": "Big Data",
+      "difficulty": "easy",
+      "question": "Which is NOT one of the commonly cited 5 Vs of Big Data?",
+      "options": {
+        "A": "Volume",
+        "B": "Velocity",
+        "C": "Veracity",
+        "D": "Voltage"
+      },
+      "answer": "D",
+      "explanation": "The 5 Vs are Volume, Velocity, Variety, Veracity and Value."
+    },
+    {
+      "id": "ICT032",
+      "subject": "ICT",
+      "topic": "CBDC",
+      "difficulty": "easy",
+      "question": "A CBDC is fundamentally:",
+      "options": {
+        "A": "A private reward point",
+        "B": "A direct liability of a central bank",
+        "C": "Always a decentralized cryptocurrency",
+        "D": "A stock derivative"
+      },
+      "answer": "B",
+      "explanation": "A CBDC is digital central bank money."
+    },
+    {
+      "id": "ICT033",
+      "subject": "ICT",
+      "topic": "Bangladesh payments",
+      "difficulty": "easy",
+      "question": "Which Bangladesh system is designed for real-time gross settlement?",
+      "options": {
+        "A": "BACPS",
+        "B": "BEFTN",
+        "C": "BD-RTGS",
+        "D": "MFS"
+      },
+      "answer": "C",
+      "explanation": "BD-RTGS settles qualifying transactions individually in real time on a gross basis."
+    },
+    {
+      "id": "ICT034",
+      "subject": "ICT",
+      "topic": "Bangladesh payments",
+      "difficulty": "easy",
+      "question": "Which system supports electronic interbank credit and debit transfers in Bangladesh?",
+      "options": {
+        "A": "BEFTN",
+        "B": "BACPS",
+        "C": "TakaPay",
+        "D": "BSEC"
+      },
+      "answer": "A",
+      "explanation": "BEFTN is Bangladesh's electronic funds transfer network."
+    },
+    {
+      "id": "ICT035",
+      "subject": "ICT",
+      "topic": "Bangladesh payments",
+      "difficulty": "easy",
+      "question": "TakaPay is Bangladesh's:",
+      "options": {
+        "A": "National card scheme",
+        "B": "CBDC",
+        "C": "Stock exchange",
+        "D": "Credit bureau"
+      },
+      "answer": "A",
+      "explanation": "TakaPay is the national card scheme."
+    },
+    {
+      "id": "ICT036",
+      "subject": "ICT",
+      "topic": "Post-quantum cryptography",
+      "difficulty": "medium",
+      "question": "NIST FIPS 203 specifies which algorithm standard?",
+      "options": {
+        "A": "ML-KEM",
+        "B": "ML-DSA",
+        "C": "SLH-DSA",
+        "D": "AES-128"
+      },
+      "answer": "A",
+      "explanation": "FIPS 203 specifies ML-KEM for key encapsulation."
+    },
+    {
+      "id": "ICT037",
+      "subject": "ICT",
+      "topic": "Post-quantum cryptography",
+      "difficulty": "medium",
+      "question": "Which NIST PQC standard is for digital signatures based on ML-DSA?",
+      "options": {
+        "A": "FIPS 203",
+        "B": "FIPS 204",
+        "C": "FIPS 205",
+        "D": "FIPS 140"
+      },
+      "answer": "B",
+      "explanation": "FIPS 204 specifies ML-DSA."
+    },
+    {
+      "id": "ICT038",
+      "subject": "ICT",
+      "topic": "Networking",
+      "difficulty": "easy",
+      "question": "Which protocol dynamically assigns IP configuration to clients?",
+      "options": {
+        "A": "DNS",
+        "B": "DHCP",
+        "C": "SMTP",
+        "D": "SSH"
+      },
+      "answer": "B",
+      "explanation": "DHCP provides automatic IP configuration."
+    },
+    {
+      "id": "ICT039",
+      "subject": "ICT",
+      "topic": "Networking",
+      "difficulty": "easy",
+      "question": "Which protocol is used to send email?",
+      "options": {
+        "A": "IMAP",
+        "B": "POP3",
+        "C": "SMTP",
+        "D": "NTP"
+      },
+      "answer": "C",
+      "explanation": "SMTP is used for sending email."
+    },
+    {
+      "id": "ICT040",
+      "subject": "ICT",
+      "topic": "Security",
+      "difficulty": "easy",
+      "question": "Authentication answers which question?",
+      "options": {
+        "A": "What can you access?",
+        "B": "Who are you?",
+        "C": "How fast is the network?",
+        "D": "Where is the database?"
+      },
+      "answer": "B",
+      "explanation": "Authentication verifies identity; authorization determines permissions."
+    },
+    {
+      "id": "ICT041",
+      "subject": "ICT",
+      "topic": "Software engineering",
+      "difficulty": "easy",
+      "question": "What does verification ask?",
+      "options": {
+        "A": "Are we building the right product?",
+        "B": "Are we building the product right?",
+        "C": "Is the product profitable?",
+        "D": "Is the database normalized?"
+      },
+      "answer": "B",
+      "explanation": "Verification checks conformance to specifications."
+    },
+    {
+      "id": "ICT042",
+      "subject": "ICT",
+      "topic": "Digital logic",
+      "difficulty": "easy",
+      "question": "XOR outputs 1 when:",
+      "options": {
+        "A": "Both inputs are 0",
+        "B": "Both inputs are 1",
+        "C": "Inputs differ",
+        "D": "Inputs are equal"
+      },
+      "answer": "C",
+      "explanation": "XOR is true when the two inputs differ."
+    },
+    {
+      "id": "IQ001",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "question": "A price rises by 20% and then falls by 20%. What is the net change?",
+      "options": {
+        "A": "No change",
+        "B": "4% increase",
+        "C": "4% decrease",
+        "D": "2% decrease"
+      },
+      "answer": "C",
+      "explanation": "Net change = 20−20+(20×−20)/100 = −4%."
+    },
+    {
+      "id": "IQ002",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Time and work",
+      "difficulty": "easy",
+      "question": "A completes a job in 10 days and B in 15 days. How long together?",
+      "options": {
+        "A": "5 days",
+        "B": "6 days",
+        "C": "8 days",
+        "D": "12 days"
+      },
+      "answer": "B",
+      "explanation": "Combined rate = 1/10 + 1/15 = 1/6 job per day."
+    },
+    {
+      "id": "IQ003",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Speed conversion",
+      "difficulty": "easy",
+      "question": "72 km/h equals:",
+      "options": {
+        "A": "10 m/s",
+        "B": "15 m/s",
+        "C": "20 m/s",
+        "D": "25 m/s"
+      },
+      "answer": "C",
+      "explanation": "72×5/18 = 20 m/s."
+    },
+    {
+      "id": "IQ004",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Number series",
+      "difficulty": "easy",
+      "question": "Find the next number: 3, 7, 15, 31, ...",
+      "options": {
+        "A": "47",
+        "B": "55",
+        "C": "62",
+        "D": "63"
+      },
+      "answer": "D",
+      "explanation": "Each term is previous term ×2 +1."
+    },
+    {
+      "id": "IQ005",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Probability",
+      "difficulty": "easy",
+      "question": "Probability of an even result on a fair six-sided die?",
+      "options": {
+        "A": "1/6",
+        "B": "1/3",
+        "C": "1/2",
+        "D": "2/3"
+      },
+      "answer": "C",
+      "explanation": "Three of six outcomes are even: 3/6=1/2."
+    },
+    {
+      "id": "IQ006",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Ranking",
+      "difficulty": "easy",
+      "question": "A person is 12th from top and 19th from bottom. Total people?",
+      "options": {
+        "A": "29",
+        "B": "30",
+        "C": "31",
+        "D": "32"
+      },
+      "answer": "B",
+      "explanation": "Total = 12+19−1 = 30."
+    },
+    {
+      "id": "IQ007",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Unit digit",
+      "difficulty": "medium",
+      "question": "What is the unit digit of 7^23?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "7",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "Powers of 7 cycle 7,9,3,1; 23 mod 4=3, so unit digit is 3."
+    },
+    {
+      "id": "IQ008",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Combination",
+      "difficulty": "easy",
+      "question": "Which is used to select a committee when order does not matter?",
+      "options": {
+        "A": "Permutation",
+        "B": "Combination",
+        "C": "Differentiation",
+        "D": "Regression"
+      },
+      "answer": "B",
+      "explanation": "Combination counts selections where order does not matter."
+    },
+    {
+      "id": "IQ009",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Ratio",
+      "difficulty": "easy",
+      "question": "A:B=2:3 and the total is 100. What is B?",
+      "options": {
+        "A": "20",
+        "B": "40",
+        "C": "50",
+        "D": "60"
+      },
+      "answer": "D",
+      "explanation": "There are five parts; B gets 3/5×100=60."
+    },
+    {
+      "id": "IQ010",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Average",
+      "difficulty": "easy",
+      "question": "The average of 5 numbers is 20. What is their sum?",
+      "options": {
+        "A": "25",
+        "B": "50",
+        "C": "100",
+        "D": "125"
+      },
+      "answer": "C",
+      "explanation": "Sum = average×count = 20×5=100."
+    },
+    {
+      "id": "IQ011",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Clock",
+      "difficulty": "medium",
+      "question": "What is the smaller angle between clock hands at 6:30?",
+      "options": {
+        "A": "0°",
+        "B": "15°",
+        "C": "30°",
+        "D": "45°"
+      },
+      "answer": "B",
+      "explanation": "|30×6−5.5×30|=15°."
+    },
+    {
+      "id": "IQ012",
+      "subject": "IQ_and_Mathematics",
+      "topic": "Calendar",
+      "difficulty": "easy",
+      "question": "Which century year is a leap year?",
+      "options": {
+        "A": "1700",
+        "B": "1800",
+        "C": "1900",
+        "D": "2000"
+      },
+      "answer": "D",
+      "explanation": "A century year must be divisible by 400."
+    },
+    {
+      "id": "GK001",
+      "subject": "General_Knowledge",
+      "topic": "Bangladesh banking",
+      "difficulty": "easy",
+      "question": "Who is the Bangladesh Bank Governor as of 11 December 2026?",
+      "options": {
+        "A": "Ahsan H. Mansur",
+        "B": "Abdur Rouf Talukder",
+        "C": "Md Mostaqur Rahman",
+        "D": "Fazle Kabir"
+      },
+      "answer": "C",
+      "explanation": "Bangladesh Bank's official Governor profile lists Md Mostaqur Rahman from 26 February 2026."
+    },
+    {
+      "id": "GK002",
+      "subject": "General_Knowledge",
+      "topic": "Bangladesh leadership",
+      "difficulty": "easy",
+      "question": "Who is the Prime Minister of Bangladesh as of 11 December 2026?",
+      "options": {
+        "A": "Muhammad Yunus",
+        "B": "Tarique Rahman",
+        "C": "Sheikh Hasina",
+        "D": "Mirza Fakhrul Islam Alamgir"
+      },
+      "answer": "B",
+      "explanation": "Tarique Rahman assumed office in February 2026."
+    },
+    {
+      "id": "GK003",
+      "subject": "General_Knowledge",
+      "topic": "South Asia",
+      "difficulty": "easy",
+      "question": "Where is the SAARC Secretariat located?",
+      "options": {
+        "A": "Dhaka",
+        "B": "New Delhi",
+        "C": "Kathmandu",
+        "D": "Colombo"
+      },
+      "answer": "C",
+      "explanation": "The SAARC Secretariat is in Kathmandu, Nepal."
+    },
+    {
+      "id": "GK004",
+      "subject": "General_Knowledge",
+      "topic": "Regional organizations",
+      "difficulty": "easy",
+      "question": "Where is the BIMSTEC Secretariat located?",
+      "options": {
+        "A": "Bangkok",
+        "B": "Dhaka",
+        "C": "Kathmandu",
+        "D": "Colombo"
+      },
+      "answer": "B",
+      "explanation": "The BIMSTEC Secretariat is in Dhaka."
+    },
+    {
+      "id": "GK005",
+      "subject": "General_Knowledge",
+      "topic": "Bangladesh history",
+      "difficulty": "easy",
+      "question": "On which date was the Mujibnagar Government sworn in?",
+      "options": {
+        "A": "10 April 1971",
+        "B": "17 April 1971",
+        "C": "26 March 1971",
+        "D": "16 December 1971"
+      },
+      "answer": "B",
+      "explanation": "It was formed on 10 April and sworn in on 17 April 1971."
+    },
+    {
+      "id": "GK006",
+      "subject": "General_Knowledge",
+      "topic": "International organizations",
+      "difficulty": "easy",
+      "question": "Where is the headquarters of the IMF?",
+      "options": {
+        "A": "Geneva",
+        "B": "Paris",
+        "C": "Washington, D.C.",
+        "D": "Manila"
+      },
+      "answer": "C",
+      "explanation": "The IMF headquarters is in Washington, D.C."
+    }
+  ],
+  "sources": [
+    {
+      "topic": "Bangladesh Bank Governor and leadership",
+      "url": "https://www.bb.org.bd/en/index.php/about/governor",
+      "type": "official"
+    },
+    {
+      "topic": "Bangladesh Bank governors history",
+      "url": "https://www.bb.org.bd/en/index.php/about/bbgovernors",
+      "type": "official"
+    },
+    {
+      "topic": "Bangladesh Bank monetary policy",
+      "url": "https://www.bb.org.bd/monetaryactivity/mps/mps_q2fy27.pdf",
+      "type": "official"
+    },
+    {
+      "topic": "Bangladesh Bank foreign exchange reserves",
+      "url": "https://www.bb.org.bd/en/index.php/econdata/intreserve",
+      "type": "official"
+    },
+    {
+      "topic": "Bangladesh Bank payment systems",
+      "url": "https://www.bb.org.bd/en/index.php/financialsystems/paysystems",
+      "type": "official"
+    },
+    {
+      "topic": "Bangladesh Constitution",
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-367.html",
+      "type": "official"
+    },
+    {
+      "topic": "SAARC",
+      "url": "https://www.saarc-sec.org/",
+      "type": "official"
+    },
+    {
+      "topic": "BIMSTEC",
+      "url": "https://www.bimstec.org/",
+      "type": "official"
+    },
+    {
+      "topic": "NIST post-quantum cryptography standards",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "type": "official"
+    },
+    {
+      "topic": "BIS CBDC research",
+      "url": "https://www.bis.org/topic/cbdc.htm",
+      "type": "official"
+    },
+    {
+      "topic": "IMF World Economic Outlook",
+      "url": "https://www.imf.org/en/Publications/WEO",
+      "type": "official"
+    },
+    {
+      "topic": "Bangladesh November 2026 inflation report",
+      "url": "https://www.bssnews.net/business/454277",
+      "type": "news report quoting BBS"
+    }
+  ],
+  "website_recommendation": {
+    "project_name": "bb-ad-preparation",
+    "folder_structure": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "data/handbook.json"
+    ],
+    "recommended_features": [
+      "Search across topic titles, explanations, key facts and exam traps.",
+      "Collapsible topic chapters.",
+      "Flashcards generated from key_facts and quick_revision.",
+      "Randomized MCQ tests filtered by subject, topic and difficulty.",
+      "Negative-marking calculator using +1, −0.25 and 0 for unanswered.",
+      "Answer explanations and review of incorrect answers.",
+      "Progress tracking and a bookmarks/favourites list.",
+      "Current-affairs panel showing the as-of date and source link."
+    ],
+    "implementation_note": "This file is the content/data layer, not the website source code. A frontend can load it as JSON and render the study experience."
+  }
+}
