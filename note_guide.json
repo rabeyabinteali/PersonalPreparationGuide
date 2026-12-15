@@ -4740,7 +4740,6 @@
       "topic": "Clock angle",
       "formula": "|30H − 5.5M| degrees; use the smaller angle"
     },
-    ,
     {
       "topic": "Grouped arithmetic mean",
       "formula": "Σfx / Σf"
@@ -5129,7 +5128,6 @@
         ]
       ]
     },
-    ,
     {
       "id": "statistics_types",
       "title": "Types of statistics",
