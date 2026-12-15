@@ -4,9 +4,10 @@
     "short_title": "My Handbook",
     "version": "2.0",
     "created": "2026-12-11",
+    "updated": "2026-12-15",
     "language": "en",
-    "purpose": "A structured, high-yield study source for the Bangladesh Bank Assistant Director preliminary examination and a future GitHub Pages study application.",
-    "coverage": "Expanded notes from the conversation: ICT, IQ and Mathematics, Bangladesh and South Asian GK, international GK, formulas, comparisons, exam traps, current-affairs snapshot and MCQ bank.",
+    "purpose": "A structured, comprehensive and reusable preparation resource for competitive examinations, professional recruitment tests and general aptitude assessments.",
+    "coverage": "Comprehensive notes covering ICT, mathematics, analytical reasoning, general knowledge, statistics, language skills, writing, translation, formulas, comparisons, practice questions and current affairs.",
     "content_policy": "Stable concepts are separated from date-sensitive current affairs. Verify current officeholders, rates, statistics, policy changes and organization leadership from official sources before the examination.",
     "schema_notes": {
       "topic_fields": "Each topic has definition, detailed_explanation, key_facts, examples, comparison_tables, exam_traps, quick_revision and formulas.",
@@ -1004,138 +1005,241 @@
   "iq_and_mathematics": [
     {
       "id": "percentage_ratio_average",
-      "title": "Percentages, Ratios and Averages",
-      "definition": "Arithmetic methods for comparing quantities and summarizing data.",
-      "detailed_explanation": "Percentage expresses a quantity per hundred. Ratio compares quantities by division; proportion states that two ratios are equal. Average is the arithmetic mean. For successive percentage changes, multiply the change factors or use the shortcut a+b+ab/100, with decreases represented as negative values. A replacement changes the average by the change in total divided by the number of observations.",
+      "title": "Percentages, Ratios, Proportions and Averages",
+      "definition": "Arithmetic methods for comparing quantities, expressing relationships and summarizing numerical data.",
+      "detailed_explanation": "Percentage expresses a quantity per hundred. Ratio compares quantities by division, while proportion states that two ratios are equal. Average represents the arithmetic mean. Successive percentage changes can be calculated by multiplying change factors or using the shortcut a+b+ab/100, with decreases represented as negative values. A replacement changes the average by the difference between the new and old values divided by the total number of observations.",
       "key_facts": [
-        "Percentage = part/whole × 100.",
-        "To find x% of N, calculate N×x/100.",
-        "Successive percentage changes a and b give net change a+b+ab/100.",
-        "Ratio 2:3 has 5 total parts; if total is 100, parts are 40 and 60.",
-        "Direct proportion: both quantities move in the same direction; inverse proportion: one increases as the other decreases, under the stated model.",
-        "Average = sum/count; total = average×count.",
-        "Replacement shortcut: new average = old average + (new value − old value)/count."
+        "Percentage = (Part / Whole) × 100.",
+        "x% of N = (N × x) / 100.",
+        "Successive percentage changes a and b give net change = a+b+(ab/100).",
+        "For successive changes, represent an increase as positive and a decrease as negative.",
+        "If A is x% more than B, then B is [100x/(100+x)]% less than A.",
+        "If A is x% less than B, then B is [100x/(100−x)]% more than A.",
+        "Ratio 2:3 has 5 total parts; if the total is 100, the quantities are 40 and 60.",
+        "To combine ratios, make their common terms equal before combining.",
+        "Direct proportion: both quantities change in the same direction.",
+        "Inverse proportion: one quantity increases as the other decreases, assuming a constant product.",
+        "Average = Sum of observations / Number of observations.",
+        "Total = Average × Number of observations.",
+        "New average = Old average + (New value − Old value) / Number of observations.",
+        "Combined average = (n1a1+n2a2)/(n1+n2).",
+        "Weighted average = Sum of (Weight × Value) / Sum of Weights."
       ],
       "examples": [
         {
           "example": "15% of 240",
-          "solution": "10% = 24; 5% = 12; total = 36."
+          "solution": "10% = 24; 5% = 12; therefore 15% = 36."
         },
         {
           "example": "Increase 20%, then decrease 20%",
-          "solution": "20 − 20 + (20×−20)/100 = −4%; net decrease is 4%."
+          "solution": "20−20+(20×−20)/100 = −4%. Net decrease is 4%."
+        },
+        {
+          "example": "A is 25% more than B",
+          "solution": "If B=100, A=125. B is 25/125×100 = 20% less than A."
         },
         {
           "example": "Average of 10 values rises by 2",
-          "solution": "Total increased by 10×2 = 20."
+          "solution": "Total increases by 10×2 = 20."
+        },
+        {
+          "example": "Combined average: 20 people average 60 and 30 people average 70",
+          "solution": "(20×60+30×70)/50 = 66."
         }
       ],
       "comparison_tables": [
         {
           "left": "Percentage increase",
           "right": "Percentage-point increase",
-          "difference": "A percentage increase is relative to the original value; percentage points are the arithmetic difference between two percentages."
+          "difference": "Percentage increase is relative to the original value; percentage points represent the arithmetic difference between two percentages."
+        },
+        {
+          "left": "Direct proportion",
+          "right": "Inverse proportion",
+          "difference": "In direct proportion both quantities change in the same direction; in inverse proportion they change in opposite directions."
+        },
+        {
+          "left": "Simple average",
+          "right": "Weighted average",
+          "difference": "Simple average treats all observations equally; weighted average assigns different importance to observations."
         }
       ],
       "exam_traps": [
-        "Profit percentage is based on cost price; discount percentage is based on marked price.",
-        "A 20% rise followed by a 20% fall is not zero net change.",
-        "Do not confuse ratio parts with actual values."
+        "A 20% rise followed by a 20% fall does not produce zero net change.",
+        "Do not confuse percentage with percentage points.",
+        "Do not confuse ratio parts with actual values.",
+        "When comparing percentage increases and decreases, check the original base value.",
+        "In a weighted average, do not divide by the number of categories unless all weights are equal."
       ],
       "quick_revision": [
+        "Successive change = a+b+ab/100.",
+        "Average = Sum/n.",
+        "Replacement change in average = Change in value/n.",
+        "Combined average = Combined total/Combined count.",
         "Memorize fraction-percentage pairs: 1/2=50%; 1/3≈33.33%; 1/4=25%; 1/5=20%; 1/8=12.5%; 1/10=10%; 1/16=6.25%; 1/20=5%; 1/25=4%."
       ],
       "formulas": [
-        "Percentage = part/whole × 100.",
-        "Successive change = a + b + ab/100.",
-        "Average = sum/n."
+        "Percentage = (Part/Whole)×100.",
+        "Successive change = a+b+ab/100.",
+        "Average = Sum/n.",
+        "Weighted average = Sum(wx)/Sum(w).",
+        "Combined average = (n1a1+n2a2)/(n1+n2)."
       ]
     },
     {
       "id": "profit_interest",
       "title": "Profit, Loss, Discount and Interest",
-      "definition": "Commercial arithmetic used to calculate selling prices, returns and borrowing costs.",
-      "detailed_explanation": "Cost price (CP) is the acquisition cost; selling price (SP) is the sale price; marked price (MP) is the listed price. Profit occurs when SP exceeds CP; loss occurs when SP is below CP. Simple interest is calculated only on principal; compound interest adds interest to principal at each compounding period. For a two-year annual-compounding example, compound interest exceeds simple interest by P(R/100)^2.",
+      "definition": "Commercial arithmetic used to calculate selling prices, returns, discounts and borrowing costs.",
+      "detailed_explanation": "Cost price (CP) is the acquisition cost, selling price (SP) is the sale price, and marked price (MP) is the listed price. Profit occurs when SP exceeds CP, while loss occurs when SP is below CP. Discount is calculated on marked price. Simple interest is calculated only on the original principal, whereas compound interest adds accumulated interest to the principal at each compounding period.",
       "key_facts": [
-        "Profit = SP − CP; loss = CP − SP.",
-        "Profit% = profit/CP×100; loss% = loss/CP×100.",
-        "Discount = MP − SP; discount% = discount/MP×100.",
-        "Simple interest SI = PRT/100.",
-        "Compound amount A = P(1+R/100)^T for annual compounding; CI=A−P.",
-        "For two years with annual compounding, CI−SI = P(R/100)^2."
+        "Profit = SP−CP.",
+        "Loss = CP−SP.",
+        "Profit% = (Profit/CP)×100.",
+        "Loss% = (Loss/CP)×100.",
+        "Discount = MP−SP.",
+        "Discount% = (Discount/MP)×100.",
+        "Selling price after profit = CP×(1+Profit%/100).",
+        "Selling price after loss = CP×(1−Loss%/100).",
+        "Net discount for successive discounts a and b = a+b−ab/100.",
+        "Simple Interest (SI) = PRT/100.",
+        "Compound Amount A = P(1+R/100)^T for annual compounding.",
+        "Compound Interest (CI) = A−P.",
+        "For two years with annual compounding, CI−SI = P(R/100)^2.",
+        "For different compounding frequencies, adjust the rate and number of periods accordingly."
       ],
       "examples": [
         {
           "example": "CP=800, SP=1000",
-          "solution": "Profit=200; profit%=200/800×100=25%."
+          "solution": "Profit=200; profit percentage=200/800×100=25%."
         },
         {
-          "example": "P=10,000, R=10%, T=2 years",
-          "solution": "SI=2,000; CI=2,100; difference=100."
+          "example": "Marked price=2000, discount=15%",
+          "solution": "Discount=300; selling price=1700."
+        },
+        {
+          "example": "Successive discounts of 20% and 10%",
+          "solution": "Net discount=20+10−(20×10)/100=28%."
+        },
+        {
+          "example": "P=10000, R=10%, T=2 years",
+          "solution": "SI=2000; CI=2100; difference=100."
         }
       ],
       "comparison_tables": [
         {
           "left": "Simple interest",
           "right": "Compound interest",
-          "difference": "Simple interest is calculated on original principal; compound interest is calculated on principal plus accumulated interest."
+          "difference": "Simple interest is calculated on the original principal; compound interest is calculated on principal plus accumulated interest."
+        },
+        {
+          "left": "Profit",
+          "right": "Discount",
+          "difference": "Profit is calculated relative to cost price; discount is calculated relative to marked price."
         }
       ],
       "exam_traps": [
-        "Profit percentage denominator is CP, not SP.",
-        "Discount percentage denominator is MP.",
-        "Check compounding frequency before using compound-interest formula."
+        "Profit percentage is based on cost price, not selling price.",
+        "Discount percentage is based on marked price.",
+        "Check the compounding frequency before applying compound-interest formulas.",
+        "Successive discounts cannot simply be added.",
+        "Distinguish the interest earned from the final amount."
       ],
       "quick_revision": [
-        "SI=PRT/100; compound amount=P(1+R/100)^T."
+        "Profit%=Profit/CP×100.",
+        "Discount%=Discount/MP×100.",
+        "SI=PRT/100.",
+        "CI=A−P.",
+        "Successive discount=a+b−ab/100."
       ],
-      "formulas": []
+      "formulas": [
+        "SI=PRT/100.",
+        "A=P(1+R/100)^T.",
+        "CI=A−P.",
+        "Successive discount=a+b−ab/100."
+      ]
     },
     {
       "id": "time_work_pipes",
       "title": "Time and Work; Pipes and Cisterns",
-      "definition": "Work-rate problems combine the rates of people or machines.",
-      "detailed_explanation": "If a worker completes a job in n days, the worker's one-day rate is 1/n of the job. When workers cooperate, add their rates. For pipes, filling is positive and emptying is negative. The formula AB/(A+B) gives the combined time for two workers whose individual completion times are A and B, when both work at constant rates.",
+      "definition": "Work-rate problems calculate the time required by individuals or groups to complete tasks.",
+      "detailed_explanation": "If a worker completes a job in n days, the worker's one-day work rate is 1/n. When multiple workers cooperate, their individual rates are added. For pipes, filling contributes a positive rate and emptying contributes a negative rate. Efficiency and time are inversely proportional when the total work remains constant.",
       "key_facts": [
-        "One-day work = 1 / days required.",
-        "Combined rate = sum of individual rates.",
-        "Two workers taking A and B days together take AB/(A+B) days.",
-        "Filling pipe contributes positive rate; emptying pipe contributes negative rate.",
-        "If workers are equally efficient, more workers generally means fewer days in inverse proportion."
+        "One-day work = 1/Number of days required.",
+        "Combined work rate = Sum of individual work rates.",
+        "Time required = Total work/Combined work rate.",
+        "Two workers taking A and B days individually take AB/(A+B) days together.",
+        "For three workers taking A, B and C days, combined time = 1/(1/A+1/B+1/C).",
+        "If A is twice as efficient as B, A completes the same work in half the time.",
+        "Work = Efficiency × Time.",
+        "Filling pipes contribute positive rates; emptying pipes contribute negative rates.",
+        "When work is divided equally, the contribution of each worker can be calculated using their relative efficiency."
       ],
       "examples": [
         {
-          "example": "A takes 10 days; B takes 15 days",
-          "solution": "Rate=1/10+1/15=1/6; together they take 6 days."
+          "example": "A takes 10 days and B takes 15 days",
+          "solution": "Combined rate=1/10+1/15=1/6. Together they take 6 days."
         },
         {
-          "example": "Pipe fills in 6 hours; outlet empties in 12 hours",
-          "solution": "Net rate=1/6−1/12=1/12; tank fills in 12 hours."
+          "example": "Pipe fills in 6 hours and outlet empties in 12 hours",
+          "solution": "Net rate=1/6−1/12=1/12. The tank fills in 12 hours."
+        },
+        {
+          "example": "A is twice as efficient as B",
+          "solution": "If B takes 20 days, A takes 10 days for the same work."
         }
       ],
-      "comparison_tables": [],
+      "comparison_tables": [
+        {
+          "left": "Efficiency",
+          "right": "Time",
+          "difference": "For a fixed amount of work, efficiency and time are inversely proportional."
+        },
+        {
+          "left": "Filling pipe",
+          "right": "Emptying pipe",
+          "difference": "A filling pipe adds to the tank's contents; an emptying pipe reduces them."
+        }
+      ],
       "exam_traps": [
         "Do not add completion times; add work rates.",
-        "Check whether a pipe fills or empties."
+        "Check whether a pipe fills or empties.",
+        "Efficiency and time are inversely proportional only when the amount of work is fixed.",
+        "Account for different working hours or interruptions when specified."
       ],
       "quick_revision": [
-        "Convert times to rates first; add rates; invert the final rate."
+        "Convert completion times into rates first.",
+        "Add positive rates and subtract negative rates.",
+        "Invert the final rate to calculate completion time."
       ],
-      "formulas": []
+      "formulas": [
+        "One-day work=1/n.",
+        "Combined rate=1/A+1/B.",
+        "Combined time for two workers=AB/(A+B).",
+        "Work=Efficiency×Time."
+      ]
     },
     {
       "id": "speed_distance_trains_boats",
       "title": "Speed, Distance, Trains and Boats",
-      "definition": "Motion problems relate speed, distance and time, including relative motion.",
-      "detailed_explanation": "Speed equals distance divided by time. Convert km/h to m/s by multiplying by 5/18; convert m/s to km/h by multiplying by 18/5. Relative speed is added for objects moving in opposite directions and subtracted for objects moving in the same direction. A train crossing a pole travels its own length; crossing a platform requires train length plus platform length. A boat's downstream speed is boat speed in still water plus stream speed; upstream speed is the difference.",
+      "definition": "Motion problems relate speed, distance and time, including relative motion and average speed.",
+      "detailed_explanation": "Speed equals distance divided by time. Unit conversion is essential when distances are in metres and time is in seconds. Relative speed is added for objects moving in opposite directions and subtracted for objects moving in the same direction. Train problems require the length of the train and, where applicable, the platform or another train. Boat problems distinguish between downstream and upstream motion.",
       "key_facts": [
-        "Speed = distance/time; distance=speed×time; time=distance/speed.",
-        "km/h to m/s: multiply by 5/18; m/s to km/h: multiply by 18/5.",
-        "Opposite directions: add speeds; same direction: subtract speeds.",
-        "Train crossing pole: distance = train length.",
-        "Train crossing platform: distance = train length + platform length.",
-        "Downstream = boat + stream; upstream = boat − stream.",
-        "Still-water boat speed = (downstream+upstream)/2; stream speed=(downstream−upstream)/2."
+        "Speed=Distance/Time.",
+        "Distance=Speed×Time.",
+        "Time=Distance/Speed.",
+        "Convert km/h to m/s by multiplying by 5/18.",
+        "Convert m/s to km/h by multiplying by 18/5.",
+        "Opposite directions: Relative speed=Sum of speeds.",
+        "Same direction: Relative speed=Difference of speeds.",
+        "Average speed for equal distances travelled at speeds u and v = 2uv/(u+v).",
+        "Average speed for equal time intervals = (u+v)/2.",
+        "Train crossing a pole: Distance=Train length.",
+        "Train crossing a platform: Distance=Train length+Platform length.",
+        "Two trains crossing: Distance=Sum of their lengths.",
+        "Downstream speed=Boat speed in still water+Stream speed.",
+        "Upstream speed=Boat speed in still water−Stream speed.",
+        "Still-water boat speed=(Downstream+Upstream)/2.",
+        "Stream speed=(Downstream−Upstream)/2."
       ],
       "examples": [
         {
@@ -1143,109 +1247,226 @@
           "solution": "72×5/18=20 m/s."
         },
         {
-          "example": "Boat downstream 12 km/h, upstream 8 km/h",
-          "solution": "Boat in still water=10 km/h; stream=2 km/h."
+          "example": "Equal distances travelled at 40 km/h and 60 km/h",
+          "solution": "Average speed=2×40×60/(40+60)=48 km/h."
+        },
+        {
+          "example": "Boat downstream 12 km/h and upstream 8 km/h",
+          "solution": "Still-water speed=10 km/h; stream speed=2 km/h."
+        },
+        {
+          "example": "A 200-metre train crosses a pole at 20 m/s",
+          "solution": "Time=200/20=10 seconds."
         }
       ],
-      "comparison_tables": [],
+      "comparison_tables": [
+        {
+          "left": "Upstream",
+          "right": "Downstream",
+          "difference": "Upstream movement is against the current; downstream movement is with the current."
+        },
+        {
+          "left": "Average speed",
+          "right": "Average velocity",
+          "difference": "Average speed is based on total distance; average velocity is based on displacement."
+        }
+      ],
       "exam_traps": [
-        "For train crossing, include platform length only when a platform/bridge is crossed.",
-        "Use relative speed, not individual speed, for two moving objects."
+        "For equal distances, do not use the simple arithmetic mean of speeds.",
+        "For train crossing problems, include platform length only when a platform or bridge is crossed.",
+        "Use relative speed for two moving objects.",
+        "Convert units before calculating time."
       ],
       "quick_revision": [
         "Opposite directions add; same direction subtract.",
-        "Train crossing distance includes train length and any platform length."
+        "Equal distance average speed=2uv/(u+v).",
+        "Train crossing distance includes the train length and any platform length.",
+        "Downstream=Boat+Stream; Upstream=Boat−Stream."
       ],
-      "formulas": []
+      "formulas": [
+        "Speed=Distance/Time.",
+        "Average speed for equal distances=2uv/(u+v).",
+        "Average speed for equal times=(u+v)/2.",
+        "Still-water speed=(D+U)/2.",
+        "Stream speed=(D−U)/2."
+      ]
     },
     {
       "id": "mixture_ages_numbers",
       "title": "Mixtures, Ages, Number Systems, LCM and HCF",
-      "definition": "Common arithmetic word problems involving ratios, divisibility and number properties.",
-      "detailed_explanation": "Mixture questions can be solved with alligation when two components of different values produce a target mean. Age problems translate verbal relationships into equations. LCM is the smallest positive common multiple; HCF/GCD is the greatest common divisor. For two positive integers, product = LCM×HCF. Divisibility tests and unit-digit cycles can shorten calculations.",
+      "definition": "Arithmetic problems involving mixtures, age relationships, divisibility, factors and number properties.",
+      "detailed_explanation": "Mixture questions can be solved using alligation when two components of different values produce a target mean. Age problems translate verbal relationships into equations. LCM is the smallest positive common multiple, while HCF/GCD is the greatest common divisor. Divisibility tests, prime factorization and unit-digit cycles can shorten calculations.",
       "key_facts": [
-        "Alligation ratio (cheaper:dearer) = (dearer price−mean):(mean−cheaper price).",
+        "Alligation ratio (Cheaper:Dearer)=(Dearer price−Mean):(Mean−Cheaper price).",
         "Age questions: define an unknown and translate each statement into an equation.",
-        "For two positive integers, LCM×HCF=product.",
-        "Divisible by 2: last digit even; 3/9: digit sum divisible by 3/9; 4: last two digits divisible by 4; 5: ends 0 or 5; 8: last three digits divisible by 8; 10: ends 0; 11: alternating digit-sum difference divisible by 11.",
-        "Unit-digit cycles: powers of 2 cycle 2,4,8,6; powers of 3 cycle 3,9,7,1; powers of 7 cycle 7,9,3,1; powers of 9 cycle 9,1."
+        "The difference between two people's ages remains constant over time.",
+        "For two positive integers, LCM×HCF=Product of the numbers.",
+        "Divisible by 2: last digit is even.",
+        "Divisible by 3: sum of digits is divisible by 3.",
+        "Divisible by 4: last two digits form a number divisible by 4.",
+        "Divisible by 5: last digit is 0 or 5.",
+        "Divisible by 6: divisible by both 2 and 3.",
+        "Divisible by 8: last three digits form a number divisible by 8.",
+        "Divisible by 9: sum of digits is divisible by 9.",
+        "Divisible by 10: last digit is 0.",
+        "Divisible by 11: difference between alternating digit sums is 0 or a multiple of 11.",
+        "A prime number has exactly two positive divisors: 1 and itself.",
+        "A composite number has more than two positive divisors.",
+        "Unit-digit cycles repeat periodically when powers of a fixed integer are calculated."
       ],
       "examples": [
         {
-          "example": "Mix Tk 20/kg and Tk 40/kg to obtain Tk 30/kg",
-          "solution": "Ratio cheaper:dearer=(40−30):(30−20)=1:1."
+          "example": "Mix products costing 20 and 40 per unit to obtain a mixture costing 30",
+          "solution": "Cheaper:Dearer=(40−30):(30−20)=1:1."
         },
         {
-          "example": "Unit digit of 7^23",
-          "solution": "Cycle length 4; 23 mod 4=3; third cycle digit is 3."
+          "example": "A father is three times as old as his son. After 10 years he will be twice as old.",
+          "solution": "Let son's age=x. 3x+10=2(x+10). Therefore x=10 and father's age=30."
+        },
+        {
+          "example": "Find the last digit of 7^23",
+          "solution": "The unit-digit cycle is 7,9,3,1. Since 23 mod 4=3, the last digit is 3."
+        },
+        {
+          "example": "Find the LCM and HCF of 12 and 18",
+          "solution": "HCF=6 and LCM=36. Their product is 216, equal to 12×18."
         }
       ],
-      "comparison_tables": [],
+      "comparison_tables": [
+        {
+          "left": "LCM",
+          "right": "HCF",
+          "difference": "LCM is the smallest positive common multiple; HCF is the greatest common divisor."
+        },
+        {
+          "left": "Prime number",
+          "right": "Composite number",
+          "difference": "A prime has exactly two positive factors; a composite number has more than two."
+        },
+        {
+          "left": "Downstream",
+          "right": "Upstream",
+          "difference": "Downstream movement is assisted by the current; upstream movement opposes the current."
+        }
+      ],
       "exam_traps": [
         "The LCM×HCF identity applies to two positive integers.",
-        "In unit-digit cycles, remainder zero corresponds to the last item in the cycle."
+        "In unit-digit cycles, remainder zero corresponds to the last item in the cycle.",
+        "Age differences remain constant even though age ratios change.",
+        "In alligation, maintain the correct order of cheaper, dearer and mean values."
       ],
       "quick_revision": [
-        "Alligation: cross-difference ratio.",
-        "For powers, find the unit-digit cycle and reduce the exponent modulo cycle length."
+        "Alligation: use cross-differences.",
+        "For powers, identify the unit-digit cycle and reduce the exponent modulo its length.",
+        "For age questions, define present ages before translating future or past relationships."
       ],
-      "formulas": []
+      "formulas": [
+        "LCM×HCF=Product of two positive integers.",
+        "Alligation ratio=(Dearer−Mean):(Mean−Cheaper).",
+        "Unit digit of powers=Use exponent modulo cycle length."
+      ]
     },
     {
       "id": "algebra_series",
       "title": "Algebra, Equations and Number Series",
-      "definition": "Algebra uses symbols to express relationships; series questions identify rules generating sequences.",
-      "detailed_explanation": "Use algebraic identities to simplify expressions and factorize. For quadratic ax²+bx+c=0, the discriminant b²−4ac determines the nature of roots. Arithmetic progressions have a constant difference; geometric progressions have a constant ratio. Missing-number questions often use first differences, second differences, ratios, alternating patterns, squares, cubes, primes or combined operations.",
+      "definition": "Algebra uses symbols to express mathematical relationships, while series questions identify rules generating numerical sequences.",
+      "detailed_explanation": "Use algebraic identities to simplify expressions and factorize. Linear equations contain variables of degree one. Quadratic equations contain variables of degree two. For a quadratic equation ax²+bx+c=0, the discriminant b²−4ac determines the nature of the roots. Arithmetic progressions have a constant difference, while geometric progressions have a constant ratio. Missing-number questions may involve first differences, second differences, multiplication, division, alternating patterns, squares, cubes, primes or combined operations.",
       "key_facts": [
-        "(a+b)²=a²+2ab+b²; (a−b)²=a²−2ab+b².",
+        "(a+b)²=a²+2ab+b².",
+        "(a−b)²=a²−2ab+b².",
         "a²−b²=(a−b)(a+b).",
-        "a³+b³=(a+b)(a²−ab+b²); a³−b³=(a−b)(a²+ab+b²).",
+        "(a+b)³=a³+3a²b+3ab²+b³.",
+        "a³+b³=(a+b)(a²−ab+b²).",
+        "a³−b³=(a−b)(a²+ab+b²).",
         "Quadratic roots: x=[−b±√(b²−4ac)]/(2a).",
-        "Discriminant D>0: two distinct real roots; D=0: equal real roots; D<0: no real roots.",
-        "AP nth term = a+(n−1)d; AP sum = n[2a+(n−1)d]/2.",
-        "GP nth term = ar^(n−1); finite GP sum = a(r^n−1)/(r−1), for r≠1.",
-        "Infinite GP sum = a/(1−r) when |r|<1.",
-        "Common sequences: natural numbers, odd/even numbers, squares, cubes, Fibonacci numbers and primes."
+        "Discriminant D>0: two distinct real roots.",
+        "Discriminant D=0: two equal real roots.",
+        "Discriminant D<0: no real roots.",
+        "AP nth term=a+(n−1)d.",
+        "AP sum=n[2a+(n−1)d]/2.",
+        "GP nth term=ar^(n−1).",
+        "Finite GP sum=a(r^n−1)/(r−1), for r≠1.",
+        "Infinite GP sum=a/(1−r), when |r|<1.",
+        "Common sequences include natural numbers, odd/even numbers, squares, cubes, Fibonacci numbers and prime numbers.",
+        "A missing-number sequence may use alternating rules rather than one common operation."
       ],
       "examples": [
         {
           "example": "3, 7, 15, 31, ?",
-          "solution": "Each term is previous term ×2 +1; answer 63."
+          "solution": "Each term is the previous term multiplied by 2 and then increased by 1. Answer=63."
         },
         {
           "example": "2, 5, 8, 11, ...",
-          "solution": "AP with a=2 and d=3."
+          "solution": "Arithmetic progression with first term 2 and common difference 3."
         },
         {
           "example": "2, 6, 18, 54, ...",
-          "solution": "GP with a=2 and r=3."
+          "solution": "Geometric progression with first term 2 and common ratio 3."
+        },
+        {
+          "example": "1, 4, 9, 16, 25, ?",
+          "solution": "Perfect squares: 1², 2², 3², 4², 5². Answer=36."
         }
       ],
-      "comparison_tables": [],
+      "comparison_tables": [
+        {
+          "left": "Arithmetic progression",
+          "right": "Geometric progression",
+          "difference": "AP has a constant difference between consecutive terms; GP has a constant ratio."
+        },
+        {
+          "left": "Linear equation",
+          "right": "Quadratic equation",
+          "difference": "A linear equation has degree one; a quadratic equation has degree two."
+        }
+      ],
       "exam_traps": [
         "Check differences before guessing a multiplication pattern.",
         "For alternating sequences, separate odd-position and even-position terms.",
-        "Infinite GP formula requires |r|<1."
+        "Infinite GP formula requires |r|<1.",
+        "Check the discriminant before determining the nature of quadratic roots."
       ],
       "quick_revision": [
-        "Series checklist: differences → second differences → ratios → alternating terms → squares/cubes/primes."
+        "Series checklist: first differences → second differences → ratios → alternating terms → squares/cubes/primes.",
+        "AP=Constant difference.",
+        "GP=Constant ratio.",
+        "Quadratic discriminant=b²−4ac."
       ],
-      "formulas": []
+      "formulas": [
+        "AP nth term=a+(n−1)d.",
+        "AP sum=n[2a+(n−1)d]/2.",
+        "GP nth term=ar^(n−1).",
+        "Quadratic discriminant=b²−4ac."
+      ]
     },
     {
       "id": "geometry_mensuration",
       "title": "Geometry and Mensuration",
       "definition": "Geometry studies shapes, angles and spatial relationships; mensuration calculates lengths, areas, surface areas and volumes.",
-      "detailed_explanation": "Use angle sums and standard formulas. Triangle angles sum to 180°; quadrilateral interior angles sum to 360°; a convex n-gon has interior-angle sum (n−2)×180°. Pythagoras applies to right triangles. Scaling is useful: doubling a length scale multiplies area by four and volume by eight.",
+      "detailed_explanation": "Geometry questions involve angle relationships, polygons, triangles, circles and spatial properties. Mensuration applies standard formulas to calculate perimeter, area, surface area and volume. Pythagoras applies to right triangles. Similar figures have proportional corresponding sides, while their areas are proportional to the squares of their corresponding sides. Their volumes, when three-dimensional and similar, are proportional to the cubes of corresponding dimensions.",
       "key_facts": [
-        "Triangle angle sum = 180°; quadrilateral = 360°.",
-        "Interior-angle sum of n-sided polygon = (n−2)×180°.",
+        "Triangle angle sum=180°.",
+        "Quadrilateral interior angle sum=360°.",
+        "Interior-angle sum of an n-sided polygon=(n−2)×180°.",
         "Exterior angles of a convex polygon sum to 360°.",
+        "Each interior angle of a regular n-sided polygon=[(n−2)×180°]/n.",
         "Pythagorean theorem: a²+b²=c² for a right triangle.",
-        "Square area a², perimeter 4a; rectangle area lb, perimeter 2(l+b).",
-        "Triangle area bh/2; circle area πr²; circumference 2πr.",
-        "Parallelogram area bh; trapezium area (a+b)h/2.",
-        "Cube volume a³; cuboid volume lbh; cylinder πr²h; cone πr²h/3; sphere 4πr³/3; hemisphere 2πr³/3."
+        "Square area=a²; perimeter=4a.",
+        "Rectangle area=lb; perimeter=2(l+b).",
+        "Triangle area=bh/2.",
+        "Equilateral triangle area=√3a²/4.",
+        "Circle area=πr²; circumference=2πr.",
+        "Parallelogram area=bh.",
+        "Trapezium area=(a+b)h/2.",
+        "Cube volume=a³; total surface area=6a².",
+        "Cuboid volume=lbh; total surface area=2(lb+bh+hl).",
+        "Cylinder volume=πr²h; curved surface area=2πrh.",
+        "Cone volume=πr²h/3.",
+        "Sphere volume=4πr³/3; surface area=4πr².",
+        "Hemisphere volume=2πr³/3.",
+        "If all linear dimensions double, area becomes four times and volume becomes eight times.",
+        "For similar figures, area ratio is the square of the corresponding side ratio.",
+        "For similar solids, volume ratio is the cube of the corresponding linear ratio."
       ],
       "examples": [
         {
@@ -1255,68 +1476,147 @@
         {
           "example": "All dimensions of a cube double",
           "solution": "Volume becomes eight times because volume depends on side³."
+        },
+        {
+          "example": "Right triangle with perpendicular sides 3 and 4",
+          "solution": "Hypotenuse=√(3²+4²)=5."
+        },
+        {
+          "example": "A regular hexagon",
+          "solution": "Each interior angle=[(6−2)×180°]/6=120°."
         }
       ],
-      "comparison_tables": [],
+      "comparison_tables": [
+        {
+          "left": "Area",
+          "right": "Perimeter",
+          "difference": "Area measures the two-dimensional region enclosed by a shape; perimeter measures its boundary length."
+        },
+        {
+          "left": "Curved surface area",
+          "right": "Total surface area",
+          "difference": "Curved surface area excludes flat bases; total surface area includes all external faces."
+        },
+        {
+          "left": "Similar figures",
+          "right": "Congruent figures",
+          "difference": "Similar figures have equal corresponding angles and proportional sides; congruent figures have equal corresponding sides and angles."
+        }
+      ],
       "exam_traps": [
-        "Area scales with square of linear scale; volume scales with cube.",
-        "Use consistent units before calculating."
+        "Area scales with the square of the linear scale; volume scales with the cube.",
+        "Use consistent units before calculating.",
+        "Do not confuse radius with diameter.",
+        "Check whether the question asks for curved or total surface area.",
+        "Pythagoras applies only to right triangles."
       ],
       "quick_revision": [
-        "Memorize standard area, perimeter and volume formulas."
+        "Memorize standard area, perimeter and volume formulas.",
+        "Triangle angles=180°.",
+        "Quadrilateral angles=360°.",
+        "Polygon interior sum=(n−2)×180°.",
+        "Scale factor k: length k, area k², volume k³."
       ],
-      "formulas": []
+      "formulas": [
+        "Triangle area=bh/2.",
+        "Circle area=πr².",
+        "Circle circumference=2πr.",
+        "Pythagoras=a²+b²=c².",
+        "Polygon interior sum=(n−2)×180°.",
+        "Cube volume=a³.",
+        "Cylinder volume=πr²h.",
+        "Sphere volume=4πr³/3."
+      ]
     },
     {
       "id": "probability_permutation_combination",
       "title": "Probability, Permutations and Combinations",
       "definition": "Probability quantifies likelihood; permutations count ordered arrangements; combinations count selections where order does not matter.",
-      "detailed_explanation": "For equally likely outcomes, probability is favourable outcomes divided by total outcomes. The complement rule is often faster: P(not A)=1−P(A). A permutation counts arrangements where order matters; a combination counts selections where order does not matter. Factorials multiply positive integers down to 1, with 0!=1.",
+      "detailed_explanation": "For equally likely outcomes, probability is the number of favourable outcomes divided by the total number of outcomes. The complement rule is often faster when calculating the probability that an event does not occur. A permutation counts arrangements where order matters; a combination counts selections where order does not matter. Factorials multiply positive integers down to 1, with 0!=1.",
       "key_facts": [
         "0≤P(E)≤1.",
-        "P(E)=favourable equally likely outcomes/total equally likely outcomes.",
+        "P(E)=Favourable equally likely outcomes/Total equally likely outcomes.",
         "P(not E)=1−P(E).",
+        "P(A or B)=P(A)+P(B)−P(A and B).",
+        "For mutually exclusive events, P(A and B)=0.",
+        "For independent events, P(A and B)=P(A)×P(B).",
+        "For independent events, P(A or B)=P(A)+P(B)−P(A)P(B).",
         "nPr=n!/(n−r)!.",
         "nCr=n!/[r!(n−r)!].",
-        "Permutation = arrange; combination = select.",
-        "nC0=1; nCn=1; nCr=nC(n−r)."
+        "Permutation=Arrangement; combination=Selection.",
+        "nC0=1; nCn=1; nCr=nC(n−r).",
+        "0!=1.",
+        "The number of arrangements of n distinct objects=n!.",
+        "The number of arrangements of n objects with repeated groups of sizes p, q and r is n!/(p!q!r!)."
       ],
       "examples": [
         {
           "example": "Even number on a fair die",
-          "solution": "Favourable outcomes 2,4,6; probability=3/6=1/2."
+          "solution": "Favourable outcomes are 2, 4 and 6. Probability=3/6=1/2."
         },
         {
           "example": "Choose 3 from 5",
-          "solution": "5C3=10; order does not matter."
+          "solution": "5C3=10. Order does not matter."
         },
         {
           "example": "Arrange 3 from 5",
-          "solution": "5P3=5×4×3=60; order matters."
+          "solution": "5P3=5×4×3=60. Order matters."
+        },
+        {
+          "example": "Probability of getting at least one head in two coin tosses",
+          "solution": "Use complement: 1−P(no heads)=1−1/4=3/4."
         }
       ],
-      "comparison_tables": [],
+      "comparison_tables": [
+        {
+          "left": "Permutation",
+          "right": "Combination",
+          "difference": "Permutation counts arrangements where order matters; combination counts selections where order does not matter."
+        },
+        {
+          "left": "Independent events",
+          "right": "Mutually exclusive events",
+          "difference": "Independent events do not affect each other's probabilities; mutually exclusive events cannot occur together."
+        }
+      ],
       "exam_traps": [
-        "Ensure outcomes are equally likely before using the simple ratio formula.",
-        "Committee selection is generally combination; seating/arrangement is generally permutation."
+        "Ensure outcomes are equally likely before using the simple probability ratio.",
+        "Committee selection is generally a combination; seating and arrangement are generally permutations.",
+        "Independent events are not necessarily mutually exclusive.",
+        "The complement rule is often easier for at least one or none questions."
       ],
       "quick_revision": [
-        "Order matters → permutation; order does not matter → combination."
+        "Order matters → permutation.",
+        "Order does not matter → combination.",
+        "At least one → consider the complement.",
+        "Independent events → multiply probabilities."
       ],
-      "formulas": []
+      "formulas": [
+        "P(E)=Favourable outcomes/Total equally likely outcomes.",
+        "nPr=n!/(n−r)!.",
+        "nCr=n!/[r!(n−r)!].",
+        "P(A or B)=P(A)+P(B)−P(A and B).",
+        "P(A and B)=P(A)P(B) for independent events."
+      ]
     },
     {
       "id": "data_interpretation",
       "title": "Data Interpretation",
-      "definition": "Data interpretation extracts numerical conclusions from tables, bar charts, line graphs and pie charts.",
-      "detailed_explanation": "Read the question before scanning the chart. Identify units, dates, categories and denominators. Calculate only the values needed. Growth rate is measured relative to the old value. Pie-chart angle is the category's share of the total multiplied by 360 degrees. Be careful to distinguish percentage from percentage points.",
+      "definition": "Data interpretation extracts numerical conclusions from tables, bar charts, line graphs, pie charts and other graphical representations.",
+      "detailed_explanation": "Read the question before scanning the chart. Identify units, dates, categories and denominators. Calculate only the values needed. Growth rate is measured relative to the original value. Pie-chart angles represent each category's share of the total multiplied by 360 degrees. Always distinguish percentage changes from percentage-point changes.",
       "key_facts": [
-        "Percentage = part/total×100.",
-        "Growth%=(new−old)/old×100.",
-        "Average=total/number of observations.",
-        "Pie chart angle=value/total×360°.",
+        "Percentage=(Part/Total)×100.",
+        "Growth%=[(New−Old)/Old]×100.",
+        "Percentage change uses the original value as the denominator.",
+        "Average=Total/Number of observations.",
+        "Pie-chart angle=(Category value/Total)×360°.",
         "Ratio comparisons require consistent units.",
-        "Check chart axis scales; axes may not start at zero."
+        "Check chart axis scales; axes may not start at zero.",
+        "A line graph commonly represents change over time.",
+        "A bar chart compares quantities across categories.",
+        "A pie chart represents proportions of a whole.",
+        "A table may require combining values before calculating percentages or averages.",
+        "Weighted averages are useful when categories have different sizes."
       ],
       "examples": [
         {
@@ -1326,74 +1626,359 @@
         {
           "example": "Female count rises from 80 to 100",
           "solution": "Growth=(100−80)/80×100=25%."
+        },
+        {
+          "example": "A category represents 25% of a pie chart",
+          "solution": "Angle=25/100×360°=90°."
         }
       ],
-      "comparison_tables": [],
+      "comparison_tables": [
+        {
+          "left": "Percentage",
+          "right": "Percentage point",
+          "difference": "Percentage measures relative change; percentage points measure the arithmetic difference between two percentages."
+        },
+        {
+          "left": "Bar chart",
+          "right": "Line graph",
+          "difference": "Bar charts compare categories; line graphs commonly show trends over continuous intervals such as time."
+        }
+      ],
       "exam_traps": [
         "A 10 percentage-point rise is not necessarily a 10% rise.",
-        "Always check whether figures are in units, thousands, millions or percentages."
+        "Always check whether figures are in units, thousands, millions or percentages.",
+        "Do not assume an axis begins at zero.",
+        "Check the denominator before calculating growth.",
+        "Avoid calculating every value when only a few are required."
       ],
       "quick_revision": [
-        "Read question first; inspect only relevant values; check denominator and units."
+        "Read the question first.",
+        "Inspect only relevant values.",
+        "Check denominator and units.",
+        "Pie-chart angle=value/total×360°."
       ],
-      "formulas": []
+      "formulas": [
+        "Growth%=(New−Old)/Old×100.",
+        "Pie-chart angle=Value/Total×360°.",
+        "Average=Total/Number of observations."
+      ]
+    },
+    {
+      "id": "calendar_and_date_calculations",
+      "title": "Calendar and Date Calculations",
+      "definition": "Calendar reasoning determines weekdays, leap years, odd days and relationships between dates.",
+      "detailed_explanation": "Calendar problems are based on the seven-day weekly cycle. An odd day is the remainder after dividing the total number of days by seven. An ordinary year contains 365 days and contributes one odd day, while a leap year contains 366 days and contributes two odd days. The Gregorian calendar repeats its weekday pattern every 400 years. Zeller's Congruence is a mathematical method for determining the weekday of any Gregorian calendar date.",
+      "key_facts": [
+        "One week=7 days.",
+        "Odd days=Total days modulo 7.",
+        "Ordinary year=365 days=1 odd day.",
+        "Leap year=366 days=2 odd days.",
+        "A leap year is divisible by 4, except century years must be divisible by 400.",
+        "2000 was a leap year; 1900 was not.",
+        "A 400-year Gregorian cycle contains 146097 days and therefore has zero odd days.",
+        "January has 31 days; February has 28 days in an ordinary year and 29 in a leap year.",
+        "March=31, April=30, May=31, June=30, July=31, August=31, September=30, October=31, November=30 and December=31 days.",
+        "The day after N days can be found by calculating N modulo 7.",
+        "For Zeller's Congruence, January and February are treated as months 13 and 14 of the previous year."
+      ],
+      "examples": [
+        {
+          "example": "If today is Monday, what day will it be after 100 days?",
+          "solution": "100 mod 7=2. Two days after Monday is Wednesday."
+        },
+        {
+          "example": "Is 2100 a leap year?",
+          "solution": "2100 is divisible by 100 but not by 400. Therefore, it is not a leap year."
+        },
+        {
+          "example": "How many odd days are in an ordinary year?",
+          "solution": "365 mod 7=1 odd day."
+        },
+        {
+          "example": "How many odd days are in a leap year?",
+          "solution": "366 mod 7=2 odd days."
+        },
+        {
+          "example": "Find the weekday of 26 March 1971 using Zeller's Congruence",
+          "solution": "Formula: h=(q+floor(13(m+1)/5)+K+floor(K/4)+floor(J/4)+5J) mod 7. Here q=26, m=3, K=71 and J=19. h=(26+10+71+17+4+95) mod 7=223 mod 7=6. In Zeller's mapping, 6 represents Friday."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Ordinary year",
+          "right": "Leap year",
+          "difference": "An ordinary year has 365 days and one odd day; a leap year has 366 days and two odd days."
+        },
+        {
+          "left": "Gregorian century year",
+          "right": "Ordinary leap-year rule",
+          "difference": "A century year must be divisible by 400 to be a leap year; other years are leap years when divisible by 4."
+        }
+      ],
+      "exam_traps": [
+        "A century year is not automatically a leap year.",
+        "January and February require adjustment in Zeller's Congruence.",
+        "In Zeller's mapping, 0 represents Saturday, not Sunday.",
+        "Reduce large day counts modulo 7 instead of counting every day.",
+        "Check whether the question asks for the day after a date or the day on the date itself."
+      ],
+      "quick_revision": [
+        "Ordinary year=1 odd day.",
+        "Leap year=2 odd days.",
+        "400 years=0 odd days.",
+        "Leap year: divisible by 4, except century years must be divisible by 400.",
+        "Day after N days=Reduce N modulo 7."
+      ],
+      "formulas": [
+        "Odd days=Total days mod 7.",
+        "Zeller's Congruence: h=(q+floor(13(m+1)/5)+K+floor(K/4)+floor(J/4)+5J) mod 7.",
+        "Zeller mapping: 0=Saturday, 1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday."
+      ]
+    },
+    {
+      "id": "clock_problems",
+      "title": "Clock Problems and Time-Based Reasoning",
+      "definition": "Clock problems calculate angles, hand positions, coincidences and relative movements of the hour and minute hands.",
+      "detailed_explanation": "The minute hand moves 6 degrees per minute, while the hour hand moves 0.5 degrees per minute. Their relative speed is therefore 5.5 degrees per minute. The angle between the hands can be calculated using their positions at a specified time. If the calculated angle exceeds 180 degrees, subtract it from 360 degrees to obtain the smaller angle.",
+      "key_facts": [
+        "Minute hand moves 360° in 60 minutes.",
+        "Minute hand speed=6° per minute.",
+        "Hour hand moves 360° in 12 hours.",
+        "Hour hand speed=0.5° per minute.",
+        "Relative speed of the hands=5.5° per minute.",
+        "Angle between hands=|30H−5.5M|.",
+        "If the angle is greater than 180°, smaller angle=360°−Calculated angle.",
+        "The hands overlap 11 times in 12 hours.",
+        "The hands form a straight line in opposite directions 11 times in 12 hours.",
+        "The hands form right angles 22 times in 12 hours.",
+        "The time interval between successive overlaps is 720/11 minutes.",
+        "At exactly 3:00, the hands form a 90° angle.",
+        "At exactly 6:00, the hands form a 180° angle."
+      ],
+      "examples": [
+        {
+          "example": "Find the angle at 3:30",
+          "solution": "Angle=|30×3−5.5×30|=|90−165|=75°."
+        },
+        {
+          "example": "Find the angle at 4:00",
+          "solution": "Angle=|30×4−5.5×0|=120°."
+        },
+        {
+          "example": "Find the smaller angle at 8:30",
+          "solution": "Angle=|30×8−5.5×30|=|240−165|=75°."
+        },
+        {
+          "example": "Find the time interval between successive overlaps",
+          "solution": "720/11=65 5/11 minutes."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Hour hand",
+          "right": "Minute hand",
+          "difference": "The hour hand moves 0.5° per minute; the minute hand moves 6° per minute."
+        },
+        {
+          "left": "Coincidence",
+          "right": "Opposite position",
+          "difference": "Coincidence occurs when both hands occupy the same direction; opposite position occurs when the angle between them is 180°."
+        }
+      ],
+      "exam_traps": [
+        "The hour hand moves continuously and does not remain fixed at an hour number.",
+        "Do not calculate the hour hand position using only 30H; include the minutes.",
+        "Take the smaller angle when requested.",
+        "Distinguish between coincidence and opposite positions."
+      ],
+      "quick_revision": [
+        "Minute hand=6°/minute.",
+        "Hour hand=0.5°/minute.",
+        "Relative speed=5.5°/minute.",
+        "Angle=|30H−5.5M|.",
+        "Overlap interval=720/11 minutes."
+      ],
+      "formulas": [
+        "Angle=|30H−5.5M|.",
+        "Relative speed=5.5° per minute.",
+        "Overlap interval=720/11 minutes."
+      ]
     },
     {
       "id": "verbal_logical_reasoning",
       "title": "Verbal and Logical Reasoning",
-      "definition": "Reasoning questions test relationships, deductions, patterns and the ability to follow constraints.",
-      "detailed_explanation": "Analogy questions ask for a matching relationship. Classification finds the item that does not share the common property. Coding-decoding often uses alphabet shifts, reverse alphabets or position values. Blood relations are easier with a family tree; directions with a coordinate sketch. Syllogisms must be solved using only the stated premises. Seating arrangements require diagrams and careful attention to facing direction. Ranking, clock, calendar, dice and non-verbal pattern questions use compact formulas or visual tracking.",
+      "definition": "Reasoning questions test relationships, deductions, patterns and the ability to follow logical constraints.",
+      "detailed_explanation": "Analogy questions ask for a matching relationship. Classification identifies the item that does not share a common property. Coding-decoding uses alphabet shifts, reverse alphabets or numerical positions. Blood relations are easier to solve with a family tree, while direction problems benefit from a coordinate sketch. Syllogisms must be solved using only the stated premises. Seating arrangements require diagrams and careful attention to facing direction. Ranking problems use positional formulas. Statement-conclusion, assumption, inference and cause-effect questions require distinguishing given facts from unsupported assumptions.",
       "key_facts": [
-        "Analogy: identify the relationship, not just a surface similarity.",
-        "Alphabet positions A=1 through Z=26; coding may use forward/backward shifts or reverse order.",
-        "Draw a family tree for blood relations.",
-        "Direction sketch: North up, South down, East right, West left.",
-        "Total people = rank from top + rank from bottom − 1.",
-        "Syllogism: accept only conclusions that necessarily follow; do not add assumptions.",
-        "Clock angle = |30H−5.5M| degrees; take smaller angle if result exceeds 180°.",
-        "Ordinary year = 365 days = 1 odd day; leap year = 366 days = 2 odd days.",
-        "Leap year: divisible by 4, except century years must be divisible by 400.",
-        "Cube painted on all faces and cut into n³ cubes: 3 painted faces=8; 2 faces=12(n−2); 1 face=6(n−2)²; 0 faces=(n−2)³, for n≥2.",
-        "Mirror image reverses left/right; water image reverses top/bottom.",
-        "Seating arrangements: place most constrained clues first; mark inward/outward facing carefully."
+        "Analogy: identify the relationship, not just surface similarity.",
+        "Classification: identify the common property shared by most items.",
+        "Alphabet positions: A=1 through Z=26.",
+        "Reverse alphabet positions: A=26, B=25 and Z=1.",
+        "Alphabet shifting may be forward, backward, alternating or position-based.",
+        "Draw a family tree for blood-relation questions.",
+        "Direction sketch: North up, South down, East right and West left.",
+        "For perpendicular movement, use Pythagoras to calculate displacement.",
+        "Total population=Rank from top+Rank from bottom−1.",
+        "People between two ranks=Difference between ranks−1, when ranks are measured from the same end.",
+        "Syllogism: accept only conclusions that necessarily follow.",
+        "All A are B does not imply all B are A.",
+        "Some A are B does not imply all A are B.",
+        "In seating arrangements, place the most constrained clues first.",
+        "For circular seating, distinguish inward-facing and outward-facing directions.",
+        "Statement-conclusion questions require conclusions supported by the given statements.",
+        "An assumption is an unstated premise; an inference is a conclusion drawn from available information."
       ],
       "examples": [
         {
           "example": "CAT → DBU; DOG → ?",
-          "solution": "Each letter shifts forward by one; DOG becomes EPH."
+          "solution": "Each letter shifts forward by one position. DOG becomes EPH."
         },
         {
-          "example": "Rank 12th from top and 19th from bottom",
+          "example": "A person is 12th from the top and 19th from the bottom",
           "solution": "Total=12+19−1=30."
         },
         {
-          "example": "At 3:00",
-          "solution": "Clock angle=|30×3−5.5×0|=90°."
+          "example": "A person moves 3 km east and then 4 km north",
+          "solution": "Displacement=√(3²+4²)=5 km."
+        },
+        {
+          "example": "All bankers are graduates. Some graduates are economists.",
+          "solution": "It cannot be concluded that some bankers are economists because the statements do not establish an overlap between bankers and economists."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Statement",
+          "right": "Assumption",
+          "difference": "A statement is given information; an assumption is an unstated premise that may be necessary for an argument."
+        },
+        {
+          "left": "Inference",
+          "right": "Conclusion",
+          "difference": "An inference is a deduction from available information; a conclusion is a final proposition supported by the premises."
+        },
+        {
+          "left": "Mirror image",
+          "right": "Water image",
+          "difference": "Mirror image reverses left and right; water image reverses top and bottom."
+        }
+      ],
+      "exam_traps": [
+        "For rank from both ends, subtract 1 because the person is counted twice.",
+        "Do not infer that two groups overlap in a syllogism unless the premises require it.",
+        "Do not reverse left and right without considering the person's facing direction.",
+        "Do not assume information that is not given.",
+        "For circular seating, carefully identify whether individuals face inward or outward.",
+        "Some does not mean all."
+      ],
+      "quick_revision": [
+        "Draw rather than mentally juggle: family tree, direction map, seating diagram and Venn diagram.",
+        "Alphabet positions: A=1 through Z=26.",
+        "Total rank population=Top rank+Bottom rank−1.",
+        "Use only the given information in logical deduction."
+      ],
+      "formulas": [
+        "Total population=Rank from top+Rank from bottom−1.",
+        "People between two positions=Difference between ranks−1.",
+        "Perpendicular displacement=√(Horizontal distance²+Vertical distance²)."
+      ]
+    },
+    {
+      "id": "non_verbal_reasoning_and_figure_counting",
+      "title": "Non-Verbal Reasoning, Figure Counting and Spatial Intelligence",
+      "definition": "Non-verbal reasoning evaluates visual patterns, spatial relationships, geometric arrangements and the ability to identify figures within complex diagrams.",
+      "detailed_explanation": "Non-verbal reasoning includes figure series, figure classification, mirror and water images, paper folding, embedded figures, dice, cube problems and counting geometric shapes. For counting triangles, rectangles and squares, use systematic classification by size, orientation and position. Count the smallest figures first, then progressively larger composite figures. In grids, combinatorial formulas can calculate the number of rectangles and squares. For triangle counting, formulas are valid only when their geometric assumptions are satisfied.",
+      "key_facts": [
+        "Mirror image generally reverses left and right.",
+        "Water image generally reverses top and bottom.",
+        "Figure series questions may involve rotation, reflection, addition, subtraction or movement of components.",
+        "Embedded figures require locating a smaller shape inside a more complex figure.",
+        "Paper folding questions require mentally reversing each fold and cut.",
+        "In dice problems, opposite faces can be determined using common-face comparisons when sufficient views are given.",
+        "For a cube painted on all faces and cut into n³ equal smaller cubes: 3 painted faces=8; 2 painted faces=12(n−2); 1 painted face=6(n−2)²; 0 painted faces=(n−2)³, for n≥2.",
+        "For a line containing n distinct points, the number of line segments is n(n−1)/2.",
+        "In a grid with m rows and n columns, the number of rectangles is [(m+1)m/2]×[(n+1)n/2].",
+        "In an n×n square grid, total squares=n(n+1)(2n+1)/6.",
+        "In a rectangular grid with m rows and n columns, total squares=sum of (m−k+1)(n−k+1), for k from 1 to min(m,n).",
+        "When n rays originate from a common vertex and all meet a common straight base, the number of triangles is n(n−1)/2.",
+        "For a triangle divided by internal lines drawn from one vertex to its opposite base, count the total rays including the two outer sides, then use n(n−1)/2.",
+        "When a figure has H horizontal, V vertical and D diagonal line families, H×V×D counts triangles only when every selected triple forms a triangle.",
+        "The H×V×D shortcut requires pairwise intersections within the drawn segments and no triple concurrence.",
+        "For N general straight lines, the maximum possible number of triangles is N(N−1)(N−2)/6, provided no two lines are parallel, no three are concurrent and all intersections are present.",
+        "For general figures, count triangles by orientation, size and combination rather than applying a formula blindly.",
+        "For any rectangle, select two horizontal boundaries and two vertical boundaries to form one rectangle.",
+        "For square counting, count 1×1, 2×2, 3×3 and larger squares separately."
+      ],
+      "examples": [
+        {
+          "example": "A square grid contains 2 rows and 3 columns. Find the number of rectangles.",
+          "solution": "There are 3 horizontal boundary lines and 4 vertical boundary lines. Select 2 horizontal lines and 2 vertical lines. Number of rectangles=C(3,2)×C(4,2)=3×6=18."
+        },
+        {
+          "example": "Find the number of squares in a 3×3 grid.",
+          "solution": "Using n(n+1)(2n+1)/6: 3×4×7/6=14 squares."
+        },
+        {
+          "example": "A triangle has 5 rays from a common vertex meeting a common base.",
+          "solution": "Number of triangles=C(5,2)=5×4/2=10."
+        },
+        {
+          "example": "A figure contains 2 horizontal, 3 vertical and 2 diagonal lines.",
+          "solution": "If every selected horizontal-vertical-diagonal triple intersects pairwise within the drawn segments and no three are concurrent, the number of triangles is 2×3×2=12."
+        },
+        {
+          "example": "Five points lie on the same straight line. Find the number of line segments.",
+          "solution": "C(5,2)=5×4/2=10 line segments."
+        },
+        {
+          "example": "A cube is divided into 4×4×4 smaller cubes and painted on all outer faces.",
+          "solution": "Three painted faces=8; two painted faces=12(4−2)=24; one painted face=6(4−2)²=24; zero painted faces=(4−2)³=8."
         }
       ],
       "comparison_tables": [
         {
           "left": "Mirror image",
           "right": "Water image",
-          "difference": "Mirror image reverses left/right; water image reverses top/bottom."
+          "difference": "Mirror image reverses left and right; water image reverses top and bottom."
         },
         {
-          "left": "Statement",
-          "right": "Assumption",
-          "difference": "A statement is given information; an assumption is an unstated premise and should not be added unless the question asks for it."
+          "left": "Rectangle counting",
+          "right": "Square counting",
+          "difference": "Rectangle counting selects pairs of horizontal and vertical boundaries; square counting additionally requires equal side lengths."
+        },
+        {
+          "left": "Small figure",
+          "right": "Composite figure",
+          "difference": "A small figure is counted individually; a composite figure is formed by combining smaller parts."
         }
       ],
       "exam_traps": [
-        "For rank from both ends subtract 1 because the person is counted twice.",
-        "For clock angles, take the smaller angle.",
-        "A century year is leap only if divisible by 400.",
-        "Do not infer that two groups overlap in a syllogism unless the premises require it."
+        "Do not count the same triangle in multiple categories.",
+        "Always count larger composite triangles, not just the smallest ones.",
+        "The H×V×D formula is conditional and does not apply to every diagram.",
+        "The N choose 3 formula is a maximum for general-position lines, not a universal count for arbitrary line segments.",
+        "In a triangle with common-apex rays, include the two outer boundary rays.",
+        "For square grids, do not count rectangles as squares unless their side lengths are equal.",
+        "In painted-cube problems, distinguish corner cubes, edge cubes, face-centre cubes and interior cubes."
       ],
       "quick_revision": [
-        "Draw, do not mentally juggle: family tree, direction map, seating diagram, Venn diagram.",
-        "Clock angle = |30H−5.5M|."
+        "Rectangles in m×n grid=C(m+1,2)×C(n+1,2).",
+        "Squares in n×n grid=n(n+1)(2n+1)/6.",
+        "Line segments from n collinear points=C(n,2).",
+        "Triangles from n common-apex rays=C(n,2).",
+        "General maximum triangles from N lines=C(N,3), under general-position conditions.",
+        "Count by size, orientation and combination.",
+        "For painted cubes, classify by number of painted faces."
       ],
-      "formulas": []
+      "formulas": [
+        "Rectangles in an m×n grid=[m(m+1)/2]×[n(n+1)/2].",
+        "Squares in an n×n grid=n(n+1)(2n+1)/6.",
+        "Squares in an m×n grid=Sum of (m−k+1)(n−k+1), for k=1 to min(m,n).",
+        "Line segments from n collinear points=n(n−1)/2.",
+        "Triangles from n common-apex rays=n(n−1)/2.",
+        "Maximum triangles from N general-position lines=N(N−1)(N−2)/6.",
+        "Painted cube: 3 faces=8; 2 faces=12(n−2); 1 face=6(n−2)²; 0 faces=(n−2)³."
+      ]
     }
   ],
   "general_knowledge": {
