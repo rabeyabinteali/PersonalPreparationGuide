@@ -4563,6 +4563,207 @@
     {
       "topic": "Clock angle",
       "formula": "|30H − 5.5M| degrees; use the smaller angle"
+    },
+    ,
+    {
+      "topic": "Grouped arithmetic mean",
+      "formula": "Σfx / Σf"
+    },
+    {
+      "topic": "Weighted average",
+      "formula": "Σwx / Σw"
+    },
+    {
+      "topic": "Grouped median",
+      "formula": "L + [(N/2 − cf)/f] × h"
+    },
+    {
+      "topic": "Grouped mode",
+      "formula": "L + [(f1 − f0)/(2f1 − f0 − f2)] × h"
+    },
+    {
+      "topic": "Geometric mean",
+      "formula": "(Product of observations)^(1/n)"
+    },
+    {
+      "topic": "Harmonic mean",
+      "formula": "n / Σ(1/x)"
+    },
+    {
+      "topic": "Range",
+      "formula": "Maximum − Minimum"
+    },
+    {
+      "topic": "Interquartile range",
+      "formula": "Q3 − Q1"
+    },
+    {
+      "topic": "Quartile deviation",
+      "formula": "(Q3 − Q1)/2"
+    },
+    {
+      "topic": "Population variance",
+      "formula": "Σ(X − μ)² / N"
+    },
+    {
+      "topic": "Sample variance",
+      "formula": "Σ(x − x̄)² / (n − 1)"
+    },
+    {
+      "topic": "Standard deviation",
+      "formula": "√Variance"
+    },
+    {
+      "topic": "Coefficient of variation",
+      "formula": "(Standard deviation / Mean) × 100"
+    },
+    {
+      "topic": "Z-score",
+      "formula": "(X − μ) / σ"
+    },
+    {
+      "topic": "Pearson correlation coefficient",
+      "formula": "Σ[(x − x̄)(y − ȳ)] / √[Σ(x − x̄)² × Σ(y − ȳ)²]"
+    },
+    {
+      "topic": "Spearman rank correlation",
+      "formula": "1 − [6Σd² / n(n² − 1)]; when there are no tied ranks"
+    },
+    {
+      "topic": "Regression equation",
+      "formula": "Ŷ = a + bX"
+    },
+    {
+      "topic": "Regression slope",
+      "formula": "b = Σ[(X − x̄)(Y − ȳ)] / Σ(X − x̄)²"
+    },
+    {
+      "topic": "Regression intercept",
+      "formula": "a = ȳ − bx̄"
+    },
+    {
+      "topic": "Expected value",
+      "formula": "E(X) = ΣxP(X = x)"
+    },
+    {
+      "topic": "Variance of a random variable",
+      "formula": "E(X²) − [E(X)]²"
+    },
+    {
+      "topic": "Binomial probability",
+      "formula": "P(X = k) = C(n,k)p^k(1 − p)^(n − k)"
+    },
+    {
+      "topic": "Binomial mean",
+      "formula": "np"
+    },
+    {
+      "topic": "Binomial variance",
+      "formula": "np(1 − p)"
+    },
+    {
+      "topic": "Poisson probability",
+      "formula": "P(X = k) = e^(−λ)λ^k / k!"
+    },
+    {
+      "topic": "Poisson mean and variance",
+      "formula": "Mean = Variance = λ"
+    },
+    {
+      "topic": "Standard error of mean",
+      "formula": "σ / √n"
+    },
+    {
+      "topic": "Standard error of proportion",
+      "formula": "√[p(1 − p)/n]"
+    },
+    {
+      "topic": "Finite population correction",
+      "formula": "√[(N − n)/(N − 1)]"
+    },
+    {
+      "topic": "Z-test statistic for a mean",
+      "formula": "(x̄ − μ0) / (σ/√n)"
+    },
+    {
+      "topic": "T-test statistic for a mean",
+      "formula": "(x̄ − μ0) / (s/√n)"
+    },
+    {
+      "topic": "Confidence interval for mean (known population SD)",
+      "formula": "x̄ ± zα/2 × (σ/√n)"
+    },
+    {
+      "topic": "Laspeyres price index",
+      "formula": "(Σp1q0 / Σp0q0) × 100"
+    },
+    {
+      "topic": "Paasche price index",
+      "formula": "(Σp1q1 / Σp0q1) × 100"
+    },
+    {
+      "topic": "Fisher's ideal index",
+      "formula": "√(Laspeyres Index × Paasche Index)"
+    },
+    {
+      "topic": "Inflation rate",
+      "formula": "[(Current Index − Previous Index) / Previous Index] × 100"
+    },
+    {
+      "topic": "Linear time trend",
+      "formula": "Y = a + bt"
+    },
+    {
+      "topic": "Calendar odd days",
+      "formula": "Total days mod 7"
+    },
+    {
+      "topic": "Zeller's congruence",
+      "formula": "h = [q + floor(13(m+1)/5) + K + floor(K/4) + floor(J/4) + 5J] mod 7"
+    },
+    {
+      "topic": "Rectangles in an m × n grid",
+      "formula": "[m(m+1)/2] × [n(n+1)/2]"
+    },
+    {
+      "topic": "Squares in an n × n grid",
+      "formula": "n(n+1)(2n+1)/6"
+    },
+    {
+      "topic": "Squares in an m × n grid",
+      "formula": "Σ[(m−k+1)(n−k+1)], for k = 1 to min(m,n)"
+    },
+    {
+      "topic": "Line segments from n collinear points",
+      "formula": "n(n−1)/2"
+    },
+    {
+      "topic": "Triangles from n common-apex rays",
+      "formula": "n(n−1)/2"
+    },
+    {
+      "topic": "Maximum triangles from N general-position lines",
+      "formula": "N(N−1)(N−2)/6"
+    },
+    {
+      "topic": "Conditional triangle count using horizontal, vertical and diagonal lines",
+      "formula": "H × V × D, only when every selected triple forms a triangle and no three lines are concurrent"
+    },
+    {
+      "topic": "Cube painted on all faces: 3 painted faces",
+      "formula": "8"
+    },
+    {
+      "topic": "Cube painted on all faces: 2 painted faces",
+      "formula": "12(n−2)"
+    },
+    {
+      "topic": "Cube painted on all faces: 1 painted face",
+      "formula": "6(n−2)²"
+    },
+    {
+      "topic": "Cube painted on all faces: 0 painted faces",
+      "formula": "(n−2)³"
     }
   ],
   "comparison_tables": [
@@ -4751,6 +4952,367 @@
           "Financial messaging, not settlement"
         ]
       ]
+    },
+    ,
+    {
+      "id": "statistics_types",
+      "title": "Types of statistics",
+      "rows": [
+        [
+          "Descriptive statistics",
+          "Summarizes and presents observed data"
+        ],
+        [
+          "Inferential statistics",
+          "Uses sample data to draw population conclusions"
+        ]
+      ]
+    },
+    {
+      "id": "population_sample",
+      "title": "Population and sample",
+      "rows": [
+        [
+          "Population",
+          "Entire group under investigation"
+        ],
+        [
+          "Sample",
+          "Subset selected from the population"
+        ],
+        [
+          "Parameter",
+          "Numerical characteristic of a population"
+        ],
+        [
+          "Statistic",
+          "Numerical characteristic of a sample"
+        ]
+      ]
+    },
+    {
+      "id": "central_tendency",
+      "title": "Measures of central tendency",
+      "rows": [
+        [
+          "Mean",
+          "Arithmetic average of observations"
+        ],
+        [
+          "Median",
+          "Middle value in ordered data"
+        ],
+        [
+          "Mode",
+          "Most frequently occurring value"
+        ],
+        [
+          "Geometric mean",
+          "Useful for multiplicative growth"
+        ],
+        [
+          "Harmonic mean",
+          "Useful for averaging certain rates"
+        ]
+      ]
+    },
+    {
+      "id": "dispersion",
+      "title": "Measures of dispersion",
+      "rows": [
+        [
+          "Range",
+          "Maximum minus minimum"
+        ],
+        [
+          "Interquartile range",
+          "Spread between third and first quartiles"
+        ],
+        [
+          "Variance",
+          "Average squared deviation from the mean"
+        ],
+        [
+          "Standard deviation",
+          "Square root of variance"
+        ],
+        [
+          "Coefficient of variation",
+          "Relative dispersion expressed as a percentage"
+        ]
+      ]
+    },
+    {
+      "id": "variance_comparison",
+      "title": "Population and sample variance",
+      "rows": [
+        [
+          "Population variance",
+          "Divides the squared deviations by N"
+        ],
+        [
+          "Sample variance",
+          "Conventionally divides by n−1 for an unbiased estimator"
+        ]
+      ]
+    },
+    {
+      "id": "statistical_graphs",
+      "title": "Statistical graphs",
+      "rows": [
+        [
+          "Histogram",
+          "Frequency distribution of continuous numerical data"
+        ],
+        [
+          "Bar chart",
+          "Comparison of separate categories"
+        ],
+        [
+          "Frequency polygon",
+          "Frequency plotted against class midpoints"
+        ],
+        [
+          "Ogive",
+          "Cumulative frequency curve"
+        ],
+        [
+          "Pie chart",
+          "Proportional representation of a whole"
+        ],
+        [
+          "Scatter diagram",
+          "Relationship between two quantitative variables"
+        ]
+      ]
+    },
+    {
+      "id": "correlation_methods",
+      "title": "Correlation methods",
+      "rows": [
+        [
+          "Pearson correlation",
+          "Measures linear association"
+        ],
+        [
+          "Spearman correlation",
+          "Measures monotonic association using ranks"
+        ],
+        [
+          "Positive correlation",
+          "Variables tend to move in the same direction"
+        ],
+        [
+          "Negative correlation",
+          "Variables tend to move in opposite directions"
+        ],
+        [
+          "Zero Pearson correlation",
+          "No linear correlation; nonlinear association may still exist"
+        ]
+      ]
+    },
+    {
+      "id": "correlation_regression",
+      "title": "Correlation and regression",
+      "rows": [
+        [
+          "Correlation",
+          "Measures strength and direction of association"
+        ],
+        [
+          "Regression",
+          "Models relationships for estimation and prediction"
+        ],
+        [
+          "Correlation",
+          "Does not establish causation"
+        ],
+        [
+          "Regression",
+          "Does not automatically establish causation"
+        ]
+      ]
+    },
+    {
+      "id": "hypothesis_errors",
+      "title": "Hypothesis testing errors",
+      "rows": [
+        [
+          "Type I error",
+          "Rejecting a true null hypothesis"
+        ],
+        [
+          "Type II error",
+          "Failing to reject a false null hypothesis"
+        ],
+        [
+          "Significance level (α)",
+          "Probability of Type I error under the testing procedure"
+        ],
+        [
+          "Statistical power",
+          "Probability of correctly rejecting a false null hypothesis"
+        ]
+      ]
+    },
+    {
+      "id": "sampling_methods",
+      "title": "Sampling methods",
+      "rows": [
+        [
+          "Simple random sampling",
+          "Random selection of individual units"
+        ],
+        [
+          "Systematic sampling",
+          "Selection at regular intervals"
+        ],
+        [
+          "Stratified sampling",
+          "Sampling from each population stratum"
+        ],
+        [
+          "Cluster sampling",
+          "Selection of groups or clusters"
+        ],
+        [
+          "Convenience sampling",
+          "Selection based on accessibility"
+        ],
+        [
+          "Purposive sampling",
+          "Selection based on specified criteria"
+        ]
+      ]
+    },
+    {
+      "id": "probability_distributions",
+      "title": "Probability distributions",
+      "rows": [
+        [
+          "Bernoulli",
+          "Single trial with two possible outcomes"
+        ],
+        [
+          "Binomial",
+          "Number of successes in a fixed number of independent trials"
+        ],
+        [
+          "Poisson",
+          "Event counts over a fixed interval under suitable assumptions"
+        ],
+        [
+          "Normal",
+          "Symmetric bell-shaped continuous distribution"
+        ]
+      ]
+    },
+    {
+      "id": "index_numbers",
+      "title": "Price index methods",
+      "rows": [
+        [
+          "Laspeyres index",
+          "Uses base-period quantities as weights"
+        ],
+        [
+          "Paasche index",
+          "Uses current-period quantities as weights"
+        ],
+        [
+          "Fisher index",
+          "Geometric mean of Laspeyres and Paasche indices"
+        ],
+        [
+          "Consumer Price Index",
+          "Measures changes in consumer basket prices"
+        ],
+        [
+          "Producer Price Index",
+          "Measures changes in producer prices"
+        ]
+      ]
+    },
+    {
+      "id": "inflation_concepts",
+      "title": "Inflation terminology",
+      "rows": [
+        [
+          "Inflation",
+          "Increase in the general price level"
+        ],
+        [
+          "Deflation",
+          "Decrease in the general price level"
+        ],
+        [
+          "Disinflation",
+          "Decrease in the rate of inflation"
+        ]
+      ]
+    },
+    {
+      "id": "calendar_years",
+      "title": "Calendar calculations",
+      "rows": [
+        [
+          "Ordinary year",
+          "365 days; 1 odd day"
+        ],
+        [
+          "Leap year",
+          "366 days; 2 odd days"
+        ],
+        [
+          "Century leap year",
+          "Must be divisible by 400"
+        ],
+        [
+          "Gregorian 400-year cycle",
+          "146097 days; 0 odd days"
+        ]
+      ]
+    },
+    {
+      "id": "figure_counting",
+      "title": "Figure-counting techniques",
+      "rows": [
+        [
+          "Rectangle counting",
+          "Select 2 horizontal and 2 vertical boundaries"
+        ],
+        [
+          "Square counting",
+          "Count squares separately by size"
+        ],
+        [
+          "Common-apex triangle counting",
+          "Select any 2 rays from the common vertex"
+        ],
+        [
+          "General line triangle counting",
+          "Select triples of lines only under general-position conditions"
+        ],
+        [
+          "Painted cube problems",
+          "Classify smaller cubes by number of painted faces"
+        ]
+      ]
+    },
+    {
+      "id": "permutation_combination",
+      "title": "Permutation and combination",
+      "rows": [
+        [
+          "Permutation",
+          "Arrangement where order matters"
+        ],
+        [
+          "Combination",
+          "Selection where order does not matter"
+        ]
+      ]
     }
   ],
   "rapid_revision": {
@@ -4777,19 +5339,102 @@
       "FIPS 203=ML-KEM; FIPS 204=ML-DSA; FIPS 205=SLH-DSA."
     ],
     "iq": [
+      "Percentage=(Part/Whole)×100.",
       "Successive percentage change=a+b+ab/100; use negative values for decreases.",
-      "Profit%=profit/CP×100; discount%=discount/MP×100.",
-      "SI=PRT/100; compound amount=P(1+R/100)^T.",
+      "A is x% more than B: B is [100x/(100+x)]% less than A.",
+      "Average=Sum of observations/Number of observations.",
+      "Replacement change in average=(New value−Old value)/Number of observations.",
+      "Profit%=Profit/CP×100; Loss%=Loss/CP×100; Discount%=Discount/MP×100.",
+      "Successive discount=a+b−ab/100.",
+      "SI=PRT/100; Compound amount=P(1+R/100)^T.",
+      "Work rate=1/Time; combined work rates are added.",
       "Two workers A and B days together=AB/(A+B).",
-      "km/h to m/s multiply 5/18; m/s to km/h multiply 18/5.",
-      "Downstream=boat+stream; upstream=boat−stream.",
-      "LCM×HCF=product for two positive integers.",
-      "AP nth term=a+(n−1)d; GP nth term=ar^(n−1).",
-      "Permutation=order matters; combination=order does not matter.",
-      "Probability=compliant favourable equally likely outcomes/total equally likely outcomes.",
-      "Total rank population=rank from top+rank from bottom−1.",
-      "Clock angle=|30H−5.5M|; use smaller angle.",
-      "Leap year: divisible by 4, except century years must be divisible by 400."
+      "Efficiency and time are inversely proportional for fixed work.",
+      "km/h to m/s multiply by 5/18; m/s to km/h multiply by 18/5.",
+      "Opposite-direction relative speed=Sum of speeds; same-direction relative speed=Difference.",
+      "Equal-distance average speed=2uv/(u+v).",
+      "Downstream=Boat+Stream; Upstream=Boat−Stream.",
+      "Still-water speed=(Downstream+Upstream)/2; Stream speed=(Downstream−Upstream)/2.",
+      "LCM×HCF=Product of two positive integers.",
+      "Divisibility by 3 or 9: Sum of digits must be divisible by 3 or 9 respectively.",
+      "Divisibility by 11: Difference between alternating digit sums must be 0 or a multiple of 11.",
+      "Unit-digit questions: Identify the repeating cycle and reduce the exponent modulo its length.",
+      "AP nth term=a+(n−1)d; AP sum=n[2a+(n−1)d]/2.",
+      "GP nth term=ar^(n−1); finite GP sum=a(r^n−1)/(r−1), r≠1.",
+      "Quadratic discriminant=b²−4ac; positive=two distinct real roots, zero=equal roots, negative=no real roots.",
+      "Permutation=Order matters; Combination=Order does not matter.",
+      "Probability=Favourable equally likely outcomes/Total equally likely outcomes.",
+      "At least one event=1−Probability of none.",
+      "Total rank population=Rank from top+Rank from bottom−1.",
+      "People between two ranks=Difference between ranks−1, when measured from the same end.",
+      "Clock angle=|30H−5.5M|; use the smaller angle.",
+      "Minute hand=6°/minute; Hour hand=0.5°/minute; Relative speed=5.5°/minute.",
+      "Ordinary year=365 days=1 odd day; Leap year=366 days=2 odd days.",
+      "Leap year: Divisible by 4, except century years must be divisible by 400.",
+      "400-year Gregorian cycle=146097 days=0 odd days.",
+      "Day after N days: Calculate N mod 7 and move forward by the remainder.",
+      "Zeller's congruence: h=[q+floor(13(m+1)/5)+K+floor(K/4)+floor(J/4)+5J] mod 7.",
+      "Zeller mapping: 0=Saturday, 1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday.",
+      "Rectangles in an m×n grid=[m(m+1)/2]×[n(n+1)/2].",
+      "Squares in an n×n grid=n(n+1)(2n+1)/6.",
+      "Squares in an m×n grid=Sum of (m−k+1)(n−k+1), for k=1 to min(m,n).",
+      "Line segments from n collinear points=n(n−1)/2.",
+      "Triangles from n common-apex rays=n(n−1)/2.",
+      "Maximum triangles from N general-position lines=C(N,3); requires no parallel pairs or triple concurrence.",
+      "Horizontal-vertical-diagonal triangle shortcut=H×V×D only when every selected triple forms a triangle and no three lines are concurrent.",
+      "Count composite triangles by considering different sizes, orientations and combinations, not just the smallest triangles.",
+      "Painted cube: 3 painted faces=8; 2 faces=12(n−2); 1 face=6(n−2)²; 0 faces=(n−2)³.",
+      "Mirror image reverses left and right; Water image reverses top and bottom.",
+      "Direction problems: Draw a coordinate diagram; use Pythagoras for perpendicular displacement.",
+      "Blood relations: Draw a family tree; Seating arrangements: Draw positions and account for facing direction.",
+      "Syllogisms: Accept only conclusions that necessarily follow from the given statements."
+    ],
+    "statistics": [
+      "Statistics=Collection, organization, presentation, analysis and interpretation of data.",
+      "Descriptive statistics summarizes data; Inferential statistics draws population conclusions from samples.",
+      "Population=Entire group; Sample=Subset; Parameter=Population measure; Statistic=Sample measure.",
+      "Discrete data=Countable; Continuous data=Measurable.",
+      "Nominal=Category; Ordinal=Rank; Interval=Equal intervals without absolute zero; Ratio=Equal intervals with absolute zero.",
+      "Grouped mean=Σfx/Σf; Weighted mean=Σwx/Σw.",
+      "Median=Middle ordered value; Mode=Most frequent value.",
+      "Grouped median=L+[(N/2−cf)/f]×h.",
+      "Grouped mode=L+[(f1−f0)/(2f1−f0−f2)]×h.",
+      "Geometric mean=(Product of observations)^(1/n).",
+      "Harmonic mean=n/Σ(1/x).",
+      "For positive observations: AM≥GM≥HM.",
+      "Range=Maximum−Minimum; IQR=Q3−Q1; Quartile deviation=IQR/2.",
+      "Population variance=Σ(X−μ)²/N.",
+      "Sample variance=Σ(x−x̄)²/(n−1).",
+      "Standard deviation=√Variance.",
+      "Coefficient of variation=(SD/Mean)×100.",
+      "Z-score=(X−μ)/σ.",
+      "Q1=P25; Q2=P50=Median; Q3=P75; D5=P50.",
+      "Positive skew=Right tail; Negative skew=Left tail.",
+      "Typical positive skew: Mean>Median>Mode; Typical negative skew: Mean<Median<Mode.",
+      "Normal distribution: Pearson kurtosis=3; Excess kurtosis=0.",
+      "Pearson correlation measures linear association; Spearman correlation uses ranks.",
+      "Correlation lies between −1 and +1; Correlation does not establish causation.",
+      "Regression equation=Ŷ=a+bX.",
+      "Residual=Observed value−Predicted value.",
+      "Expected value=ΣxP(X=x); Variance=E(X²)−[E(X)]².",
+      "Bernoulli mean=p; Variance=p(1−p).",
+      "Binomial mean=np; Variance=np(1−p).",
+      "Poisson mean=Variance=λ.",
+      "Normal distribution: Approximately 68%, 95% and 99.7% lie within 1, 2 and 3 standard deviations respectively.",
+      "Simple random=Random units; Systematic=Regular intervals; Stratified=Sample from each stratum; Cluster=Select clusters.",
+      "Standard error of mean=σ/√n.",
+      "Central Limit Theorem: Sampling distribution of the mean approaches normality under suitable conditions.",
+      "H0=Null hypothesis; H1=Alternative hypothesis; α=Significance level.",
+      "p≤α: Reject H0; p>α: Fail to reject H0.",
+      "Type I error=False positive; Type II error=False negative; Power=1−β.",
+      "95% confidence procedure has 95% long-run coverage under its assumptions.",
+      "Laspeyres=Base-period quantity weights; Paasche=Current-period quantity weights.",
+      "Fisher's index=√(Laspeyres×Paasche).",
+      "Inflation=Increase in general price level; Deflation=Decrease in general price level; Disinflation=Declining inflation rate.",
+      "Inflation rate=(Current index−Previous index)/Previous index×100.",
+      "Time series components=Trend, Seasonal, Cyclical and Irregular.",
+      "Additive time series model=T+S+C+I; Multiplicative model=T×S×C×I.",
+      "Linear trend equation=Y=a+bt."
     ],
     "bangladesh_gk": [
       "Independence Day=26 March; Victory Day=16 December; Language Movement=21 February.",
