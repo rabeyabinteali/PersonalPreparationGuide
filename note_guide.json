@@ -1981,6 +1981,1245 @@
       ]
     }
   ],
+  "fundamentals_of_statistics": [
+    {
+      "id": "statistics_fundamentals_and_data",
+      "title": "Introduction to Statistics and Data Classification",
+      "definition": "Statistics is the science of collecting, organizing, presenting, analyzing and interpreting numerical data to support decisions and draw conclusions.",
+      "detailed_explanation": "Statistics is broadly divided into descriptive and inferential statistics. Descriptive statistics summarizes and presents observed data through tables, graphs and numerical measures. Inferential statistics uses sample information to estimate population characteristics and test hypotheses. Data can be qualitative or quantitative. Quantitative data can be discrete or continuous. Statistical observations may be measured using nominal, ordinal, interval or ratio scales. A population represents the complete group under study, while a sample is a subset selected from that population.",
+      "key_facts": [
+        "Statistics = Collection, Organization, Presentation, Analysis and Interpretation of data.",
+        "Descriptive statistics summarizes observed data.",
+        "Inferential statistics draws conclusions about a population using sample information.",
+        "Population = Entire group under investigation.",
+        "Sample = Subset of a population.",
+        "Parameter = Numerical characteristic of a population.",
+        "Statistic = Numerical characteristic calculated from a sample.",
+        "Qualitative data describes categories or attributes.",
+        "Quantitative data represents numerical quantities.",
+        "Discrete data consists of countable values, usually whole numbers.",
+        "Continuous data can take any value within a specified interval.",
+        "Nominal scale classifies data without a natural order.",
+        "Ordinal scale classifies data with a meaningful order but unequal or unspecified intervals.",
+        "Interval scale has equal intervals but no absolute zero.",
+        "Ratio scale has equal intervals and an absolute zero.",
+        "Examples of nominal data: Gender categories, blood groups and nationality.",
+        "Examples of ordinal data: Satisfaction ratings and educational rankings.",
+        "Examples of interval data: Temperature in Celsius and Fahrenheit.",
+        "Examples of ratio data: Age, income, height, weight and distance.",
+        "A census collects information from every population member.",
+        "A sample survey collects information from selected population members."
+      ],
+      "examples": [
+        {
+          "example": "A researcher studies the average income of 10,000 employees by examining 500 employees.",
+          "solution": "Population=10,000 employees; sample=500 employees. The average income of all employees is a parameter, while the average income of the 500 selected employees is a statistic."
+        },
+        {
+          "example": "Classify the number of children in a family.",
+          "solution": "It is quantitative discrete data because children are counted in whole numbers."
+        },
+        {
+          "example": "Classify the weight of a person.",
+          "solution": "It is quantitative continuous data because weight can take decimal values within a range."
+        },
+        {
+          "example": "Classify temperature measured in Celsius.",
+          "solution": "It is interval-scale data because differences are meaningful, but zero does not represent the complete absence of temperature."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Descriptive statistics",
+          "right": "Inferential statistics",
+          "difference": "Descriptive statistics summarizes observed data; inferential statistics uses sample data to draw conclusions about a population."
+        },
+        {
+          "left": "Population",
+          "right": "Sample",
+          "difference": "Population includes the complete group under study; sample is a selected subset of that group."
+        },
+        {
+          "left": "Parameter",
+          "right": "Statistic",
+          "difference": "Parameter describes a population; statistic describes a sample."
+        },
+        {
+          "left": "Discrete data",
+          "right": "Continuous data",
+          "difference": "Discrete data is countable; continuous data can take any value within an interval."
+        },
+        {
+          "left": "Interval scale",
+          "right": "Ratio scale",
+          "difference": "Interval scale has no absolute zero; ratio scale has a meaningful absolute zero."
+        }
+      ],
+      "exam_traps": [
+        "A statistic is calculated from a sample, while a parameter describes a population.",
+        "Not all numerical data is continuous.",
+        "Zero on the Celsius scale does not mean the absence of temperature.",
+        "Ordinal data has an order, but differences between ranks are not necessarily equal.",
+        "A census and a sample survey are different data collection approaches."
+      ],
+      "quick_revision": [
+        "Descriptive=Describe data; Inferential=Draw conclusions.",
+        "Population=Entire group; Sample=Subset.",
+        "Parameter=Population; Statistic=Sample.",
+        "Discrete=Countable; Continuous=Measurable.",
+        "Nominal=Category; Ordinal=Rank; Interval=Equal intervals without absolute zero; Ratio=Equal intervals with absolute zero."
+      ],
+      "formulas": [
+        "Population mean=ΣX/N.",
+        "Sample mean=Σx/n.",
+        "Relative frequency=Frequency/Total frequency."
+      ]
+    },
+    {
+      "id": "frequency_distribution_and_graphical_presentation",
+      "title": "Frequency Distribution and Graphical Presentation",
+      "definition": "A frequency distribution organizes observations into categories or class intervals and shows how frequently each value or category occurs.",
+      "detailed_explanation": "A frequency distribution summarizes large datasets by arranging observations into classes and recording their frequencies. Important concepts include class interval, class limits, class boundaries, class midpoint, frequency, cumulative frequency and relative frequency. Data can be presented using tables, bar charts, histograms, frequency polygons, ogives, pie charts and line graphs. The choice of graph depends on the type and purpose of the data.",
+      "key_facts": [
+        "Frequency = Number of observations belonging to a particular value or class.",
+        "Class interval = Range of values covered by a class.",
+        "Class midpoint = (Lower class limit + Upper class limit)/2.",
+        "Class width = Upper class boundary − Lower class boundary.",
+        "Relative frequency = Class frequency/Total frequency.",
+        "Percentage frequency = Relative frequency×100.",
+        "Cumulative frequency is the running total of frequencies.",
+        "Total frequency N=Σf.",
+        "A histogram represents the frequency distribution of continuous quantitative data.",
+        "Histogram bars generally touch because class intervals are continuous.",
+        "A bar chart compares categories and generally has gaps between bars.",
+        "A frequency polygon connects class-midpoint frequency points.",
+        "An ogive represents cumulative frequency.",
+        "A less-than ogive uses upper class boundaries and cumulative frequencies.",
+        "A more-than ogive uses lower class boundaries and descending cumulative frequencies.",
+        "A pie chart represents proportions of a whole.",
+        "Pie-chart angle=(Category frequency/Total frequency)×360°.",
+        "A line graph commonly represents changes over time.",
+        "A scatter diagram represents the relationship between two quantitative variables.",
+        "For unequal class widths in a histogram, frequency density is used to represent frequency appropriately.",
+        "Frequency density=Frequency/Class width."
+      ],
+      "examples": [
+        {
+          "example": "A class contains 40 students, of whom 10 scored between 70 and 80.",
+          "solution": "Relative frequency=10/40=0.25. Percentage frequency=25%."
+        },
+        {
+          "example": "Find the pie-chart angle for a category containing 25 observations out of 100.",
+          "solution": "Angle=(25/100)×360°=90°."
+        },
+        {
+          "example": "A class interval is 20–30.",
+          "solution": "Class midpoint=(20+30)/2=25. If the boundaries are 20 and 30, class width=10."
+        },
+        {
+          "example": "Frequencies are 5, 10, 15 and 20.",
+          "solution": "Cumulative frequencies are 5, 15, 30 and 50. Total frequency=50."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Histogram",
+          "right": "Bar chart",
+          "difference": "Histogram represents continuous numerical data using adjoining bars; a bar chart compares separate categories using generally separated bars."
+        },
+        {
+          "left": "Frequency polygon",
+          "right": "Ogive",
+          "difference": "Frequency polygon plots class frequencies; ogive plots cumulative frequencies."
+        },
+        {
+          "left": "Simple frequency",
+          "right": "Cumulative frequency",
+          "difference": "Simple frequency represents observations in a class; cumulative frequency represents the running total up to or from a class."
+        },
+        {
+          "left": "Pie chart",
+          "right": "Bar chart",
+          "difference": "Pie chart represents proportions of a whole; bar chart compares quantities across categories."
+        }
+      ],
+      "exam_traps": [
+        "Do not confuse frequency with cumulative frequency.",
+        "A histogram generally has no gaps between adjoining class intervals.",
+        "A bar chart is generally used for categorical or discrete comparisons.",
+        "Check whether the question asks for less-than or more-than cumulative frequency.",
+        "For unequal class widths, use frequency density when constructing a histogram.",
+        "All pie-chart angles must add up to 360°."
+      ],
+      "quick_revision": [
+        "Midpoint=(Lower limit+Upper limit)/2.",
+        "Relative frequency=f/N.",
+        "Cumulative frequency=Running total.",
+        "Pie-chart angle=(f/N)×360°.",
+        "Histogram=Continuous data; Bar chart=Categories; Ogive=Cumulative frequency."
+      ],
+      "formulas": [
+        "Class midpoint=(Lower limit+Upper limit)/2.",
+        "Relative frequency=f/N.",
+        "Percentage frequency=(f/N)×100.",
+        "Cumulative frequency=Σf up to the specified class.",
+        "Pie-chart angle=(f/N)×360°.",
+        "Frequency density=f/Class width."
+      ]
+    },
+    {
+      "id": "measures_of_central_tendency",
+      "title": "Measures of Central Tendency: Mean, Median and Mode",
+      "definition": "Measures of central tendency identify a representative or central value within a dataset.",
+      "detailed_explanation": "The three principal measures of central tendency are arithmetic mean, median and mode. The arithmetic mean is the sum of observations divided by their number. The median is the middle observation after arranging data in order. The mode is the most frequently occurring value. Weighted mean assigns different weights to observations. Geometric mean is useful for growth rates and multiplicative changes, while harmonic mean is useful for averaging rates and ratios in appropriate situations.",
+      "key_facts": [
+        "Arithmetic mean=Σx/n.",
+        "Population mean=ΣX/N.",
+        "Grouped mean=Σfx/Σf.",
+        "Weighted mean=Σwx/Σw.",
+        "For ungrouped observations, arrange the data before finding the median.",
+        "For an odd number of observations, median position=(n+1)/2.",
+        "For an even number of observations, median is the average of the observations at positions n/2 and n/2+1.",
+        "Grouped median=L+[(N/2−cf)/f]×h.",
+        "In the grouped median formula, L is the lower boundary of the median class, cf is cumulative frequency before the median class, f is median-class frequency and h is class width.",
+        "The modal value is the observation occurring most frequently.",
+        "Grouped mode=L+[(f1−f0)/(2f1−f0−f2)]×h.",
+        "In the grouped mode formula, f1 is modal-class frequency, f0 is preceding-class frequency and f2 is succeeding-class frequency.",
+        "Geometric mean=(Product of positive observations)^(1/n).",
+        "For positive observations, GM can be calculated using logarithms: log(GM)=Σlog(x)/n.",
+        "Harmonic mean=n/Σ(1/x), for non-zero observations where the reciprocal mean is defined.",
+        "For two positive values a and b, AM≥GM≥HM.",
+        "The empirical relationship for moderately skewed distributions is Mode≈3Median−2Mean.",
+        "A dataset can be unimodal, bimodal, multimodal or have no clearly defined mode.",
+        "The arithmetic mean is sensitive to extreme observations.",
+        "The median is generally more robust against extreme observations."
+      ],
+      "examples": [
+        {
+          "example": "Find the mean of 10, 20, 30, 40 and 50.",
+          "solution": "Mean=(10+20+30+40+50)/5=30."
+        },
+        {
+          "example": "Find the median of 3, 7, 9, 12 and 15.",
+          "solution": "There are five observations. The third observation is the median, which is 9."
+        },
+        {
+          "example": "Find the median of 2, 4, 6 and 10.",
+          "solution": "Median=(4+6)/2=5."
+        },
+        {
+          "example": "Find the mode of 2, 3, 3, 4, 5, 3 and 6.",
+          "solution": "The value 3 occurs most frequently. Mode=3."
+        },
+        {
+          "example": "Find the weighted mean of scores 80 and 90 with weights 2 and 3.",
+          "solution": "Weighted mean=(80×2+90×3)/(2+3)=86."
+        },
+        {
+          "example": "Find the geometric mean of 4 and 16.",
+          "solution": "GM=√(4×16)=8."
+        },
+        {
+          "example": "Find the harmonic mean of 4 and 12.",
+          "solution": "HM=2/(1/4+1/12)=6."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Mean",
+          "right": "Median",
+          "difference": "Mean uses all observations and is sensitive to extreme values; median is the middle ordered observation and is more resistant to extreme values."
+        },
+        {
+          "left": "Median",
+          "right": "Mode",
+          "difference": "Median is the middle observation; mode is the most frequently occurring observation."
+        },
+        {
+          "left": "Arithmetic mean",
+          "right": "Geometric mean",
+          "difference": "Arithmetic mean is based on addition; geometric mean is based on multiplication and is useful for proportional growth."
+        },
+        {
+          "left": "Geometric mean",
+          "right": "Harmonic mean",
+          "difference": "Geometric mean is useful for multiplicative growth rates; harmonic mean is useful for averaging rates under appropriate conditions."
+        }
+      ],
+      "exam_traps": [
+        "Arrange observations before identifying the median.",
+        "For an even number of observations, average the two middle observations.",
+        "The mean can be affected significantly by extreme values.",
+        "The geometric mean is generally used for positive observations.",
+        "Do not use the arithmetic mean to average equal-distance speeds.",
+        "The empirical relationship Mode≈3Median−2Mean is an approximation, not a universal identity.",
+        "Weighted averages must account for the given weights."
+      ],
+      "quick_revision": [
+        "Mean=Σx/n.",
+        "Median=Middle ordered value.",
+        "Mode=Most frequent value.",
+        "Grouped mean=Σfx/Σf.",
+        "GM=(Product of observations)^(1/n).",
+        "HM=n/Σ(1/x).",
+        "AM≥GM≥HM for positive observations."
+      ],
+      "formulas": [
+        "Arithmetic mean=Σx/n.",
+        "Grouped mean=Σfx/Σf.",
+        "Weighted mean=Σwx/Σw.",
+        "Grouped median=L+[(N/2−cf)/f]×h.",
+        "Grouped mode=L+[(f1−f0)/(2f1−f0−f2)]×h.",
+        "Geometric mean=(Product of observations)^(1/n).",
+        "Harmonic mean=n/Σ(1/x).",
+        "Empirical mode≈3Median−2Mean."
+      ]
+    },
+    {
+      "id": "measures_of_dispersion",
+      "title": "Measures of Dispersion: Range, Variance and Standard Deviation",
+      "definition": "Measures of dispersion describe how widely observations are spread around a central value.",
+      "detailed_explanation": "Dispersion measures the variability or spread of observations. The range is the difference between the largest and smallest values. Interquartile range measures the spread of the middle 50% of observations. Variance measures the average squared deviation from the mean, while standard deviation is the square root of variance. Population variance divides by N; sample variance uses n−1 for the usual unbiased estimator of population variance under independent random sampling. The coefficient of variation compares relative variability between datasets.",
+      "key_facts": [
+        "Range=Maximum value−Minimum value.",
+        "Coefficient of range=(Maximum−Minimum)/(Maximum+Minimum), when the denominator is non-zero.",
+        "Interquartile range (IQR)=Q3−Q1.",
+        "Quartile deviation=(Q3−Q1)/2.",
+        "Population variance σ²=Σ(X−μ)²/N.",
+        "Sample variance s²=Σ(x−x̄)²/(n−1).",
+        "Population standard deviation σ=√[Σ(X−μ)²/N].",
+        "Sample standard deviation s=√[Σ(x−x̄)²/(n−1)].",
+        "For grouped data, variance is calculated using frequencies and deviations from the mean.",
+        "Population grouped variance=Σf(x−μ)²/N.",
+        "Sample variance uses the appropriate sample denominator n−1 when observations are individual sample data.",
+        "Standard deviation is expressed in the same units as the original observations.",
+        "Variance is expressed in squared units.",
+        "Mean absolute deviation is the average of absolute deviations from a specified central value.",
+        "Coefficient of variation (CV)=(Standard deviation/Mean)×100.",
+        "A smaller standard deviation indicates less absolute variability around the mean.",
+        "A smaller coefficient of variation indicates less relative variability when comparing suitable positive-scale datasets.",
+        "Adding a constant to every observation changes the mean but not the variance or standard deviation.",
+        "Multiplying every observation by k multiplies standard deviation by |k| and variance by k².",
+        "A dataset with zero variance has identical values for all observations."
+      ],
+      "examples": [
+        {
+          "example": "Find the range of 5, 10, 15, 20 and 25.",
+          "solution": "Range=25−5=20."
+        },
+        {
+          "example": "Find the variance of 2, 4 and 6 as a population.",
+          "solution": "Mean=4. Squared deviations are 4, 0 and 4. Population variance=(4+0+4)/3=8/3."
+        },
+        {
+          "example": "Find the sample variance of 2, 4 and 6.",
+          "solution": "Mean=4. Squared deviations sum to 8. Sample variance=8/(3−1)=4."
+        },
+        {
+          "example": "Dataset A has mean 50 and standard deviation 5. Find its coefficient of variation.",
+          "solution": "CV=(5/50)×100=10%."
+        },
+        {
+          "example": "If every observation is multiplied by 3, what happens to standard deviation and variance?",
+          "solution": "Standard deviation becomes 3 times; variance becomes 9 times."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Variance",
+          "right": "Standard deviation",
+          "difference": "Variance is the average squared deviation; standard deviation is the square root of variance."
+        },
+        {
+          "left": "Range",
+          "right": "Interquartile range",
+          "difference": "Range uses the minimum and maximum observations; interquartile range measures the spread between the first and third quartiles."
+        },
+        {
+          "left": "Population variance",
+          "right": "Sample variance",
+          "difference": "Population variance divides by N; the conventional unbiased sample variance divides by n−1."
+        },
+        {
+          "left": "Standard deviation",
+          "right": "Coefficient of variation",
+          "difference": "Standard deviation measures absolute spread; coefficient of variation measures spread relative to the mean."
+        }
+      ],
+      "exam_traps": [
+        "Do not confuse variance with standard deviation.",
+        "Use N for population variance and n−1 for the usual unbiased sample variance.",
+        "Standard deviation cannot be negative.",
+        "Variance is always non-negative.",
+        "A larger standard deviation does not necessarily mean greater relative variability when means differ.",
+        "Coefficient of variation is unsuitable or difficult to interpret when the mean is zero or when the measurement scale lacks a meaningful zero.",
+        "Check whether a question specifies population or sample data."
+      ],
+      "quick_revision": [
+        "Range=Max−Min.",
+        "IQR=Q3−Q1.",
+        "Quartile deviation=IQR/2.",
+        "Population variance=Σ(X−μ)²/N.",
+        "Sample variance=Σ(x−x̄)²/(n−1).",
+        "SD=√Variance.",
+        "CV=SD/Mean×100."
+      ],
+      "formulas": [
+        "Range=Maximum−Minimum.",
+        "IQR=Q3−Q1.",
+        "Quartile deviation=(Q3−Q1)/2.",
+        "Population variance=Σ(X−μ)²/N.",
+        "Sample variance=Σ(x−x̄)²/(n−1).",
+        "Standard deviation=√Variance.",
+        "CV=(SD/Mean)×100."
+      ]
+    },
+    {
+      "id": "quartiles_deciles_percentiles_and_z_scores",
+      "title": "Quartiles, Deciles, Percentiles and Standard Scores",
+      "definition": "Measures of position indicate the relative location of observations within an ordered distribution.",
+      "detailed_explanation": "Quartiles divide an ordered dataset into four parts, deciles divide it into ten parts, and percentiles divide it into one hundred parts. The second quartile is the median. The fifth decile and fiftieth percentile also represent the median. These measures are useful for comparing relative positions and interpreting examination scores, income distributions and other datasets. A z-score expresses how many standard deviations an observation lies above or below the mean.",
+      "key_facts": [
+        "Q1=25th percentile.",
+        "Q2=50th percentile=Median.",
+        "Q3=75th percentile.",
+        "D5=50th percentile=Median.",
+        "P50=Median.",
+        "Quartiles divide an ordered dataset into four equal parts.",
+        "Deciles divide an ordered dataset into ten equal parts.",
+        "Percentiles divide an ordered dataset into one hundred equal parts.",
+        "The grouped quartile formula is Qk=L+[(kN/4−cf)/f]×h.",
+        "The grouped decile formula is Dk=L+[(kN/10−cf)/f]×h.",
+        "The grouped percentile formula is Pk=L+[(kN/100−cf)/f]×h.",
+        "In grouped quantile formulas, L is the lower boundary of the relevant class, cf is the cumulative frequency before that class, f is the class frequency, h is class width and N is total frequency.",
+        "Ungrouped quartile, decile and percentile positions depend on the chosen interpolation convention.",
+        "Different textbooks and statistical software may use different quantile-position conventions.",
+        "Z-score=(Observation−Mean)/Standard deviation.",
+        "A positive z-score indicates a value above the mean.",
+        "A negative z-score indicates a value below the mean.",
+        "A z-score of zero indicates a value equal to the mean.",
+        "A z-score of +2 means the observation is two standard deviations above the mean.",
+        "Standardization allows observations from different distributions to be compared in standardized units."
+      ],
+      "examples": [
+        {
+          "example": "A student is at the 90th percentile.",
+          "solution": "The student scored as high as or higher than approximately 90% of the reference group, subject to the percentile-rank convention."
+        },
+        {
+          "example": "Mean=60, standard deviation=10 and observation=80.",
+          "solution": "Z=(80−60)/10=2. The observation is two standard deviations above the mean."
+        },
+        {
+          "example": "Find the second quartile.",
+          "solution": "Q2 is the 50th percentile and represents the median."
+        },
+        {
+          "example": "Find the third decile's percentile equivalent.",
+          "solution": "D3 corresponds to the 30th percentile."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Quartile",
+          "right": "Decile",
+          "difference": "Quartiles divide a dataset into four parts; deciles divide it into ten parts."
+        },
+        {
+          "left": "Decile",
+          "right": "Percentile",
+          "difference": "Deciles divide data into ten parts; percentiles divide it into one hundred parts."
+        },
+        {
+          "left": "Raw score",
+          "right": "Z-score",
+          "difference": "Raw score uses the original measurement scale; z-score represents distance from the mean in standard deviation units."
+        }
+      ],
+      "exam_traps": [
+        "Q2, D5 and P50 all represent the median.",
+        "A 90th percentile is not the same as a score of 90.",
+        "Percentile-rank interpretation depends on the reference group and convention.",
+        "Check the quantile-position convention used by the question.",
+        "A negative z-score does not mean a negative raw score."
+      ],
+      "quick_revision": [
+        "Q1=P25; Q2=P50; Q3=P75.",
+        "D5=P50=Median.",
+        "Z=(X−Mean)/SD.",
+        "Positive z=Above mean; Negative z=Below mean."
+      ],
+      "formulas": [
+        "Grouped Qk=L+[(kN/4−cf)/f]×h.",
+        "Grouped Dk=L+[(kN/10−cf)/f]×h.",
+        "Grouped Pk=L+[(kN/100−cf)/f]×h.",
+        "Z-score=(X−μ)/σ."
+      ]
+    },
+    {
+      "id": "skewness_and_kurtosis",
+      "title": "Skewness and Kurtosis",
+      "definition": "Skewness measures the asymmetry of a distribution, while kurtosis describes the distribution's tail heaviness relative to a normal distribution.",
+      "detailed_explanation": "A symmetric distribution has balanced tails and generally has equal mean, median and mode when unimodal. A positively skewed distribution has a longer right tail, while a negatively skewed distribution has a longer left tail. Pearson's coefficients and Bowley's coefficient are common measures of skewness. Kurtosis is based on the standardized fourth central moment and is commonly described using excess kurtosis relative to the normal distribution.",
+      "key_facts": [
+        "Symmetric distribution generally has Mean=Median=Mode when unimodal.",
+        "Positive skewness indicates a longer right tail.",
+        "Negative skewness indicates a longer left tail.",
+        "For a typical unimodal positively skewed distribution: Mean>Median>Mode.",
+        "For a typical unimodal negatively skewed distribution: Mean<Median<Mode.",
+        "Pearson's first coefficient of skewness=(Mean−Mode)/SD.",
+        "Pearson's second coefficient of skewness=3(Mean−Median)/SD.",
+        "Bowley's coefficient of skewness=(Q3+Q1−2Q2)/(Q3−Q1).",
+        "A zero skewness coefficient indicates symmetry under the relevant measure, but does not prove a distribution is normal.",
+        "Positive skewness and negative skewness refer to tail direction, not the sign of all observations.",
+        "Kurtosis is based on the fourth central moment divided by the fourth power of standard deviation.",
+        "For a normal distribution, Pearson kurtosis β2=3.",
+        "Excess kurtosis=β2−3.",
+        "Mesokurtic distribution has zero excess kurtosis.",
+        "Leptokurtic distribution has positive excess kurtosis.",
+        "Platykurtic distribution has negative excess kurtosis.",
+        "Kurtosis is particularly sensitive to extreme observations and tail behavior."
+      ],
+      "examples": [
+        {
+          "example": "A distribution has mean 50, median 45 and mode 40.",
+          "solution": "The typical ordering Mean>Median>Mode suggests positive skewness."
+        },
+        {
+          "example": "A distribution has mean 30, median 35 and mode 40.",
+          "solution": "The typical ordering Mean<Median<Mode suggests negative skewness."
+        },
+        {
+          "example": "Pearson kurtosis is 4.",
+          "solution": "Excess kurtosis=4−3=1. The distribution is leptokurtic under the conventional classification."
+        },
+        {
+          "example": "Pearson kurtosis is 2.",
+          "solution": "Excess kurtosis=2−3=−1. The distribution is platykurtic under the conventional classification."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Positive skewness",
+          "right": "Negative skewness",
+          "difference": "Positive skewness has a longer right tail; negative skewness has a longer left tail."
+        },
+        {
+          "left": "Leptokurtic",
+          "right": "Platykurtic",
+          "difference": "Leptokurtic distributions have positive excess kurtosis; platykurtic distributions have negative excess kurtosis."
+        },
+        {
+          "left": "Skewness",
+          "right": "Kurtosis",
+          "difference": "Skewness measures asymmetry; kurtosis measures standardized fourth-moment tail behavior."
+        }
+      ],
+      "exam_traps": [
+        "Positive skewness means the tail extends to the right, not that all values are positive.",
+        "Negative skewness means the tail extends to the left.",
+        "The mean is often pulled toward the longer tail.",
+        "Zero skewness does not necessarily imply a normal distribution.",
+        "Normal distribution has Pearson kurtosis 3 and excess kurtosis 0.",
+        "Do not confuse Pearson kurtosis with excess kurtosis."
+      ],
+      "quick_revision": [
+        "Positive skew: Right tail; Mean>Median>Mode in a typical unimodal distribution.",
+        "Negative skew: Left tail; Mean<Median<Mode in a typical unimodal distribution.",
+        "Normal kurtosis=3.",
+        "Excess kurtosis=0 for a normal distribution.",
+        "Leptokurtic=Positive excess; Platykurtic=Negative excess."
+      ],
+      "formulas": [
+        "Pearson skewness=(Mean−Mode)/SD.",
+        "Alternative Pearson skewness=3(Mean−Median)/SD.",
+        "Bowley skewness=(Q3+Q1−2Q2)/(Q3−Q1).",
+        "Pearson kurtosis=μ4/σ^4.",
+        "Excess kurtosis=Pearson kurtosis−3."
+      ]
+    },
+    {
+      "id": "correlation_analysis",
+      "title": "Correlation Analysis",
+      "definition": "Correlation measures the strength and direction of association between two variables.",
+      "detailed_explanation": "Correlation indicates whether two variables tend to move together. Positive correlation means that variables generally increase or decrease together. Negative correlation means that one tends to increase when the other decreases. Zero correlation indicates no linear association under the Pearson measure, although a nonlinear relationship may still exist. Pearson's correlation coefficient measures linear association, while Spearman's rank correlation coefficient measures monotonic association using ranks.",
+      "key_facts": [
+        "Pearson correlation coefficient is represented by r.",
+        "The value of Pearson's r lies between −1 and +1.",
+        "r=+1 represents perfect positive linear correlation.",
+        "r=−1 represents perfect negative linear correlation.",
+        "r=0 indicates no linear correlation.",
+        "Positive correlation means variables tend to move in the same direction.",
+        "Negative correlation means variables tend to move in opposite directions.",
+        "Correlation measures association, not causation.",
+        "Pearson correlation is sensitive to extreme observations.",
+        "Pearson correlation measures linear association.",
+        "Spearman rank correlation measures monotonic association using ranks.",
+        "Spearman's coefficient is represented by rho or rs.",
+        "For ranks without ties, rs=1−[6Σd²/(n(n²−1))].",
+        "Here d is the difference between paired ranks and n is the number of paired observations.",
+        "When tied ranks occur, assign appropriate average ranks and calculate rank correlation using the ranked observations.",
+        "Covariance indicates the direction of joint variation, but its magnitude depends on measurement units.",
+        "Correlation is dimensionless.",
+        "A scatter diagram is useful for visually examining correlation.",
+        "A nonlinear relationship may exist even when Pearson correlation is close to zero."
+      ],
+      "examples": [
+        {
+          "example": "As study hours increase, examination scores tend to increase.",
+          "solution": "This suggests positive correlation."
+        },
+        {
+          "example": "As product price increases, demand tends to decrease, other things being equal.",
+          "solution": "This suggests negative correlation."
+        },
+        {
+          "example": "Pearson correlation coefficient is −0.85.",
+          "solution": "This indicates a strong negative linear association."
+        },
+        {
+          "example": "Rank differences are 0, 1, −1 and 0 for four observations.",
+          "solution": "Σd²=2. Spearman coefficient=1−[6×2/(4×(16−1))]=0.8."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Positive correlation",
+          "right": "Negative correlation",
+          "difference": "Positive correlation indicates movement in the same direction; negative correlation indicates movement in opposite directions."
+        },
+        {
+          "left": "Pearson correlation",
+          "right": "Spearman correlation",
+          "difference": "Pearson measures linear association using numerical values; Spearman measures monotonic association using ranks."
+        },
+        {
+          "left": "Correlation",
+          "right": "Causation",
+          "difference": "Correlation indicates association; causation indicates that changes in one variable produce changes in another."
+        },
+        {
+          "left": "Correlation",
+          "right": "Covariance",
+          "difference": "Correlation is standardized and dimensionless; covariance depends on the units of the variables."
+        }
+      ],
+      "exam_traps": [
+        "Correlation does not establish causation.",
+        "A correlation coefficient cannot exceed +1 or fall below −1.",
+        "Zero Pearson correlation does not rule out nonlinear association.",
+        "A negative correlation does not mean that one variable is always negative.",
+        "Pearson correlation is sensitive to outliers.",
+        "Use the rank-based formula carefully when ties are present."
+      ],
+      "quick_revision": [
+        "r=+1: Perfect positive correlation.",
+        "r=−1: Perfect negative correlation.",
+        "r=0: No linear correlation.",
+        "Pearson=Linear association.",
+        "Spearman=Rank-based monotonic association.",
+        "Correlation≠Causation."
+      ],
+      "formulas": [
+        "Pearson r=Cov(X,Y)/(σX×σY).",
+        "Cov(X,Y)=E[(X−μX)(Y−μY)].",
+        "Spearman rs=1−[6Σd²/(n(n²−1))], when there are no tied ranks."
+      ]
+    },
+    {
+      "id": "regression_analysis",
+      "title": "Regression Analysis",
+      "definition": "Regression analysis estimates the relationship between a dependent variable and one or more independent variables.",
+      "detailed_explanation": "Regression is used to model relationships and make predictions. In simple linear regression, one independent variable is used to predict one dependent variable. The regression equation is generally written as Y=a+bX, where a is the intercept and b is the slope. The slope represents the estimated change in Y associated with a one-unit increase in X. Least squares estimates the coefficients by minimizing the sum of squared residuals. Multiple regression uses more than one independent variable.",
+      "key_facts": [
+        "Simple linear regression equation: Ŷ=a+bX.",
+        "Ŷ is the predicted value of the dependent variable.",
+        "a is the intercept.",
+        "b is the regression coefficient or slope.",
+        "b=Σ[(X−X̄)(Y−Ȳ)]/Σ[(X−X̄)²].",
+        "a=Ȳ−bX̄.",
+        "The slope can also be expressed as b=r(SY/SX) for simple linear regression with non-zero standard deviations.",
+        "The regression line of Y on X predicts Y using X.",
+        "The regression line of X on Y predicts X using Y.",
+        "Least squares minimizes the sum of squared residuals.",
+        "Residual=Observed value−Predicted value.",
+        "R² represents the proportion of variation in the dependent variable explained by the model under the relevant definition.",
+        "In simple linear regression with an intercept, R²=r².",
+        "Multiple regression uses two or more independent variables.",
+        "A regression relationship does not automatically establish causation.",
+        "Extrapolation beyond the observed data range may be unreliable.",
+        "Regression coefficients are sensitive to omitted variables, measurement error and model specification."
+      ],
+      "examples": [
+        {
+          "example": "A regression equation is Y=10+2X. Estimate Y when X=5.",
+          "solution": "Y=10+(2×5)=20."
+        },
+        {
+          "example": "A regression coefficient is 3.",
+          "solution": "A one-unit increase in X is associated with an estimated increase of 3 units in Y."
+        },
+        {
+          "example": "Observed value=100 and predicted value=90.",
+          "solution": "Residual=100−90=10."
+        },
+        {
+          "example": "Correlation coefficient r=0.8 in a simple linear regression with an intercept.",
+          "solution": "R²=0.8²=0.64. The model explains 64% of the variation in Y under the standard R² interpretation."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Correlation",
+          "right": "Regression",
+          "difference": "Correlation measures association between variables; regression models a relationship for estimation or prediction."
+        },
+        {
+          "left": "Independent variable",
+          "right": "Dependent variable",
+          "difference": "Independent variable is used as a predictor; dependent variable is the outcome being modeled."
+        },
+        {
+          "left": "Regression line of Y on X",
+          "right": "Regression line of X on Y",
+          "difference": "Y on X predicts Y from X; X on Y predicts X from Y."
+        }
+      ],
+      "exam_traps": [
+        "The dependent variable is not the predictor in a standard regression equation.",
+        "The slope is not the same as the intercept.",
+        "A high R² does not prove causation.",
+        "Do not assume that a model remains reliable far beyond its observed data range.",
+        "A residual is observed minus predicted, not predicted minus observed.",
+        "R² is between 0 and 1 in ordinary least-squares regression with an intercept."
+      ],
+      "quick_revision": [
+        "Ŷ=a+bX.",
+        "Slope=b.",
+        "Intercept=a.",
+        "Residual=Observed−Predicted.",
+        "Simple regression R²=r² when an intercept is included."
+      ],
+      "formulas": [
+        "Ŷ=a+bX.",
+        "b=Σ[(X−X̄)(Y−Ȳ)]/Σ[(X−X̄)²].",
+        "a=Ȳ−bX̄.",
+        "b=r(SY/SX).",
+        "Residual=Observed−Predicted.",
+        "R²=1−(Sum of squared residuals/Total sum of squares)."
+      ]
+    },
+    {
+      "id": "probability_distributions_and_random_variables",
+      "title": "Probability Distributions and Random Variables",
+      "definition": "A probability distribution describes the possible values of a random variable and the probabilities associated with those values.",
+      "detailed_explanation": "A random variable assigns numerical values to outcomes of a random experiment. Discrete random variables have countable possible values, while continuous random variables can take values across intervals. A probability mass function describes discrete probabilities, while a probability density function describes continuous distributions. Expected value represents the long-run average, and variance measures the spread around the expected value. Common probability distributions include Bernoulli, binomial, Poisson and normal distributions.",
+      "key_facts": [
+        "A random variable is a numerical representation of outcomes of a random experiment.",
+        "A discrete random variable has countable possible values.",
+        "A continuous random variable can take values over a continuous interval.",
+        "For a discrete variable, ΣP(X=x)=1.",
+        "A probability mass function gives the probability of each discrete outcome.",
+        "A probability density function describes a continuous distribution.",
+        "For a continuous variable, probability at one exact point is zero under an ordinary continuous distribution.",
+        "The total area under a probability density curve equals 1.",
+        "Cumulative distribution function F(x)=P(X≤x).",
+        "Expected value for a discrete random variable E(X)=ΣxP(X=x).",
+        "Variance=E(X²)−[E(X)]².",
+        "Standard deviation=Square root of variance.",
+        "Bernoulli distribution has two outcomes, commonly coded as 0 and 1.",
+        "Bernoulli mean=p and variance=p(1−p).",
+        "Binomial distribution models the number of successes in n independent trials with constant success probability p.",
+        "For a binomial distribution, mean=np and variance=np(1−p).",
+        "Binomial probability P(X=k)=C(n,k)p^k(1−p)^(n−k).",
+        "Poisson distribution models counts over a fixed interval under appropriate constant-rate and independence assumptions.",
+        "Poisson mean=λ and variance=λ.",
+        "Poisson probability P(X=k)=e^(−λ)λ^k/k!.",
+        "Normal distribution is symmetric and bell-shaped.",
+        "A normal distribution is determined by mean μ and standard deviation σ.",
+        "Approximately 68.27% of observations lie within one standard deviation of the mean in a normal distribution.",
+        "Approximately 95.45% lie within two standard deviations.",
+        "Approximately 99.73% lie within three standard deviations.",
+        "Standard normal distribution has mean 0 and standard deviation 1.",
+        "Z=(X−μ)/σ converts a normal observation into a standard score.",
+        "The Poisson distribution can approximate a binomial distribution when n is large, p is small and λ=np is appropriate."
+      ],
+      "examples": [
+        {
+          "example": "A fair coin is tossed. Let X=1 for heads and X=0 for tails.",
+          "solution": "X follows a Bernoulli distribution with p=0.5. Mean=0.5 and variance=0.25."
+        },
+        {
+          "example": "A fair coin is tossed 5 times. Find the probability of exactly 2 heads.",
+          "solution": "P(X=2)=C(5,2)(0.5)^2(0.5)^3=10/32=0.3125."
+        },
+        {
+          "example": "A Poisson variable has λ=3. Find P(X=0).",
+          "solution": "P(X=0)=e^(−3)×3^0/0!=e^(−3), approximately 0.0498."
+        },
+        {
+          "example": "A normal variable has mean 100 and standard deviation 15. Find the z-score for 130.",
+          "solution": "Z=(130−100)/15=2."
+        },
+        {
+          "example": "A discrete variable takes values 1 and 2 with probabilities 0.4 and 0.6.",
+          "solution": "E(X)=1×0.4+2×0.6=1.6."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Discrete random variable",
+          "right": "Continuous random variable",
+          "difference": "Discrete variables take countable values; continuous variables can take values throughout an interval."
+        },
+        {
+          "left": "Probability mass function",
+          "right": "Probability density function",
+          "difference": "A probability mass function gives probabilities at discrete values; a probability density function describes continuous probability through area."
+        },
+        {
+          "left": "Binomial distribution",
+          "right": "Poisson distribution",
+          "difference": "Binomial models successes in a fixed number of independent trials; Poisson models event counts over a fixed interval under suitable assumptions."
+        },
+        {
+          "left": "Standard normal distribution",
+          "right": "General normal distribution",
+          "difference": "Standard normal has mean 0 and standard deviation 1; general normal distributions have mean μ and standard deviation σ."
+        }
+      ],
+      "exam_traps": [
+        "The sum of probabilities in a discrete distribution must equal 1.",
+        "The total area under a continuous probability density curve is 1.",
+        "For continuous distributions, probability at one exact point is zero.",
+        "Binomial trials must satisfy the assumptions of fixed trial count, independence and constant success probability.",
+        "Poisson mean and variance are equal.",
+        "Do not confuse variance with standard deviation.",
+        "A normal distribution is symmetric around its mean."
+      ],
+      "quick_revision": [
+        "E(X)=ΣxP(X=x).",
+        "Variance=E(X²)−[E(X)]².",
+        "Bernoulli mean=p; variance=pq.",
+        "Binomial mean=np; variance=npq.",
+        "Poisson mean=variance=λ.",
+        "Normal distribution=Symmetric bell-shaped curve.",
+        "Standard normal: μ=0, σ=1."
+      ],
+      "formulas": [
+        "E(X)=ΣxP(X=x) for a discrete random variable.",
+        "Var(X)=E(X²)−[E(X)]².",
+        "Bernoulli variance=p(1−p).",
+        "Binomial P(X=k)=C(n,k)p^k(1−p)^(n−k).",
+        "Binomial mean=np.",
+        "Binomial variance=np(1−p).",
+        "Poisson P(X=k)=e^(−λ)λ^k/k!.",
+        "Poisson mean=λ.",
+        "Poisson variance=λ.",
+        "Z=(X−μ)/σ."
+      ]
+    },
+    {
+      "id": "sampling_methods_and_sampling_distributions",
+      "title": "Sampling Methods, Sampling Distribution and Central Limit Theorem",
+      "definition": "Sampling is the process of selecting observations from a population to study its characteristics and draw conclusions about the population.",
+      "detailed_explanation": "Sampling allows researchers to study a population without collecting information from every member. Probability sampling gives population units known non-zero selection probabilities, while non-probability sampling does not rely on known random selection probabilities. Important probability methods include simple random, systematic, stratified and cluster sampling. The sampling distribution describes the probability distribution of a statistic across repeated samples. The central limit theorem explains why the sampling distribution of a sample mean often approaches a normal distribution as sample size increases under suitable conditions.",
+      "key_facts": [
+        "Simple random sampling gives each eligible unit a known selection probability, with equal probabilities in the usual equal-probability design.",
+        "Systematic sampling selects units at regular intervals after an appropriate starting point.",
+        "Stratified sampling divides a population into strata and samples from each stratum.",
+        "Cluster sampling divides a population into clusters and selects some clusters.",
+        "Multistage sampling uses multiple stages of selection.",
+        "Convenience sampling selects readily available participants.",
+        "Purposive sampling selects participants based on specified criteria.",
+        "Quota sampling fills predetermined category quotas without necessarily using random selection.",
+        "Snowball sampling recruits participants through existing participants.",
+        "Sampling error is the difference between a sample statistic and the corresponding population parameter due to sampling variation.",
+        "Non-sampling error includes measurement error, non-response, recording error and coverage error.",
+        "A sampling distribution is the distribution of a statistic over repeated samples.",
+        "Standard error measures the standard deviation of a sampling distribution.",
+        "Standard error of the sample mean=σ/√n for independent observations under the usual conditions.",
+        "Estimated standard error of the sample mean=s/√n.",
+        "Standard error of a sample proportion is approximately √[p(1−p)/n] under the usual independent-sampling approximation.",
+        "The central limit theorem states that the standardized sample mean tends toward a normal distribution under suitable conditions as sample size increases.",
+        "The central limit theorem does not require the original population to be normally distributed in all cases, but suitable independence and finite-variance conditions matter.",
+        "For sampling without replacement from a finite population, a finite population correction may be required.",
+        "Finite population correction=sqrt[(N−n)/(N−1)] under the usual simple-random-sampling convention.",
+        "Increasing sample size generally reduces standard error, other conditions remaining equal."
+      ],
+      "examples": [
+        {
+          "example": "A researcher selects every 10th household after a random starting point.",
+          "solution": "This is systematic sampling."
+        },
+        {
+          "example": "A researcher divides students into academic departments and randomly samples students from each department.",
+          "solution": "This is stratified random sampling."
+        },
+        {
+          "example": "A researcher randomly selects several schools and surveys students within the selected schools.",
+          "solution": "This is a form of cluster sampling, depending on the exact selection design."
+        },
+        {
+          "example": "Population standard deviation=20 and sample size=100. Find the standard error of the mean.",
+          "solution": "SE=20/√100=2."
+        },
+        {
+          "example": "Sample size increases from 100 to 400 while population standard deviation remains unchanged.",
+          "solution": "The standard error becomes half because √400 is twice √100."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Stratified sampling",
+          "right": "Cluster sampling",
+          "difference": "Stratified sampling selects observations from every relevant stratum; cluster sampling selects some clusters for study."
+        },
+        {
+          "left": "Probability sampling",
+          "right": "Non-probability sampling",
+          "difference": "Probability sampling uses a random selection design with known selection probabilities; non-probability sampling does not."
+        },
+        {
+          "left": "Sampling error",
+          "right": "Non-sampling error",
+          "difference": "Sampling error arises from selecting a sample rather than the entire population; non-sampling error arises from other data collection or processing problems."
+        },
+        {
+          "left": "Standard deviation",
+          "right": "Standard error",
+          "difference": "Standard deviation measures spread among observations; standard error measures uncertainty or variability of a sample statistic across samples."
+        }
+      ],
+      "exam_traps": [
+        "Stratified sampling and cluster sampling are not interchangeable.",
+        "The central limit theorem concerns the sampling distribution of a statistic, not necessarily the original population distribution.",
+        "Standard error decreases as sample size increases under the usual conditions.",
+        "A larger sample does not automatically eliminate bias.",
+        "Convenience sampling is not probability sampling.",
+        "Non-sampling errors can occur even in a census."
+      ],
+      "quick_revision": [
+        "Simple random=Random units.",
+        "Systematic=Regular interval.",
+        "Stratified=Sample from each stratum.",
+        "Cluster=Select clusters.",
+        "SE of mean=σ/√n.",
+        "CLT=Sampling distribution of the mean approaches normality under suitable conditions."
+      ],
+      "formulas": [
+        "SE(mean)=σ/√n.",
+        "Estimated SE(mean)=s/√n.",
+        "SE(proportion)≈√[p(1−p)/n].",
+        "Finite population correction=√[(N−n)/(N−1)].",
+        "Adjusted SE=Unadjusted SE×Finite population correction."
+      ]
+    },
+    {
+      "id": "estimation_and_hypothesis_testing",
+      "title": "Statistical Estimation, Confidence Intervals and Hypothesis Testing",
+      "definition": "Statistical inference uses sample data to estimate population parameters and evaluate claims about population characteristics.",
+      "detailed_explanation": "Estimation may be point estimation or interval estimation. A point estimate gives one numerical estimate of a population parameter, while a confidence interval provides a range generated by a procedure with a specified long-run coverage level. Hypothesis testing evaluates a null hypothesis against an alternative hypothesis using sample evidence. The significance level is the chosen threshold for controlling the probability of a Type I error. A p-value measures how unusual the observed result, or a more extreme result, would be under the null hypothesis and the assumed model.",
+      "key_facts": [
+        "Point estimation produces a single estimate of a population parameter.",
+        "Interval estimation produces a range of plausible parameter values using a specified procedure.",
+        "A confidence interval is associated with a confidence level such as 90%, 95% or 99%.",
+        "A 95% confidence procedure has 95% long-run coverage under its assumptions.",
+        "Null hypothesis is represented by H0.",
+        "Alternative hypothesis is represented by H1 or Ha.",
+        "Significance level is represented by α.",
+        "Common significance levels include 0.10, 0.05 and 0.01.",
+        "P-value is the probability, assuming H0 and the model are correct, of obtaining a result at least as extreme as the observed result under the specified test.",
+        "If p-value≤α, reject the null hypothesis under the conventional decision rule.",
+        "If p-value>α, fail to reject the null hypothesis.",
+        "Failing to reject H0 does not prove that H0 is true.",
+        "Type I error occurs when a true null hypothesis is rejected.",
+        "Type II error occurs when a false null hypothesis is not rejected.",
+        "Probability of Type I error is controlled by α under the test assumptions.",
+        "Probability of Type II error is represented by β.",
+        "Statistical power=1−β.",
+        "A two-tailed test considers deviations in both directions.",
+        "A one-tailed test considers deviations in one specified direction.",
+        "A z-test is commonly used for means when population standard deviation is known or suitable large-sample conditions apply.",
+        "A t-test is commonly used for means when population standard deviation is unknown and estimated from sample data under appropriate assumptions.",
+        "Chi-square tests are used for categorical-data goodness-of-fit and independence problems under appropriate conditions.",
+        "F-tests are commonly used for comparing variances and in analysis of variance.",
+        "A statistically significant result is not necessarily practically important.",
+        "The choice of test depends on data type, research question, sample design and assumptions."
+      ],
+      "examples": [
+        {
+          "example": "A test produces p-value=0.03 at significance level 0.05.",
+          "solution": "Since 0.03<0.05, reject the null hypothesis under the specified test."
+        },
+        {
+          "example": "A test produces p-value=0.08 at significance level 0.05.",
+          "solution": "Since 0.08>0.05, fail to reject the null hypothesis."
+        },
+        {
+          "example": "A researcher concludes that a treatment has an effect when in reality it has no effect.",
+          "solution": "This is a Type I error."
+        },
+        {
+          "example": "A researcher fails to detect a real treatment effect.",
+          "solution": "This is a Type II error."
+        },
+        {
+          "example": "A sample mean is 50, known population standard deviation is 10 and sample size is 100. Test against population mean 48.",
+          "solution": "Z=(50−48)/(10/√100)=2."
+        },
+        {
+          "example": "A 95% confidence interval for a parameter is 40 to 50.",
+          "solution": "The interval procedure has 95% long-run coverage under its assumptions. The interval itself is an estimate based on the observed sample."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Point estimate",
+          "right": "Interval estimate",
+          "difference": "Point estimate provides one value; interval estimate provides a range of plausible values."
+        },
+        {
+          "left": "Null hypothesis",
+          "right": "Alternative hypothesis",
+          "difference": "Null hypothesis represents the baseline claim; alternative hypothesis represents the competing claim."
+        },
+        {
+          "left": "Type I error",
+          "right": "Type II error",
+          "difference": "Type I error rejects a true null hypothesis; Type II error fails to reject a false null hypothesis."
+        },
+        {
+          "left": "One-tailed test",
+          "right": "Two-tailed test",
+          "difference": "One-tailed test evaluates a specified direction; two-tailed test evaluates deviations in either direction."
+        },
+        {
+          "left": "Statistical significance",
+          "right": "Practical significance",
+          "difference": "Statistical significance concerns evidence against a null hypothesis; practical significance concerns the real-world importance of an effect."
+        }
+      ],
+      "exam_traps": [
+        "A p-value is not the probability that the null hypothesis is true.",
+        "Failing to reject the null hypothesis does not prove it.",
+        "Type I error is a false positive; Type II error is a false negative.",
+        "A 95% confidence interval does not mean that 95% of the observed data lie inside it.",
+        "Statistical significance does not automatically imply practical importance.",
+        "The test direction must be selected according to the research question.",
+        "Check the assumptions before selecting a z-test, t-test, chi-square test or F-test."
+      ],
+      "quick_revision": [
+        "H0=Null hypothesis.",
+        "H1=Alternative hypothesis.",
+        "α=Significance level.",
+        "p≤α: Reject H0.",
+        "p>α: Fail to reject H0.",
+        "Type I=False positive.",
+        "Type II=False negative.",
+        "Power=1−β."
+      ],
+      "formulas": [
+        "Z=(x̄−μ0)/(σ/√n), when population standard deviation is known under the relevant assumptions.",
+        "t=(x̄−μ0)/(s/√n), for a one-sample t-test under the relevant assumptions.",
+        "Confidence interval for mean with known σ=x̄±zα/2(σ/√n).",
+        "Confidence interval for mean with unknown σ=x̄±tα/2,n−1(s/√n).",
+        "Power=1−β.",
+        "Type I error probability=α under the specified testing procedure."
+      ]
+    },
+    {
+      "id": "index_numbers_and_inflation",
+      "title": "Index Numbers, Price Indices and Inflation",
+      "definition": "Index numbers measure relative changes in prices, quantities or values over time compared with a selected base period.",
+      "detailed_explanation": "Index numbers summarize changes in economic and statistical variables relative to a base period, which is commonly assigned a value of 100. Price indices measure changes in prices, quantity indices measure changes in quantities, and value indices measure changes in total values. Common weighted price indices include Laspeyres, Paasche and Fisher's Ideal Index. Consumer Price Index is used to measure changes in the prices of a representative basket of consumer goods and services. Inflation measures the rate of increase in the general price level over time.",
+      "key_facts": [
+        "Index number expresses relative change compared with a reference period.",
+        "The base period is conventionally assigned an index value of 100.",
+        "Simple price relative=(Current price/Base price)×100.",
+        "Simple aggregative price index=(Σp1/Σp0)×100.",
+        "Laspeyres price index uses base-period quantities as weights.",
+        "Paasche price index uses current-period quantities as weights.",
+        "Fisher's Ideal Index is the geometric mean of Laspeyres and Paasche indices.",
+        "Consumer Price Index measures changes in the cost of a representative consumer basket.",
+        "Producer Price Index measures price changes from the producer perspective.",
+        "A value index measures changes in total value, generally price multiplied by quantity.",
+        "Laspeyres price index=Σp1q0/Σp0q0×100.",
+        "Paasche price index=Σp1q1/Σp0q1×100.",
+        "Fisher's Ideal Price Index=√(Laspeyres Index×Paasche Index).",
+        "Inflation rate=[(Current index−Previous index)/Previous index]×100.",
+        "Deflation means a sustained decrease in the general price level.",
+        "Disinflation means a decrease in the rate of inflation, not necessarily a fall in prices.",
+        "A rise in an index from 100 to 110 represents a 10% increase relative to the base period.",
+        "Rebasing changes the reference period of an index and normally changes its displayed scale without necessarily changing the underlying price movements."
+      ],
+      "examples": [
+        {
+          "example": "Base-period price=50 and current-period price=60.",
+          "solution": "Price relative=(60/50)×100=120. The price increased by 20% relative to the base period."
+        },
+        {
+          "example": "A price index rises from 120 to 132.",
+          "solution": "Inflation rate=(132−120)/120×100=10%."
+        },
+        {
+          "example": "Laspeyres index=120 and Paasche index=125.",
+          "solution": "Fisher's Index=√(120×125)=√15000≈122.47."
+        },
+        {
+          "example": "Inflation decreases from 10% to 6%.",
+          "solution": "This is disinflation because the inflation rate has decreased while remaining positive."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Laspeyres index",
+          "right": "Paasche index",
+          "difference": "Laspeyres uses base-period quantities as weights; Paasche uses current-period quantities as weights."
+        },
+        {
+          "left": "Fisher's Ideal Index",
+          "right": "Laspeyres index",
+          "difference": "Fisher's index is the geometric mean of Laspeyres and Paasche indices; Laspeyres uses base-period quantities only."
+        },
+        {
+          "left": "Inflation",
+          "right": "Deflation",
+          "difference": "Inflation is an increase in the general price level; deflation is a decrease in the general price level."
+        },
+        {
+          "left": "Inflation",
+          "right": "Disinflation",
+          "difference": "Inflation is an increase in the general price level; disinflation is a decline in the rate of inflation."
+        },
+        {
+          "left": "CPI",
+          "right": "PPI",
+          "difference": "CPI tracks consumer basket prices; PPI tracks prices received by producers."
+        }
+      ],
+      "exam_traps": [
+        "Laspeyres uses base-period quantities, not current-period quantities.",
+        "Paasche uses current-period quantities.",
+        "Fisher's Ideal Index is the geometric mean of Laspeyres and Paasche indices.",
+        "An index value of 120 does not mean inflation is currently 120%.",
+        "A decline in inflation does not necessarily mean prices are falling.",
+        "Inflation rate must use the previous period's index as the denominator."
+      ],
+      "quick_revision": [
+        "Base index=100.",
+        "Laspeyres=Base-period quantity weights.",
+        "Paasche=Current-period quantity weights.",
+        "Fisher=√(L×P).",
+        "Inflation rate=(New index−Old index)/Old index×100.",
+        "Disinflation=Lower inflation rate; Deflation=Falling general price level."
+      ],
+      "formulas": [
+        "Price relative=(p1/p0)×100.",
+        "Simple aggregative price index=(Σp1/Σp0)×100.",
+        "Laspeyres index=(Σp1q0/Σp0q0)×100.",
+        "Paasche index=(Σp1q1/Σp0q1)×100.",
+        "Fisher index=√(Laspeyres×Paasche).",
+        "Inflation rate=[(Current index−Previous index)/Previous index]×100."
+      ]
+    },
+    {
+      "id": "time_series_analysis",
+      "title": "Time Series Analysis and Trend Measurement",
+      "definition": "Time series analysis examines observations recorded sequentially over time to identify patterns, trends and changes.",
+      "detailed_explanation": "A time series consists of observations collected at successive time intervals. It is commonly analyzed through four components: trend, seasonal variation, cyclical variation and irregular variation. Trend represents the long-term direction of the series. Seasonal variation refers to recurring patterns within a fixed calendar period. Cyclical variation refers to longer-term fluctuations associated with business or economic cycles. Irregular variation represents unpredictable movements. Moving averages and least-squares trend equations are common methods of analyzing time series.",
+      "key_facts": [
+        "Time series data is arranged chronologically.",
+        "Trend represents the long-term direction of movement.",
+        "Seasonal variation repeats at relatively regular intervals within a year or another fixed seasonal cycle.",
+        "Cyclical variation represents longer-term fluctuations, often associated with business cycles.",
+        "Irregular variation represents unpredictable or random influences.",
+        "The four components are Trend (T), Seasonal (S), Cyclical (C) and Irregular (I).",
+        "Additive model: Y=T+S+C+I.",
+        "Multiplicative model: Y=T×S×C×I.",
+        "Moving averages smooth short-term fluctuations and help reveal underlying trends.",
+        "A simple moving average is the arithmetic average of observations within a moving window.",
+        "A centered moving average may be needed when the moving-average period is even.",
+        "Least-squares linear trend equation: Y=a+bt.",
+        "In the trend equation, a is the intercept, b is the trend slope and t represents time.",
+        "If time is coded symmetrically around zero, the intercept often equals the mean of the series and the slope can be simplified.",
+        "A positive trend slope indicates an upward trend; a negative slope indicates a downward trend.",
+        "Seasonal indices measure seasonal effects relative to an average level, commonly using 100 as the neutral value.",
+        "Seasonal indices across a complete set of seasons typically average 100 when expressed as percentages under the standard normalization.",
+        "Forecasting uses historical patterns and an appropriate model to estimate future observations.",
+        "Extrapolation becomes less reliable when structural changes occur."
+      ],
+      "examples": [
+        {
+          "example": "Monthly sales increase steadily over five years.",
+          "solution": "This indicates an upward long-term trend."
+        },
+        {
+          "example": "Retail sales increase regularly during a particular holiday season each year.",
+          "solution": "This is seasonal variation."
+        },
+        {
+          "example": "An economy experiences expansion and contraction over several years.",
+          "solution": "This represents cyclical variation."
+        },
+        {
+          "example": "A sudden unexpected disruption causes a temporary fall in production.",
+          "solution": "This is an irregular component."
+        },
+        {
+          "example": "A fitted trend equation is Y=100+5t.",
+          "solution": "The estimated trend increases by 5 units for every one-unit increase in time."
+        }
+      ],
+      "comparison_tables": [
+        {
+          "left": "Trend",
+          "right": "Seasonal variation",
+          "difference": "Trend is the long-term direction; seasonal variation is a recurring pattern within fixed calendar intervals."
+        },
+        {
+          "left": "Seasonal variation",
+          "right": "Cyclical variation",
+          "difference": "Seasonal variation repeats at relatively fixed intervals; cyclical variation occurs over longer and less fixed periods."
+        },
+        {
+          "left": "Cyclical variation",
+          "right": "Irregular variation",
+          "difference": "Cyclical variation reflects longer-term recurring fluctuations; irregular variation is unpredictable."
+        },
+        {
+          "left": "Additive model",
+          "right": "Multiplicative model",
+          "difference": "Additive model combines components through addition; multiplicative model combines them through multiplication."
+        }
+      ],
+      "exam_traps": [
+        "Seasonal variation and cyclical variation are not interchangeable.",
+        "Seasonal patterns generally repeat at fixed calendar intervals.",
+        "Cyclical fluctuations do not necessarily have a fixed duration.",
+        "Moving averages smooth data but may remove some short-term variation.",
+        "For an even-period moving average, centering may be necessary.",
+        "A positive trend slope indicates an upward trend, not necessarily that every observation increases.",
+        "Forecasts based on historical patterns may fail when structural conditions change."
+      ],
+      "quick_revision": [
+        "Time series components=T, S, C and I.",
+        "Trend=Long-term direction.",
+        "Seasonal=Fixed-period recurring variation.",
+        "Cyclical=Longer-term economic fluctuations.",
+        "Irregular=Unpredictable variation.",
+        "Additive model=Y=T+S+C+I.",
+        "Multiplicative model=Y=T×S×C×I.",
+        "Linear trend=Y=a+bt."
+      ],
+      "formulas": [
+        "Additive time series model=Y=T+S+C+I.",
+        "Multiplicative time series model=Y=T×S×C×I.",
+        "Linear trend equation=Y=a+bt.",
+        "Moving average=Sum of observations in the window/Number of observations in the window."
+      ]
+    }
+  ],
   "general_knowledge": {
     "bangladesh_current_snapshot": {
       "as_of": "2026-12-11",
