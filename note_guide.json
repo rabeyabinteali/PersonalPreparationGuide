@@ -19,70 +19,246 @@
     {
       "id": "computer_fundamentals_digital_logic",
       "title": "Computer Fundamentals, Architecture and Digital Logic",
-      "definition": "Computer fundamentals cover the components, representation, processing, storage and logic used by digital computers.",
-      "detailed_explanation": "A computer accepts input, processes it according to instructions, stores data and produces output. The CPU executes instructions. Its Arithmetic Logic Unit (ALU) performs arithmetic and logical operations; the Control Unit coordinates instruction execution; registers hold very small amounts of extremely fast data inside the processor. Cache reduces the time needed to access frequently used data. Main memory (RAM) stores programs and data currently in use. Secondary storage such as SSDs and HDDs retains information when power is off. In the classic von Neumann architecture, instructions and data share a memory system. The fetch-decode-execute cycle describes the CPU's basic instruction-processing loop.",
+      "definition": "Computer fundamentals cover the basic principles, components, architecture, operation, data representation and logical foundations of digital computer systems. Computer architecture describes the functional organization and operation of computer hardware, while computer organization explains how these architectural features are implemented.",
+      "detailed_explanation": "1. COMPUTER FUNDAMENTALS\n\nA computer is an electronic, programmable device that accepts raw data as input, processes it according to a set of instructions, stores data and information, and produces meaningful output. The basic information-processing cycle consists of Input, Processing, Output and Storage (IPOS).\n\nData refers to raw facts and figures, whereas information is processed and organized data that has meaning and usefulness. A computer system consists of hardware, software, data, users and procedures.\n\nMajor characteristics of computers include high processing speed, accuracy, diligence, automation, reliability, versatility and large storage capacity. However, computers do not independently possess human judgement or intelligence in the ordinary sense; their output depends on instructions, data and system design.\n\n2. FUNCTIONAL COMPONENTS OF A COMPUTER\n\nA computer system generally consists of five functional units:\n\n(a) Input Unit: Accepts data and instructions from users or external devices and converts them into a form suitable for processing. Examples include keyboard, mouse, scanner, microphone and barcode reader.\n\n(b) Central Processing Unit (CPU): The primary processing component that executes program instructions. Its major components are the Arithmetic Logic Unit (ALU), Control Unit (CU) and registers.\n\n(c) Arithmetic Logic Unit (ALU): Performs arithmetic operations such as addition, subtraction, multiplication and division, and logical operations such as AND, OR, NOT and comparison.\n\n(d) Control Unit (CU): Fetches and decodes instructions, generates control signals and coordinates the activities of the processor, memory and input/output devices. It directs operations but does not itself perform the main arithmetic calculations.\n\n(e) Registers: Very small, high-speed storage locations inside the CPU. Important registers include the Program Counter (PC), Instruction Register (IR), Memory Address Register (MAR), Memory Data Register (MDR), accumulator and general-purpose registers.\n\n(f) Memory Unit: Stores programs, instructions, input data, intermediate results and final output.\n\n(g) Output Unit: Presents processed information in a usable form. Examples include monitor, printer, speaker and projector.\n\n3. COMPUTER ARCHITECTURE\n\nComputer architecture refers to the programmer-visible design and functional behaviour of a computer system, including its instruction set, data types, addressing modes and memory model.\n\nThe Von Neumann architecture is based on the stored-program concept, where instructions and data are stored in the same memory and generally share communication pathways. It simplifies computer design but can suffer from the Von Neumann bottleneck because instructions and data compete for the same communication resources.\n\nThe Harvard architecture uses separate instruction and data memories and pathways. This can allow simultaneous instruction fetching and data access. Modified Harvard architectures are also used in modern processors.\n\nThe CPU follows the instruction cycle, commonly described as Fetch, Decode and Execute. During fetch, the processor retrieves an instruction from memory. During decode, the control unit interprets it. During execution, the processor performs the required operation. The cycle may also involve memory access and writing back results.\n\nThe Program Counter (PC) normally holds the address of the next instruction. The Instruction Register (IR) holds the currently processed instruction. MAR holds a memory address, while MDR holds data being transferred to or from memory.\n\n4. COMPUTER BUSES\n\nA bus is a communication pathway that transfers data, addresses and control signals between computer components.\n\nThe three major types are:\n\n- Data Bus: Transfers actual data between the CPU, memory and I/O devices. Its width influences how much data can be transferred in one operation.\n- Address Bus: Carries the address of the memory location or I/O location being accessed. With n address bits, it can represent 2^n distinct addresses.\n- Control Bus: Carries signals such as read, write, interrupt, clock and reset signals.\n\n5. MEMORY HIERARCHY\n\nComputer memory is organized according to speed, capacity, cost and proximity to the processor. The general hierarchy from fastest to slowest is Registers, Cache, Main Memory and Secondary Storage.\n\nRegisters are located inside the CPU and provide extremely fast temporary storage. Cache memory stores frequently or recently accessed instructions and data to reduce average memory-access time. Modern processors commonly use L1, L2 and L3 cache levels.\n\nL1 cache is generally the smallest and fastest, often located within a processor core. L2 is usually larger, while L3 is often larger still and may be shared among multiple cores.\n\nPrimary memory includes RAM and ROM. RAM is generally volatile, meaning that its contents are lost when power is removed. ROM-family technologies retain information without power and are commonly used for firmware.\n\nSRAM (Static RAM) does not require periodic refreshing and is commonly used in cache. DRAM (Dynamic RAM) requires periodic refreshing and is commonly used as main memory.\n\nSecondary storage provides long-term, non-volatile storage. Examples include HDDs, SSDs, optical discs, USB flash drives and memory cards.\n\n6. TYPES OF ROM\n\nPROM (Programmable Read-Only Memory) can generally be programmed once. EPROM (Erasable Programmable Read-Only Memory) can be erased using ultraviolet light and programmed again. EEPROM (Electrically Erasable Programmable Read-Only Memory) can be erased and rewritten electrically. Flash memory is a form of EEPROM that is erased and written in blocks.\n\nFirmware is software stored in non-volatile memory that provides low-level control of hardware devices. BIOS and UEFI are examples of firmware interfaces used in personal computer startup and hardware initialization.\n\n7. COMPUTER STORAGE TECHNOLOGIES\n\nMagnetic storage uses magnetized material to store information. Examples include hard disk drives and magnetic tapes. HDDs provide relatively high capacity at a comparatively low cost but contain moving mechanical components.\n\nOptical storage uses laser technology to read and write data. Examples include CD, DVD and Blu-ray discs.\n\nSolid-state storage uses non-volatile semiconductor memory, generally NAND flash. SSDs have no rotating platters, provide faster access than traditional HDDs and are more resistant to mechanical shock.\n\n8. NUMBER SYSTEMS\n\nA number system represents numerical values using a set of symbols and a base or radix. Common number systems used in computing are:\n\n- Binary: Base 2, digits 0 and 1.\n- Octal: Base 8, digits 0 through 7.\n- Decimal: Base 10, digits 0 through 9.\n- Hexadecimal: Base 16, digits 0 through 9 and A through F.\n\nIn positional notation, each digit contributes its value multiplied by the corresponding power of the base. Binary numbers are fundamental to digital computers because electronic circuits can represent two distinct logical states.\n\nBinary-to-octal conversion is performed by grouping binary digits into sets of three from the right. Binary-to-hexadecimal conversion uses groups of four bits.\n\n9. DATA REPRESENTATION\n\nA bit is the smallest basic unit of digital information and can represent 0 or 1. A nibble consists of 4 bits, while a byte consists of 8 bits. A word is the natural data-processing unit of a processor and its size depends on the architecture.\n\nUnsigned binary numbers represent non-negative integers. Signed integers may be represented using sign-magnitude, one's complement or two's complement notation. Two's complement is widely used because it simplifies binary addition and subtraction.\n\nFor an n-bit two's-complement integer, the representable range is -2^(n-1) to 2^(n-1)-1.\n\nFloating-point representation is used for numbers containing fractional parts and very large or very small magnitudes. IEEE 754 defines widely used binary floating-point formats, including single precision (32-bit) and double precision (64-bit).\n\nBCD (Binary-Coded Decimal) represents each decimal digit separately using a four-bit binary code. It is useful in certain decimal-oriented applications and display systems.\n\n10. CHARACTER ENCODING\n\nASCII (American Standard Code for Information Interchange) is a character-encoding standard originally based on 7 bits, representing 128 characters. Extended 8-bit character encodings exist, but they are not one universal extended ASCII standard.\n\nUnicode provides a universal character repertoire for representing characters across languages. UTF-8, UTF-16 and UTF-32 are Unicode encoding forms. UTF-8 is variable-length and uses one to four bytes per Unicode code point.\n\n11. COMPUTER PERFORMANCE\n\nComputer performance depends on processor architecture, clock frequency, instruction count, average cycles per instruction (CPI), cache performance, memory speed, storage and I/O performance, and software efficiency.\n\nClock speed measures processor cycles per second and is expressed in Hertz. GHz means billions of cycles per second. However, higher clock speed alone does not necessarily mean better overall performance.\n\nThe CPU execution time can be expressed using instruction count, average CPI and clock frequency. Parallel processing allows multiple processing units or cores to work on different tasks simultaneously.\n\n12. PROCESSOR DESIGN: RISC AND CISC\n\nRISC (Reduced Instruction Set Computer) emphasizes a relatively simple instruction set, regular instruction formats and efficient execution. CISC (Complex Instruction Set Computer) supports a more complex set of instructions, sometimes allowing one instruction to perform multiple low-level operations.\n\nModern processors frequently combine features of both approaches, so the distinction is a useful architectural classification rather than an absolute description of every implementation.\n\n13. INPUT/OUTPUT OPERATIONS\n\nInput/output devices allow a computer to communicate with external systems. Programmed I/O, interrupt-driven I/O and Direct Memory Access (DMA) are common approaches to data transfer.\n\nIn programmed I/O, the CPU actively manages device operations. In interrupt-driven I/O, a device signals the processor when attention is required. DMA allows a controller to transfer data between an I/O device and memory with limited CPU involvement.\n\nAn interrupt is a signal that requests the processor's attention. Interrupts may be hardware-generated or software-generated and are handled through an interrupt service routine (ISR).",
       "key_facts": [
-        "Input → Processing → Storage → Output is the basic information-processing cycle.",
-        "CPU = ALU + Control Unit + registers (a useful introductory model).",
-        "Registers are generally fastest and smallest; secondary storage is generally slower and larger.",
-        "RAM is volatile; ROM and flash storage are non-volatile.",
+        "IPOS stands for Input, Processing, Output and Storage.",
+        "Data consists of raw facts; information is processed data with meaning.",
+        "CPU = ALU + Control Unit + registers in the basic introductory model.",
+        "ALU performs arithmetic and logical operations; CU coordinates execution.",
+        "The Program Counter normally stores the address of the next instruction.",
+        "The Instruction Register stores the current instruction.",
+        "MAR stores a memory address; MDR stores data being transferred.",
+        "The instruction cycle is commonly Fetch → Decode → Execute.",
+        "Von Neumann architecture uses a shared memory system for instructions and data.",
+        "Harvard architecture uses separate instruction and data memories/pathways.",
+        "The Von Neumann bottleneck arises from shared communication resources.",
+        "Data bus transfers data; address bus carries addresses; control bus carries control signals.",
+        "A wider address bus can represent more distinct addresses.",
+        "Memory hierarchy: Registers → Cache → RAM → Secondary Storage.",
+        "L1 cache is generally smaller and faster than L2 and L3 cache.",
         "SRAM is commonly used in cache; DRAM is commonly used as main memory.",
-        "HDDs use magnetic storage; SSDs use non-volatile flash memory.",
-        "PROM is programmable once; EPROM can be erased with ultraviolet light; EEPROM is electrically erasable.",
-        "1 bit = one binary digit; 1 nibble = 4 bits; 1 byte = 8 bits.",
-        "Traditional binary multiples: 1 KiB = 1024 bytes; 1 MiB = 1024 KiB. Decimal kB/MB use 1000-based multiples.",
-        "Binary is base 2; octal base 8; decimal base 10; hexadecimal base 16."
+        "RAM is generally volatile; ROM-family memory is non-volatile.",
+        "PROM is programmable once; EPROM is UV-erasable; EEPROM is electrically erasable.",
+        "Flash memory is a form of EEPROM and is widely used in SSDs and USB drives.",
+        "HDD uses magnetic storage; SSD uses non-volatile flash memory.",
+        "CD, DVD and Blu-ray are optical storage media.",
+        "Firmware provides low-level control of hardware.",
+        "BIOS and UEFI are firmware interfaces used during system startup.",
+        "Binary = base 2; octal = base 8; decimal = base 10; hexadecimal = base 16.",
+        "One nibble = 4 bits; one byte = 8 bits.",
+        "1 KiB = 1024 bytes; 1 MiB = 1024 KiB; 1 GiB = 1024 MiB.",
+        "Decimal kB, MB and GB use powers of 1000; binary KiB, MiB and GiB use powers of 1024.",
+        "Two's complement is the most widely used representation of signed integers in general-purpose processors.",
+        "IEEE 754 defines widely used floating-point representations.",
+        "BCD represents each decimal digit using four binary bits.",
+        "ASCII is a 7-bit character code with 128 standard code points.",
+        "Unicode provides a common character repertoire; UTF-8 is a variable-length encoding.",
+        "A 32-bit processor architecture generally has 32-bit general-purpose registers, although implementation details vary.",
+        "Clock frequency is measured in Hertz; 1 GHz = 10^9 cycles per second.",
+        "Higher clock frequency does not automatically mean higher overall processor performance.",
+        "RISC emphasizes simpler instructions; CISC supports more complex instructions.",
+        "DMA transfers data between devices and memory with limited CPU involvement.",
+        "An interrupt requests processor attention; an ISR handles the interrupt.",
+        "Cache improves average memory-access performance by exploiting locality.",
+        "Temporal locality means recently accessed data may be accessed again; spatial locality means nearby data may be accessed."
       ],
       "examples": [
         {
-          "example": "(1011)₂",
-          "solution": "1×8 + 0×4 + 1×2 + 1×1 = 11₁₀."
+          "example": "Convert (1011)₂ into decimal.",
+          "solution": "1011₂ = (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰) = 8 + 0 + 2 + 1 = 11₁₀."
         },
         {
-          "example": "(11111111)₂",
-          "solution": "255₁₀ = FF₁₆."
+          "example": "Convert (45)₁₀ into binary.",
+          "solution": "45 ÷ 2 = 22 remainder 1; 22 ÷ 2 = 11 remainder 0; 11 ÷ 2 = 5 remainder 1; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1. Reading remainders from bottom to top gives 101101₂."
         },
         {
-          "example": "Binary to octal / hexadecimal",
-          "solution": "Group binary digits from the right in groups of 3 for octal and groups of 4 for hexadecimal."
+          "example": "Convert (11111111)₂ into hexadecimal.",
+          "solution": "Group the binary digits into four-bit groups: 1111 1111. Each group represents F in hexadecimal. Therefore, 11111111₂ = FF₁₆ = 255₁₀."
+        },
+        {
+          "example": "Convert (110101101)₂ into octal.",
+          "solution": "Group the digits from the right into groups of three: 110 101 101. These represent 6, 5 and 5 respectively. Therefore, 110101101₂ = 655₈."
+        },
+        {
+          "example": "Find the two's complement of 00000101.",
+          "solution": "Invert all bits: 11111010. Add 1: 11111011. Therefore, the 8-bit two's-complement representation of -5 is 11111011."
+        },
+        {
+          "example": "Calculate the range of an 8-bit signed two's-complement integer.",
+          "solution": "Minimum = -2^(8-1) = -128. Maximum = 2^(8-1)-1 = 127. Therefore, the range is -128 to +127."
+        },
+        {
+          "example": "Calculate the maximum addressable memory using a 16-bit address bus.",
+          "solution": "Number of distinct addresses = 2^16 = 65,536. If each address identifies one byte, the maximum addressable memory is 65,536 bytes = 64 KiB."
+        },
+        {
+          "example": "Calculate CPU execution time.",
+          "solution": "Suppose a program executes 10 million instructions with an average CPI of 2 on a 2 GHz processor. CPU time = (Instruction Count × CPI) / Clock Frequency = (10,000,000 × 2) / 2,000,000,000 = 0.01 seconds."
+        },
+        {
+          "example": "Convert 4 MiB into bytes.",
+          "solution": "4 × 1024 × 1024 = 4,194,304 bytes."
+        },
+        {
+          "example": "Differentiate between 32-bit and 64-bit architecture.",
+          "solution": "A 32-bit architecture generally uses 32-bit registers and supports 32-bit native integer operations, while a 64-bit architecture generally uses 64-bit registers and supports wider native integer operations. The theoretical address space is larger in a 64-bit architecture, although actual usable memory depends on hardware and operating-system limitations."
         }
       ],
       "comparison_tables": [
         {
+          "left": "Hardware",
+          "right": "Software",
+          "difference": "Hardware consists of the physical components of a computer, whereas software consists of programs and instructions that control the hardware."
+        },
+        {
+          "left": "Data",
+          "right": "Information",
+          "difference": "Data consists of raw facts and figures; information is processed and organized data that has meaning."
+        },
+        {
+          "left": "Von Neumann",
+          "right": "Harvard Architecture",
+          "difference": "Von Neumann uses shared memory for instructions and data; Harvard uses separate instruction and data memories and pathways."
+        },
+        {
+          "left": "ALU",
+          "right": "Control Unit",
+          "difference": "ALU performs arithmetic and logical operations; Control Unit directs and coordinates instruction execution."
+        },
+        {
           "left": "RAM",
           "right": "ROM",
-          "difference": "RAM is normally volatile and read/write; ROM is non-volatile and traditionally stores firmware."
+          "difference": "RAM is generally volatile and used for active programs and data; ROM-family memory is non-volatile and commonly used for firmware."
         },
         {
           "left": "SRAM",
           "right": "DRAM",
-          "difference": "SRAM does not require periodic refresh and is faster/costlier; DRAM requires refresh and is commonly used as main memory."
+          "difference": "SRAM does not need periodic refresh and is faster and more expensive per bit; DRAM needs periodic refresh and is commonly used as main memory."
+        },
+        {
+          "left": "Cache",
+          "right": "Main Memory",
+          "difference": "Cache is smaller and faster memory that keeps frequently accessed data close to the CPU; main memory stores currently active programs and data."
+        },
+        {
+          "left": "Primary Memory",
+          "right": "Secondary Storage",
+          "difference": "Primary memory is directly accessible by the processor and generally supports active processing; secondary storage provides persistent long-term storage."
         },
         {
           "left": "HDD",
           "right": "SSD",
-          "difference": "HDD uses rotating magnetic platters; SSD uses flash memory and has no moving disk platters."
+          "difference": "HDD stores data magnetically on rotating platters; SSD uses semiconductor flash memory without moving disk platters."
+        },
+        {
+          "left": "PROM",
+          "right": "EPROM",
+          "difference": "PROM is generally programmable once; EPROM can be erased using ultraviolet light and reprogrammed."
+        },
+        {
+          "left": "EPROM",
+          "right": "EEPROM",
+          "difference": "EPROM is erased using ultraviolet light; EEPROM can be erased and rewritten electrically."
         },
         {
           "left": "Bit",
           "right": "Byte",
-          "difference": "A bit is a binary digit; a byte is 8 bits."
+          "difference": "A bit is one binary digit; a byte consists of eight bits."
+        },
+        {
+          "left": "ASCII",
+          "right": "Unicode",
+          "difference": "ASCII is a limited character-encoding standard originally based on 7 bits; Unicode provides a much broader universal character repertoire."
+        },
+        {
+          "left": "RISC",
+          "right": "CISC",
+          "difference": "RISC emphasizes a relatively simple instruction set and regular instruction formats; CISC supports more complex instructions that may perform multiple operations."
+        },
+        {
+          "left": "Data Bus",
+          "right": "Address Bus",
+          "difference": "Data bus carries actual data; address bus carries the location of the memory or I/O resource being accessed."
+        },
+        {
+          "left": "Programmed I/O",
+          "right": "Interrupt-driven I/O",
+          "difference": "In programmed I/O, the CPU actively checks and manages device operations; in interrupt-driven I/O, devices notify the CPU when attention is required."
+        },
+        {
+          "left": "Interrupt-driven I/O",
+          "right": "DMA",
+          "difference": "Interrupt-driven I/O requires CPU involvement in device handling; DMA allows data transfer between a device and memory with limited CPU involvement."
+        },
+        {
+          "left": "Volatile Memory",
+          "right": "Non-volatile Memory",
+          "difference": "Volatile memory loses its contents when power is removed; non-volatile memory retains information without continuous power."
         }
       ],
       "exam_traps": [
-        "Do not confuse bits with bytes or decimal GB with binary GiB.",
-        "Cache is not the same as RAM; cache is smaller and generally faster.",
-        "ROM is not necessarily impossible to rewrite; modern ROM-family technologies include erasable/reprogrammable forms.",
-        "Computer architecture questions may use simplified models; follow the wording of the question."
+        "The CPU is not synonymous with the entire computer system; it is the central processing component.",
+        "The ALU performs calculations and logical operations, while the Control Unit coordinates operations.",
+        "The Program Counter generally holds the address of the next instruction, not the current instruction itself.",
+        "The Instruction Register stores the current instruction; MAR stores an address and MDR stores data.",
+        "The Von Neumann bottleneck is associated with shared instruction/data communication resources.",
+        "Cache memory is not the same as RAM; cache is smaller and generally faster.",
+        "RAM is volatile in the usual sense, but ROM does not necessarily mean that rewriting is impossible.",
+        "SRAM is commonly used in cache; DRAM is commonly used as main memory.",
+        "SSD is not necessarily faster in every operation or implementation, although it generally provides much lower access latency than a traditional HDD.",
+        "A 64-bit processor does not necessarily mean that the computer can use an unlimited amount of RAM.",
+        "1 GB and 1 GiB are not identical: 1 GB = 1,000,000,000 bytes, whereas 1 GiB = 1,073,741,824 bytes.",
+        "A 1-byte character encoding and a Unicode character are not necessarily the same thing.",
+        "ASCII is originally a 7-bit standard, not an inherently 8-bit standard.",
+        "UTF-8 uses a variable number of bytes; it does not use exactly one byte for every character.",
+        "Binary-to-octal conversion requires groups of three bits; binary-to-hexadecimal conversion requires groups of four bits.",
+        "In two's-complement representation, the most significant bit has a negative positional weight.",
+        "A 4-bit BCD digit can represent decimal digits 0 through 9; not all 16 possible binary patterns are valid standard BCD digits.",
+        "Higher clock frequency alone does not guarantee higher overall computer performance.",
+        "A wider data bus and a wider address bus serve different purposes.",
+        "DMA does not mean that the CPU is completely uninvolved in the overall I/O process.",
+        "An interrupt is not necessarily an error; it is a mechanism for requesting processor attention.",
+        "Firmware is software, even though it is closely associated with hardware."
       ],
       "quick_revision": [
-        "CPU components: ALU, CU, registers.",
-        "Memory hierarchy: registers → cache → RAM → SSD/HDD.",
-        "1 byte = 8 bits; 1 nibble = 4 bits.",
-        "NAND and NOR are universal gates."
+        "Basic computer cycle: Input → Processing → Output → Storage.",
+        "CPU components: ALU, Control Unit and registers.",
+        "Instruction cycle: Fetch → Decode → Execute.",
+        "PC = next instruction address; IR = current instruction; MAR = memory address; MDR = memory data.",
+        "Von Neumann = shared instruction/data memory; Harvard = separate instruction/data memory.",
+        "Bus types: Data, Address and Control.",
+        "Memory hierarchy: Registers → Cache → RAM → SSD/HDD.",
+        "SRAM = cache; DRAM = main memory.",
+        "PROM = programmable once; EPROM = UV erasable; EEPROM = electrically erasable.",
+        "HDD = magnetic; SSD = flash; CD/DVD/Blu-ray = optical.",
+        "Binary = 2; Octal = 8; Decimal = 10; Hexadecimal = 16.",
+        "1 nibble = 4 bits; 1 byte = 8 bits.",
+        "1 KiB = 1024 bytes; 1 MiB = 1024 KiB.",
+        "Signed integer representation: sign-magnitude, one's complement and two's complement.",
+        "Two's complement = invert bits and add 1.",
+        "IEEE 754 = floating-point representation.",
+        "ASCII = 7-bit standard; Unicode = universal character repertoire.",
+        "UTF-8 = variable-length Unicode encoding.",
+        "RISC = reduced/simple instruction set; CISC = complex instruction set.",
+        "DMA = Direct Memory Access; ISR = Interrupt Service Routine.",
+        "Temporal locality = recently used data may be reused; spatial locality = nearby data may be accessed.",
+        "CPU time = Instruction Count × CPI / Clock Frequency."
       ],
       "formulas": [
-        "Decimal value of binary = sum of each bit × its corresponding power of 2."
+        "Positional number representation: N = Σ(digit × base^position).",
+        "Decimal value of binary = Σ(bit × 2^position).",
+        "Number of distinct addresses with n address bits = 2^n.",
+        "Addressable memory capacity = 2^n addressable units, where n is the number of address bits.",
+        "CPU execution time = (Instruction Count × Average CPI) / Clock Frequency.",
+        "Average CPI = Total CPU clock cycles / Instruction Count.",
+        "For n-bit unsigned integers: minimum = 0; maximum = 2^n - 1.",
+        "For n-bit signed two's-complement integers: minimum = -2^(n-1); maximum = 2^(n-1) - 1.",
+        "Two's complement = One's complement + 1.",
+        "1 byte = 8 bits; 1 nibble = 4 bits.",
+        "1 KiB = 2^10 bytes; 1 MiB = 2^20 bytes; 1 GiB = 2^30 bytes.",
+        "1 kB = 10^3 bytes; 1 MB = 10^6 bytes; 1 GB = 10^9 bytes.",
+        "Clock frequency = Number of clock cycles / Time in seconds."
       ]
     },
     {
